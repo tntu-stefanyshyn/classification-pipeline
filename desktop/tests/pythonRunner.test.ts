@@ -91,6 +91,8 @@ test('warmupLocalDockerImage builds the docker image when it is missing', async 
 test('runPythonHandler starts docker with compute payload and writes handler input to stdin', async (t) => {
   setEnv(t, 'LOCAL_WORKER_REBUILD_IMAGE', '0');
   setEnv(t, 'NODE_ENV', 'production');
+  setEnv(t, 'DASK_SCHEDULER_ADDRESS', ' tcp://scheduler:8786 ');
+  setEnv(t, 'DASK_NUM_WORKERS', ' 2 ');
 
   // eslint-disable-next-line @typescript-eslint/no-var-requires -- stubbing needs the CommonJS module object
   const childProcess = require('node:child_process') as typeof import('node:child_process');
@@ -160,6 +162,10 @@ test('runPythonHandler starts docker with compute payload and writes handler inp
     'COMPUTE_PAYLOAD_JSON={"pipelineId":"run-1"}',
     '--env',
     'COMPUTE_BACKEND_URL=http://backend/graphql',
+    '--env',
+    'DASK_SCHEDULER_ADDRESS=tcp://scheduler:8786',
+    '--env',
+    'DASK_NUM_WORKERS=2',
     '--add-host',
     'host.docker.internal:host-gateway',
     'aws-jobs',

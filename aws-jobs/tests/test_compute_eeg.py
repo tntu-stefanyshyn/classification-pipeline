@@ -73,10 +73,11 @@ class EEGTests(unittest.TestCase):
         with patch("aws_jobs.eeg.apply_asr", side_effect=lambda x, *_: (x, {})) as asr, \
              patch("aws_jobs.eeg.apply_csp", side_effect=lambda x, _, z, s: (x, z, {})) as csp:
             labels, features, metadata = worker._prepare_eeg_run(frame, path)
-            features(np.array([1, 2]), np.array([0]), labels.iloc[[1, 2]])
+            _, _, fold = features(np.array([1, 2]), np.array([0]), labels.iloc[[1, 2]])
             np.testing.assert_array_equal(asr.call_args.args[1], [[2, 3], [6, 7]])
             np.testing.assert_array_equal(csp.call_args.args[0][:, 0], [[2, 3], [4, 5]])
             self.assertEqual(list(csp.call_args.args[1]), ["b", "a"])
-            self.assertEqual(metadata["folds"][0]["steps"][0]["calibration"]["epoch_id"], "clean-train")
+            self.assertEqual(fold["steps"][0]["calibration"]["epoch_id"], "clean-train")
+            self.assertEqual(metadata["folds"], [])
             with self.assertRaisesRegex(ValueError, "no training epoch"):
                 features(np.array([2]), np.array([0, 1]), labels.iloc[[2]])

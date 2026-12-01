@@ -16,6 +16,7 @@ dependencies = [
   "mne==1.10.2",
   "asrpy==0.0.8",
   "joblib>=1.4,<2",
+  "dask[distributed]>=2024.4,<2027",
   "pydantic>=2.9,<3",
   "python-dotenv>=1.0,<2",
   "pyyaml>=6.0,<7",

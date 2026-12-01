@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import time
+from contextlib import ExitStack, contextmanager
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -12,6 +13,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 import boto3 # type: ignore
 import numpy as np # type: ignore
 import pandas as pd
+from joblib import Parallel, delayed
 from sklearn.decomposition import FastICA, PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -22,11 +24,17 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import ShuffleSplit, StratifiedShuffleSplit
 from sklearn.neural_network import MLPClassifier
-from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from sklearn.svm import SVC
-from graphql.completePipeline import completePipeline 
-from graphql.graphqlRequest import graphqlRequest 
-from graphql.updatePipelineProgress import updatePipelineProgress 
+if __package__:
+    from .graphql.completePipeline import completePipeline
+    from .graphql.graphqlRequest import graphqlRequest
+    from .graphql.updatePipelineProgress import updatePipelineProgress
+else:
+    from graphql.completePipeline import completePipeline
+    from graphql.graphqlRequest import graphqlRequest
+    from graphql.updatePipelineProgress import updatePipelineProgress
 
 STAGE_LABELS_UA: Dict[str, str] = {
     "PREPROCESSING": "Попередня обробка",
@@ -301,15 +309,8 @@ def _prepare_features(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
     return X, y
 
 
-def _apply_preprocessing(X: pd.DataFrame, settings: Dict[str, str]) -> pd.DataFrame:
-    values = X.values.astype(float)
-    log_setting = _get_setting(settings, "log")
-    if log_setting is not None and _to_bool(log_setting):
-        values = np.sign(values) * np.log1p(np.abs(values))
-
-    scaler = StandardScaler()
-    values = scaler.fit_transform(values)
-    return pd.DataFrame(values, columns=X.columns)
+def _signed_log(values):
+    return np.sign(values) * np.log1p(np.abs(values))
 
 
 def _build_ica(settings: Dict[str, str]):
@@ -398,16 +399,6 @@ def _build_pca(settings: Dict[str, str]):
     return PCA(**transformer_kwargs)
 
 
-def _apply_ica(X: pd.DataFrame, settings: Dict[str, str]) -> pd.DataFrame:
-    values = _build_ica(settings).fit_transform(X.values.astype(float))
-    return pd.DataFrame(values, columns=[f"ica_{idx}" for idx in range(values.shape[1])])
-
-
-def _apply_pca(X: pd.DataFrame, settings: Dict[str, str]) -> pd.DataFrame:
-    values = _build_pca(settings).fit_transform(X.values.astype(float))
-    return pd.DataFrame(values, columns=[f"pca_{idx}" for idx in range(values.shape[1])])
-
-
 def _build_classifier(technology: str, settings: Dict[str, str]):
     normalized = technology.strip().lower()
 
@@ -451,6 +442,10 @@ def _build_classifier(technology: str, settings: Dict[str, str]):
         class_weight_raw = _get_setting(settings, "class_weight")
         if class_weight_raw is not None and class_weight_raw.lower() == "balanced":
             classifier_kwargs["class_weight"] = "balanced"
+
+        random_state = _to_int(_get_setting(settings, "random_state"))
+        if random_state is not None:
+            classifier_kwargs["random_state"] = random_state
 
         return SVC(**classifier_kwargs)
 
@@ -513,6 +508,97 @@ def _compute_roc_auc(model: Any, X_val: pd.DataFrame, y_val: pd.Series) -> float
         return 0.0
 
 
+def _build_pipeline(technology, settings, preprocessing_nodes):
+    # Construct inside each task: no fitted estimator is shared across folds.
+    steps = []
+    for index, node in enumerate(preprocessing_nodes or []):
+        stage = str(node.get("stage") or "").upper()
+        node_settings = _settings_to_dict(node.get("settings") or [])
+        name = f"step_{index}"
+        if stage == "PREPROCESSING":
+            if _to_bool(_get_setting(node_settings, "log")):
+                steps.append((f"{name}_log", FunctionTransformer(_signed_log)))
+            steps.append((name, StandardScaler()))
+        elif stage == "FEATURE_EXTRACTION":
+            steps.append((name, _build_ica(node_settings)))
+        elif stage == "DIMENSIONALITY_REDUCTION":
+            steps.append((name, _build_pca(node_settings)))
+        elif stage == "DATA_ENHANCEMENT":
+            raise ValueError(f"Unsupported artifact suppression technology: {node.get('technology')}")
+    steps.append(("classifier", _build_classifier(technology, settings)))
+    return Pipeline(steps)
+
+
+@contextmanager
+def _dask_backend(X, y, folds):
+    from distributed import Client, LocalCluster
+    from joblib import cpu_count, parallel_backend
+    from joblib._dask import DaskDistributedBackend
+
+    class CVBackend(DaskDistributedBackend):
+        def effective_n_jobs(self, n_jobs):
+            # Joblib executes in the driver when this is 1. Keep submission to
+            # Dask even on a single-thread scheduler; Dask controls concurrency.
+            return max(2, super().effective_n_jobs(n_jobs))
+
+    address = os.getenv("DASK_SCHEDULER_ADDRESS", "").strip()
+    with ExitStack() as stack:
+        if address:
+            client = stack.enter_context(Client(address, set_as_default=False))
+        else:
+            raw_workers = os.getenv("DASK_NUM_WORKERS", "").strip()
+            workers = int(raw_workers) if raw_workers else min(folds, cpu_count(), 4)
+            if workers < 1:
+                raise ValueError("DASK_NUM_WORKERS must be a positive integer")
+            cluster = stack.enter_context(LocalCluster(
+                n_workers=min(workers, folds), threads_per_worker=1,
+                processes=True, dashboard_address=None,
+            ))
+            client = stack.enter_context(Client(cluster, set_as_default=False))
+        client.wait_for_workers(1, timeout=30)
+        stack.enter_context(parallel_backend(CVBackend(client=client, scatter=[X, y])))
+        yield client
+
+
+def _compute_fold(
+    fold_index, train_idx, val_idx, X, y, technology, settings, labels,
+    preprocessing_nodes, fold_features, random_state,
+):
+    started_at = time.perf_counter()
+    y_train, y_val = y.iloc[train_idx], y.iloc[val_idx]
+    metadata = None
+    if fold_features is None:
+        X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
+    else:
+        X_train, X_val, metadata = fold_features(train_idx, val_idx, y_train)
+
+    model = _build_pipeline(technology, settings, preprocessing_nodes)
+    classifier = model.steps[-1][1]
+    if metadata is not None and "random_state" in classifier.get_params():
+        classifier.set_params(random_state=random_state)
+    model.fit(X_train, y_train)
+    if metadata is not None:
+        metadata["steps"].append({
+            "algorithm": type(classifier).__name__,
+            "parameters": classifier.get_params(),
+        })
+    y_pred = model.predict(X_val)
+    accuracy = float(accuracy_score(y_val, y_pred))
+    f1 = float(f1_score(y_val, y_pred, average="weighted"))
+    roc_auc = _compute_roc_auc(model, X_val, y_val)
+    return {
+        "index": fold_index,
+        "accuracy": accuracy,
+        "f1": f1,
+        "roc_auc": roc_auc,
+        "optimization": float(_vector_length([accuracy, f1, roc_auc])),
+        "matrix": confusion_matrix(y_val, y_pred, labels=labels).tolist(),
+        "prediction_count": len(val_idx),
+        "duration": time.perf_counter() - started_at,
+        "metadata": metadata,
+    }
+
+
 def _run_classifier(
     X: pd.DataFrame,
     y: pd.Series,
@@ -525,6 +611,8 @@ def _run_classifier(
     token: Optional[str] = None,
     fold_features: Optional[Callable] = None,
     eeg_metadata: Optional[Dict[str, Any]] = None,
+    preprocessing_nodes: Optional[List[Dict[str, Any]]] = None,
+    progress_offset: float = 0,
 ):
     random_state = _to_int(_get_setting(settings, "random_state"))
     if fold_features is not None and random_state is None:
@@ -555,11 +643,11 @@ def _run_classifier(
     labels = np.unique(y)
     try:
         splitter = StratifiedShuffleSplit(**splitter_kwargs)
-        splits = splitter.split(X, y)
+        splits = list(splitter.split(X, y))
     except Exception:
         splitter = ShuffleSplit(**splitter_kwargs)
-        splits = splitter.split(X)
-    folds = int(getattr(splitter, "n_splits", 1) or 1)
+        splits = list(splitter.split(X))
+    folds = len(splits)
 
     if eeg_metadata is not None:
         eeg_metadata["splitter"] = {
@@ -569,95 +657,48 @@ def _run_classifier(
             "random_state": random_state,
         }
 
-    all_true: List[Any] = []
-    all_pred: List[Any] = []
-    accuracyScores: List[float] = []
-    f1Scores: List[float] = []
-    rocAucScores: List[float] = []
-    optimizationIntermediateScores: List[float] = []
-    confusionMatrixes: List[List[float]] = []
-    predictionSampleCounts: List[int] = []
-    predictionSampleCount: Optional[int] = None
-
-    cv_duration = 0.0
-    completed_fold_count = 0
-
-    for fold_index, (train_idx, val_idx) in enumerate(splits, start=1):
-        prediction_rows = len(val_idx)
-        predictionSampleCounts.append(prediction_rows)
-        if predictionSampleCount is None:
-            predictionSampleCount = prediction_rows
-        fold_fraction = fold_index / folds
-        progress = (progress_for_one_step * 0.5) * fold_fraction
-        _emit(
-            backend_url,
-            pipelineId,
-            message=f"Початок перехресної валідації: крок {fold_index}/{folds}",
-            progress=progress,
-            token=token,
-        )
-        fold_started_at = time.perf_counter()
-        y_train = y.iloc[train_idx]
-        y_val = y.iloc[val_idx]
-        if fold_features is None:
-            X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
-        else:
-            X_train, X_val = fold_features(train_idx, val_idx, y_train)
-
-        model = _build_classifier(technology, settings)
-        if eeg_metadata is not None and "random_state" in model.get_params():
-            model.set_params(random_state=random_state)
-        model.fit(X_train, y_train)
-        if eeg_metadata is not None:
-            eeg_metadata["folds"][-1]["steps"].append({
-                "algorithm": type(model).__name__,
-                "parameters": model.get_params(),
-            })
-        y_pred = model.predict(X_val)
-
-        accuracyScores.append(float(accuracy_score(y_val, y_pred)))
-        f1Scores.append(float(f1_score(y_val, y_pred, average="weighted")))
-        rocAucScores.append(_compute_roc_auc(model, X_val, y_val))
-        optimizationIntermediateScores.append(
-            float(
-                _vector_length(
-                    [
-                        accuracyScores[-1],
-                        f1Scores[-1],
-                        rocAucScores[-1],
-                    ]
-                )
+    def tasks():
+        for fold_index, (train_idx, val_idx) in enumerate(splits, start=1):
+            _emit(
+                backend_url, pipelineId,
+                message=f"Початок перехресної валідації: крок {fold_index}/{folds}",
+                progress=progress_offset, token=token,
             )
-        )
+            yield delayed(_compute_fold)(
+                fold_index, train_idx, val_idx, X, y, technology, settings, labels,
+                preprocessing_nodes, fold_features, random_state,
+            )
 
-        all_true.extend(list(y_val))
-        all_pred.extend(list(y_pred))
-        matrix = confusion_matrix(y_val, y_pred, labels=labels)
-        confusionMatrixes.append(matrix.tolist())
-        cv_duration += time.perf_counter() - fold_started_at
-        completed_fold_count += 1
-        progress = progress_for_one_step * fold_fraction
-        _emit(
-            backend_url,
-            pipelineId,
-            message=f"Завершення перехресної валідації: крок {fold_index}/{folds}",
-            progress=progress,
-            token=token,
-        )
+    results = []
+    with _dask_backend(X, y, folds):
+        # One fold per task; consume completions immediately, then restore split order.
+        with Parallel(n_jobs=-1, batch_size=1, pre_dispatch="all", return_as="generator_unordered") as parallel:
+            for result in parallel(tasks()):
+                results.append(result)
+                _emit(
+                    backend_url, pipelineId,
+                    message=f"Завершення перехресної валідації: крок {result['index']}/{folds}",
+                    progress=progress_offset + progress_for_one_step * len(results) / folds,
+                    token=token,
+                )
+
+    results.sort(key=lambda result: result["index"])
+    if eeg_metadata is not None:
+        eeg_metadata["folds"] = [result["metadata"] for result in results]
 
     channelNames = [str(label) for label in labels]
     return (
-        accuracyScores,
-        f1Scores,
-        rocAucScores,
-        optimizationIntermediateScores,
-        confusionMatrixes,
+        [result["accuracy"] for result in results],
+        [result["f1"] for result in results],
+        [result["roc_auc"] for result in results],
+        [result["optimization"] for result in results],
+        [result["matrix"] for result in results],
         channelNames,
-        predictionSampleCount or 0,
-        predictionSampleCounts,
+        results[0]["prediction_count"] if results else 0,
+        [result["prediction_count"] for result in results],
         predict_percent,
-        cv_duration,
-        completed_fold_count,
+        sum(result["duration"] for result in results),
+        len(results),
     )
 
 
@@ -678,11 +719,15 @@ def _eeg_algorithm(node):
 
 
 def _prepare_eeg_run(df, path):
-    # The worker also runs as a script in the AWS container.
+    # Script entry in the container must serialize canonical package names so
+    # independently started remote workers can import the EEG classes/functions.
     if __package__:
         from .eeg import Epochs, apply_asr, apply_csp
     else:
-        from eeg import Epochs, apply_asr, apply_csp
+        source_root = str(Path(__file__).resolve().parents[1])
+        if source_root not in sys.path:
+            sys.path.insert(0, source_root)
+        from aws_jobs.eeg import Epochs, apply_asr, apply_csp
 
     epochs = Epochs.from_dataframe(df)
     steps = []
@@ -753,8 +798,7 @@ def _prepare_eeg_run(df, path):
                 }
             fold["steps"].append(info)
 
-        metadata["folds"].append(fold)
-        return train.reshape(len(train), -1), validation.reshape(len(validation), -1)
+        return train.reshape(len(train), -1), validation.reshape(len(validation), -1), fold
 
     return epochs.labels, fold_features, metadata
 
@@ -800,6 +844,7 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
    
     total = len(path)
     progress_for_one_step = 90/ total
+    preprocessing_nodes = []
 
     for index, node in enumerate(path, start=1):
         stage = str(node.get("stage") or "").upper()
@@ -808,7 +853,7 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
 
         if eeg_run and stage != "CLASSIFICATION":
             continue
-        progress = (progress_for_one_step * 0.5) * (index)
+        progress = 5 + progress_for_one_step * (index - 1)
 
         _emit(
             backend_url,
@@ -818,14 +863,8 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
             token=token,
         )
 
-        if stage == "PREPROCESSING":
-            X = _apply_preprocessing(X, settings)
-        elif stage == "DATA_ENHANCEMENT":
+        if stage == "DATA_ENHANCEMENT":
             raise ValueError(f"Unsupported artifact suppression technology: {technology}")
-        elif stage == "FEATURE_EXTRACTION":
-            X = _apply_ica(X, settings)
-        elif stage == "DIMENSIONALITY_REDUCTION":
-            X = _apply_pca(X, settings)
         elif stage == "CLASSIFICATION":
             (
                 accuracyScores,
@@ -849,6 +888,8 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
                 backend_url,
                 pipelineId,
                 token,
+                preprocessing_nodes=preprocessing_nodes,
+                progress_offset=progress,
                 **classifier_options,
             )
             report["accuracyScores"] = accuracyScores
@@ -863,7 +904,9 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
             report["cvDuration"] = cv_duration
             report["completedFoldCount"] = completed_fold_count
             break
-        progress = (progress_for_one_step) * (index)
+        if stage in {"PREPROCESSING", "FEATURE_EXTRACTION", "DIMENSIONALITY_REDUCTION"}:
+            preprocessing_nodes.append(node)
+        progress = 5 + progress_for_one_step * index
         _emit(
             backend_url,
             pipelineId,

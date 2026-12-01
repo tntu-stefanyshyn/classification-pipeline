@@ -119,13 +119,20 @@ Only needed for `BACKEND_CLOUD_WORKER_ENABLED=true`. See [AWS Jobs (AWS Batch)](
 
 The workers start the containers; you normally set these only for a manual run or in an AWS Batch job definition.
 
-| Variable                                                        | Default | Required                       | Meaning                                                                                                                  | Used by                   |
-| --------------------------------------------------------------- | ------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
-| `COMPUTE_BACKEND_URL`                                           | none    | **Required** (compute)         | GraphQL URL of the backend. Not `host.docker.internal` in AWS.                                                           | `compute_handler.py`      |
-| `COMPUTE_BACKEND_TOKEN`                                         | none    | With the service token enabled | Service token; a `backend_token` in the payload takes precedence.                                                        | `compute_handler.py`      |
-| `COMPUTE_PAYLOAD_JSON`                                          | none    | One of stdin or this           | The run payload (`pipelineId`, `executionId`, ...) when the container gets none on stdin.                                | `compute_handler.py`      |
-| `OPTIMIZATION_PAYLOAD_JSON`                                     | none    | One of stdin or this           | The optimization payload (`experimentId`, `backend_url`, `backend_token`, ...) when the container gets none on stdin.    | `optimization_handler.py` |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, ... | none    | Optional                       | Standard AWS variables read by `boto3` when the dataset is downloaded from S3 (an AWS Batch job normally uses its role). | `compute_handler.py`      |
+| Variable                                                        | Default                                 | Required                       | Meaning                                                                                                                      | Used by                   |
+| --------------------------------------------------------------- | --------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `COMPUTE_BACKEND_URL`                                           | none                                    | **Required** (compute)         | GraphQL URL of the backend. Not `host.docker.internal` in AWS.                                                               | `compute_handler.py`      |
+| `COMPUTE_BACKEND_TOKEN`                                         | none                                    | With the service token enabled | Service token; a `backend_token` in the payload takes precedence.                                                            | `compute_handler.py`      |
+| `COMPUTE_PAYLOAD_JSON`                                          | none                                    | One of stdin or this           | The run payload (`pipelineId`, `executionId`, ...) when the container gets none on stdin.                                    | `compute_handler.py`      |
+| `DASK_SCHEDULER_ADDRESS`                                        | empty                                   | Optional                       | Dask scheduler address, e.g. `tcp://scheduler:8786`. Empty starts a local process cluster per compute run.                   | `compute_handler.py`      |
+| `DASK_NUM_WORKERS`                                              | minimum of CPU quota, split count and 4 | Optional                       | Positive local Dask worker count, capped at the CV split count, with one thread per worker. Ignored with a remote scheduler. | `compute_handler.py`      |
+| `OPTIMIZATION_PAYLOAD_JSON`                                     | none                                    | One of stdin or this           | The optimization payload (`experimentId`, `backend_url`, `backend_token`, ...) when the container gets none on stdin.        | `optimization_handler.py` |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, ... | none                                    | Optional                       | Standard AWS variables read by `boto3` when the dataset is downloaded from S3 (an AWS Batch job normally uses its role).     | `compute_handler.py`      |
+
+The backend Docker worker and desktop worker forward `DASK_SCHEDULER_ADDRESS` and
+`DASK_NUM_WORKERS` from their environment (including development `.env` files) to
+compute containers. For AWS Batch, configure them in the compute job definition.
+See [Dask launch instructions](../../aws-jobs/README.md#pipeline-cross-validation-with-dask).
 
 ## Docker Compose
 

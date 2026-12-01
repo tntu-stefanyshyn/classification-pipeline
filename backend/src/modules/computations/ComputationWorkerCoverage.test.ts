@@ -182,6 +182,8 @@ test('LocalBackendComputationWorker covers start, stop and docker helper branche
   config.backend.graphqlUrl = 'http://localhost:4000/graphql';
   config.backend.serviceToken = 'token-1';
   setEnv(t, 'AWS_JOBS_DIR', awsJobsDir);
+  setEnv(t, 'DASK_SCHEDULER_ADDRESS', ' tcp://scheduler:8786 ');
+  setEnv(t, 'DASK_NUM_WORKERS', ' 2 ');
   stub(t, os as unknown as Record<string, unknown>, 'platform', () => 'linux');
   stub(t, console as unknown as Record<string, unknown>, 'log', () => undefined);
   stub(t, console as unknown as Record<string, unknown>, 'warn', () => undefined);
@@ -201,7 +203,7 @@ test('LocalBackendComputationWorker covers start, stop and docker helper branche
   await worker.runComputeContainer('run-1', 1);
   assert.equal(
     docker.readCalls()[0],
-    'run --rm -i --env COMPUTE_PAYLOAD_JSON={"pipelineId":"run-1","executionId":"1"} --env COMPUTE_BACKEND_URL=http://host.docker.internal:4000/graphql --env COMPUTE_BACKEND_TOKEN=token-1 --add-host host.docker.internal:host-gateway aws-jobs'
+    'run --rm -i --env COMPUTE_PAYLOAD_JSON={"pipelineId":"run-1","executionId":"1"} --env COMPUTE_BACKEND_URL=http://host.docker.internal:4000/graphql --env COMPUTE_BACKEND_TOKEN=token-1 --env DASK_SCHEDULER_ADDRESS=tcp://scheduler:8786 --env DASK_NUM_WORKERS=2 --add-host host.docker.internal:host-gateway aws-jobs'
   );
 
   assert.equal(await worker.dockerImageExists(), true);

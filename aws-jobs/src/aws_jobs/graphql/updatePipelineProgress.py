@@ -1,5 +1,8 @@
 from typing import Any, Dict, Optional
-from graphql.graphqlRequest import graphqlRequest
+if __package__ and __package__ != "graphql":
+  from .graphqlRequest import graphqlRequest
+else:
+  from graphql.graphqlRequest import graphqlRequest
 
 def updatePipelineProgress(
   backend_url: str,

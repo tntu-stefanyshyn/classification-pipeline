@@ -186,6 +186,10 @@ export class LocalBackendComputationWorker {
     if (config.backend.serviceToken) {
       runArgs.push('--env', `COMPUTE_BACKEND_TOKEN=${config.backend.serviceToken}`);
     }
+    for (const name of ['DASK_SCHEDULER_ADDRESS', 'DASK_NUM_WORKERS']) {
+      const value = process.env[name]?.trim();
+      if (value) runArgs.push('--env', `${name}=${value}`);
+    }
     if (os.platform() === 'linux' && backendUrl.includes('host.docker.internal')) {
       runArgs.push('--add-host', 'host.docker.internal:host-gateway');
     }

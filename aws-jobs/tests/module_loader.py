@@ -9,6 +9,21 @@ from typing import Dict
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class _SynchronousParallel:
+    def __init__(self, **kwargs):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        pass
+
+    def __call__(self, tasks):
+        # Consume submissions before results, as pre_dispatch="all" does.
+        return [task() for task in tasks]
+
+
 def _make_module(name: str, **attrs: object) -> types.ModuleType:
     module = types.ModuleType(name)
     for key, value in attrs.items():
@@ -145,6 +160,11 @@ def load_compute_handler():
     stubs = _base_graphql_stubs()
     stubs.update(
         {
+            "joblib": _make_module(
+                "joblib",
+                Parallel=_SynchronousParallel,
+                delayed=lambda fn: lambda *args, **kwargs: lambda: fn(*args, **kwargs),
+            ),
             "boto3": _make_module("boto3", client=lambda *args, **kwargs: _DummyS3Client()),
             "numpy": _make_module(
                 "numpy",
@@ -186,9 +206,12 @@ def load_compute_handler():
             "sklearn.preprocessing": _make_module(
                 "sklearn.preprocessing", StandardScaler=_DummyEstimator
             ),
+            "sklearn.pipeline": _make_module("sklearn.pipeline", Pipeline=_DummyPipeline),
             "sklearn.svm": _make_module("sklearn.svm", SVC=_DummyEstimator),
         }
     )
+
+    stubs["sklearn.preprocessing"].FunctionTransformer = _DummyEstimator
 
     return _load_module(
         "test_compute_handler_module",

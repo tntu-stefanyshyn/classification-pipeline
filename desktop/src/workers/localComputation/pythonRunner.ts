@@ -176,6 +176,11 @@ export const runPythonHandler = async (
       runArgs.push('--env', `COMPUTE_BACKEND_TOKEN=${options.backendToken}`);
     }
 
+    for (const name of ['DASK_SCHEDULER_ADDRESS', 'DASK_NUM_WORKERS']) {
+      const value = process.env[name]?.trim();
+      if (value) runArgs.push('--env', `${name}=${value}`);
+    }
+
     runArgs.push('--add-host', 'host.docker.internal:host-gateway', DOCKER_IMAGE);
 
     const proc = spawn('docker', runArgs, {

@@ -1,5 +1,6 @@
 import io
 import unittest
+from contextlib import nullcontext
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -209,10 +210,6 @@ class ComputeHandlerTests(unittest.TestCase):
             return_value=("raw-x", labels),
         ), patch.object(
             module,
-            "_apply_preprocessing",
-            return_value="normalized-x",
-        ) as apply_preprocessing, patch.object(
-            module,
             "_run_classifier",
             return_value=(
                 [0.9],
@@ -239,9 +236,8 @@ class ComputeHandlerTests(unittest.TestCase):
         load_dataframe.assert_called_once_with(
             payload, "http://backend/graphql", "svc-token"
         )
-        apply_preprocessing.assert_called_once_with("raw-x", {"log": "true"})
         run_classifier.assert_called_once_with(
-            "normalized-x",
+            "raw-x",
             labels,
             "SVM",
             {},
@@ -250,6 +246,8 @@ class ComputeHandlerTests(unittest.TestCase):
             "http://backend/graphql",
             "pipe-1",
             "svc-token",
+            preprocessing_nodes=path[:1],
+            progress_offset=50.0,
         )
         self.assertEqual(
             result,
@@ -294,7 +292,6 @@ class ComputeHandlerTests(unittest.TestCase):
                 return "subset"
 
         frame = SimpleNamespace(iloc=FakeIloc())
-        model = SimpleNamespace(fit=lambda *_args: None, predict=lambda *_args: [1])
 
         with patch.object(
             module,
@@ -302,15 +299,14 @@ class ComputeHandlerTests(unittest.TestCase):
             side_effect=lambda *args, **kwargs: emits.append(kwargs),
         ), patch.object(module.np, "unique", return_value=[0, 1]), patch.object(
             module, "StratifiedShuffleSplit", FakeSplitter
-        ), patch.object(
-            module, "_build_classifier", return_value=model
-        ), patch.object(
-            module, "_compute_roc_auc", return_value=1.0
-        ), patch.object(
-            module,
-            "confusion_matrix",
-            return_value=SimpleNamespace(tolist=lambda: [[1]]),
-        ), patch.object(module.time, "perf_counter", side_effect=[10, 50, 100, 180]):
+        ), patch.object(module, "_dask_backend", return_value=nullcontext()), patch.object(
+            module, "_compute_fold", side_effect=[
+                {"index": index, "accuracy": 1, "f1": 1, "roc_auc": 1,
+                 "optimization": 3 ** 0.5, "matrix": [[1]], "prediction_count": 1,
+                 "duration": duration, "metadata": None}
+                for index, duration in [(1, 40), (2, 80)]
+            ],
+        ):
             result = module._run_classifier(
                 frame,
                 frame,

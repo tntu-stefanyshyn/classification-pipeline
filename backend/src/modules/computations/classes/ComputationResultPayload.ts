@@ -36,7 +36,7 @@ export class ComputationResultPayload {
   @Field(() => Float, {
     nullable: true,
     description:
-      'Seconds spent in the cross-validation folds (training and prediction), without the time spent on reading and preparing the data.',
+      'Seconds spent in final fold training and prediction, excluding hyperparameter search and data loading.',
   })
   @prop()
   cvDuration?: number;
@@ -98,6 +98,14 @@ export class ComputationResultPayload {
   })
   @prop()
   eegProcessing?: string;
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'JSON text with the Optuna method, search budget and fold-aligned selected path settings, classifier parameters, inner scores and trial counts. Empty for runs without search.',
+  })
+  @prop()
+  hyperparameterSearch?: string;
 }
 
 @InputType({
@@ -130,7 +138,7 @@ export class ComputationResultPayloadInput {
   @Field(() => Float, {
     nullable: true,
     description:
-      'Seconds spent in the cross-validation folds (training and prediction), without the time spent on reading and preparing the data.',
+      'Seconds spent in final fold training and prediction, excluding hyperparameter search and data loading.',
   })
   cvDuration?: number;
 
@@ -175,4 +183,11 @@ export class ComputationResultPayloadInput {
       'JSON text that describes how the EEG data were processed: the splitter and, for each fold, the processing steps. Empty for runs that did not use it.',
   })
   eegProcessing?: string;
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'JSON text with the Optuna method, search budget and fold-aligned selected path settings, classifier parameters, inner scores and trial counts. Empty for runs without search.',
+  })
+  hyperparameterSearch?: string;
 }

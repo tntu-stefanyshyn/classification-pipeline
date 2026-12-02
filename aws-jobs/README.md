@@ -95,11 +95,60 @@ Rebuild both job images after installing the new dependencies.
 
 The driver emits the existing Ukrainian CV start/completion messages and updates
 progress as splits finish. Report arrays and EEG fold metadata keep split order,
-even when workers finish out of order. Report fields, metric formulas and optimization
-handoff remain unchanged. `cvDuration` remains the **sum of completed fold durations**;
+even when workers finish out of order. Metric formulas and the ranking handoff
+remain unchanged. `cvDuration` is the **sum of final fold training/prediction durations**;
 with parallel execution it can exceed elapsed `duration`, which also includes cluster
 startup. A failed split fails the run. The handler closes its client and any local
 cluster on success or failure; a remote cluster stays running.
+
+## Automatic parameter selection
+
+When graph settings include `hyperOptimizationMinutesPerPipeline`, each outer
+split runs an independent [Optuna TPE search](https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.TPESampler.html)
+over the complete path. `parameter_space.py` defines continuous, integer and
+categorical distributions for normalization, CSP, ASR, ICA, PCA and classification.
+Parameter dependencies and component limits follow the preceding sampled stages
+and training dimensions. Seeds stay fixed. The configured path is tried first;
+subsequent trials are suggested automatically by Optuna.
+
+Each trial uses up to three stratified inner folds of the **outer training part**.
+Every inner fit creates fresh transformations and a classifier. EEG trials fit
+ASR calibration, CSP, ICA and PCA on their inner training epochs. The winning path
+is refitted on the outer training part and evaluated on its untouched prediction
+part. Each outer training part must therefore contain at least two examples of
+every class. The inner objective is the weighted mean of accuracy, weighted F1
+and ROC AUC, renormalizing their graph weights; when all three weights are zero,
+they receive equal weights. NTPS remains part of experiment-level ranking.
+
+For ASR, one marked reference chosen from the outer training part stays in every
+inner training split and is excluded from inner validation. The remaining epochs
+must contain at least two examples of each class. This supports a single marked
+reference without ever calibrating on outer prediction epochs.
+
+The minutes setting is a total search budget per pipeline, divided equally among
+outer splits. Each search uses a disposable subprocess, including interpreter
+startup in its budget, and atomically checkpoints the best completed trial. At
+the deadline the parent kills a slow trial and uses the checkpoint. If no trial
+has completed successfully, it continues with the configured path's original
+settings. The result records `terminationReason: "timeout"` and
+`fallbackReason: "no_completed_trial"`, with no best score or sampled parameters;
+the final model is still trained and evaluated normally. Final
+refitting, prediction, Dask startup, loading and input serialization are outside
+the search budget.
+Calls without a budget retain the previous evaluation-only behavior.
+
+`computingResult.hyperparameterSearch` stores JSON containing the method, total
+budget and a `folds` array in the same order as the metrics. Each fold records
+the seed, suggested parameters, complete selected path under
+`configuration.path`, inner score/weights, trial counts, elapsed search time,
+termination reason and the actual classifier parameters used for refitting.
+`cvDuration` excludes search time, while `duration` includes it.
+
+The existing `CNN` technology currently uses `MLPClassifier`. Its effective
+settings (`epochs`, `batch_size`, `learning_rate`, `optimizer`) are searched;
+`dropout`, `filters` and `kernel_size` are not implemented by that classifier.
+`rmsprop` is also not supported by MLP, so automatic trials use Adam or SGD.
+Implementing an actual CNN is separate work.
 
 ## Deploy to AWS
 

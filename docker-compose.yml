@@ -21,8 +21,14 @@ services:
       aws-jobs-optimization:
         condition: service_completed_successfully
     env_file: backend/.env
+    # Resolve after env_file is loaded; $$ keeps Compose from expanding the variable.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        export MONGODB_URI="$${MONGODB_URI:-mongodb://mongo:27017/app}"
+        exec npm run start --workspace backend
     environment:
-      MONGODB_URI: mongodb://mongo:27017/app
       # Sibling compute containers reach the backend through the host's published port.
       BACKEND_GRAPHQL_URL: http://host.docker.internal:4000/graphql
     ports:

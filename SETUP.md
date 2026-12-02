@@ -127,7 +127,8 @@ Create `backend/.env` if it does not exist. If you already have one, update the
 relevant values without overwriting other settings:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/app
+# Empty: use bundled MongoDB with Compose. Set your Atlas URI to use Atlas instead.
+MONGODB_URI=
 JWT_SECRET=replace-with-a-long-random-secret
 
 BACKEND_CLOUD_WORKER_ENABLED=false
@@ -157,8 +158,9 @@ needs no AWS Batch; the desktop worker executes the `local` queue. Keep
 `BACKEND_CLOUD_WORKER_ENABLED=false` unless you use AWS Batch (the code default is
 `true`, so a missing value logs the "cloud worker disabled" warning at startup). Both
 workers and their containers authenticate with `BACKEND_SERVICE_TOKEN`; any long random
-string works. The same values apply to the Compose and the manual start below (Compose
-sets `MONGODB_URI` and `BACKEND_GRAPHQL_URL` itself).
+string works. The same values apply to the Compose and the manual start below. Compose
+sets `BACKEND_GRAPHQL_URL` itself and uses the bundled MongoDB when `MONGODB_URI` is
+empty or unset. For a manual start, set `MONGODB_URI` explicitly.
 
 The desktop worker needs the same token. Create `desktop/.env` from
 `desktop/.env.example` and set `BACKEND_SERVICE_TOKEN` to the value from `backend/.env`,
@@ -206,12 +208,16 @@ Compose starts MongoDB (volume `mongo-data`), builds the `aws-jobs` and
 `aws-jobs-optimization` images, and runs the backend on port 4000. The backend
 mounts `/var/run/docker.sock` to start compute containers, which reach it via
 `host.docker.internal` (mapped with `host-gateway`). MongoDB and the host
-installation steps above are then unnecessary; the compose backend overrides
-`MONGODB_URI`.
+installation steps above are then unnecessary. The backend uses `MONGODB_URI` from
+`backend/.env` when set, including an Atlas URI; if it is empty or unset, it uses
+`mongodb://mongo:27017/app`. The MongoDB container starts in either case. After
+changing the URI, run `docker compose up -d backend` to recreate the backend with
+the new environment.
 
 ## 4b. Start manually (without Compose)
 
-From the repository root, start the backend in one terminal:
+Set `MONGODB_URI` in `backend/.env` to your Atlas URI or, for a local MongoDB,
+`mongodb://127.0.0.1:27017/app`. From the repository root, start the backend in one terminal:
 
 ```bash
 npm run start:backend

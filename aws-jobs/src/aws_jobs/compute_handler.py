@@ -120,6 +120,13 @@ def _fetch_path_from_backend(
             settings {
               folds
               predictDataPercent
+              hyperOptimizationMinutesPerPipeline
+              metrics {
+                accuracy
+                f1
+                rocAuc
+                ntps
+              }
             }
             nodes {
               _id
@@ -473,7 +480,13 @@ def _build_classifier(technology: str, settings: Dict[str, str]):
 
         return MLPClassifier(**classifier_kwargs)
 
-    return LogisticRegression()
+    classifier_kwargs = {}
+    for key, parameter, parser in (("c", "C", _to_float), ("max_iter", "max_iter", _to_int),
+                                    ("random_state", "random_state", _to_int)):
+        value = parser(_get_setting(settings, key))
+        if value is not None:
+            classifier_kwargs[parameter] = value
+    return LogisticRegression(**classifier_kwargs)
 
 
 def _compute_roc_auc(model: Any, X_val: pd.DataFrame, y_val: pd.Series) -> float:
@@ -563,20 +576,67 @@ def _dask_backend(X, y, folds):
 def _compute_fold(
     fold_index, train_idx, val_idx, X, y, technology, settings, labels,
     preprocessing_nodes, fold_features, random_state,
+    search_options=None,
 ):
-    started_at = time.perf_counter()
     y_train, y_val = y.iloc[train_idx], y.iloc[val_idx]
+    search = None
+    selected_path = None
+    if search_options is not None:
+        # Container script execution and independently started Dask workers must
+        # import the same canonical package when serializing the objective.
+        source_root = str(Path(__file__).resolve().parents[1])
+        if source_root not in sys.path:
+            sys.path.insert(0, source_root)
+        from aws_jobs.hyperparameter_search import select_path
+
+        path = search_options.get("path") or list(preprocessing_nodes or []) + [{
+            "stage": "CLASSIFICATION", "technology": technology,
+            "settings": [{"key": key, "value": value} for key, value in settings.items()],
+        }]
+
+        def inner_features(train, validation, labels, candidate_path):
+            return fold_features(np.asarray(train_idx)[train], np.asarray(train_idx)[validation],
+                                 labels, candidate_path)
+
+        calibration_reference = None
+        if fold_features is not None and any(_eeg_algorithm(node) == "asr" for node in path):
+            marked = getattr(fold_features, "calibration_indices", [])
+            positions = np.flatnonzero(np.isin(train_idx, marked))
+            if not len(positions):
+                raise ValueError("ASR split has no training epoch marked asr_clean=1")
+            position = int(positions[np.argmin(np.asarray(train_idx)[positions])])
+            calibration_reference = (position, int(train_idx[position]))
+
+        search = select_path(
+            X.iloc[train_idx], y_train, path, search_options["budget_seconds"],
+            seed=random_state if random_state is not None else 0,
+            metrics=search_options.get("metrics"),
+            fold_features=inner_features if fold_features is not None else None,
+            eeg_context=search_options.get("eeg_context"),
+            calibration_reference=calibration_reference,
+        )
+        selected_path = search["configuration"]["path"]
+        settings = _settings_to_dict(selected_path[-1].get("settings") or [])
+        preprocessing_nodes = selected_path[:-1]
+
+    # NTPS measures final training/prediction, independently of the search budget.
+    started_at = time.perf_counter()
     metadata = None
     if fold_features is None:
         X_train, X_val = X.iloc[train_idx], X.iloc[val_idx]
     else:
-        X_train, X_val, metadata = fold_features(train_idx, val_idx, y_train)
+        if selected_path is None:
+            X_train, X_val, metadata = fold_features(train_idx, val_idx, y_train)
+        else:
+            X_train, X_val, metadata = fold_features(train_idx, val_idx, y_train, selected_path)
 
-    model = _build_pipeline(technology, settings, preprocessing_nodes)
+    model = _build_pipeline(technology, settings, preprocessing_nodes if fold_features is None else [])
     classifier = model.steps[-1][1]
     if metadata is not None and "random_state" in classifier.get_params():
         classifier.set_params(random_state=random_state)
     model.fit(X_train, y_train)
+    if search is not None:
+        search["classifierParameters"] = classifier.get_params()
     if metadata is not None:
         metadata["steps"].append({
             "algorithm": type(classifier).__name__,
@@ -596,6 +656,7 @@ def _compute_fold(
         "prediction_count": len(val_idx),
         "duration": time.perf_counter() - started_at,
         "metadata": metadata,
+        "search": search,
     }
 
 
@@ -613,9 +674,12 @@ def _run_classifier(
     eeg_metadata: Optional[Dict[str, Any]] = None,
     preprocessing_nodes: Optional[List[Dict[str, Any]]] = None,
     progress_offset: float = 0,
+    search_path: Optional[List[Dict[str, Any]]] = None,
+    search_metadata: Optional[Dict[str, Any]] = None,
 ):
     random_state = _to_int(_get_setting(settings, "random_state"))
-    if fold_features is not None and random_state is None:
+    search_minutes = graphStructureSettings.get("hyperOptimizationMinutesPerPipeline")
+    if (fold_features is not None or search_minutes is not None) and random_state is None:
         random_state = 0
     raw_folds = _to_int(graphStructureSettings.get("folds"))
     splitter_kwargs: Dict[str, Any] = {}
@@ -648,6 +712,15 @@ def _run_classifier(
         splitter = ShuffleSplit(**splitter_kwargs)
         splits = list(splitter.split(X))
     folds = len(splits)
+    search_options = None
+    if search_minutes is not None:
+        search_seconds = float(search_minutes) * 60
+        if not math.isfinite(search_seconds) or search_seconds <= 0:
+            raise ValueError("Hyperparameter search budget must be finite and positive")
+        search_options = {
+            "path": search_path, "budget_seconds": search_seconds / folds,
+            "metrics": graphStructureSettings.get("metrics"), "eeg_context": eeg_metadata,
+        }
 
     if eeg_metadata is not None:
         eeg_metadata["splitter"] = {
@@ -667,6 +740,7 @@ def _run_classifier(
             yield delayed(_compute_fold)(
                 fold_index, train_idx, val_idx, X, y, technology, settings, labels,
                 preprocessing_nodes, fold_features, random_state,
+                **({"search_options": search_options} if search_options is not None else {}),
             )
 
     results = []
@@ -685,6 +759,11 @@ def _run_classifier(
     results.sort(key=lambda result: result["index"])
     if eeg_metadata is not None:
         eeg_metadata["folds"] = [result["metadata"] for result in results]
+    if search_metadata is not None and search_options is not None:
+        search_metadata.update({
+            "method": "optuna.TPESampler", "budgetSeconds": search_seconds,
+            "folds": [result["search"] for result in results],
+        })
 
     channelNames = [str(label) for label in labels]
     return (
@@ -718,18 +797,7 @@ def _eeg_algorithm(node):
     return None
 
 
-def _prepare_eeg_run(df, path):
-    # Script entry in the container must serialize canonical package names so
-    # independently started remote workers can import the EEG classes/functions.
-    if __package__:
-        from .eeg import Epochs, apply_asr, apply_csp
-    else:
-        source_root = str(Path(__file__).resolve().parents[1])
-        if source_root not in sys.path:
-            sys.path.insert(0, source_root)
-        from aws_jobs.eeg import Epochs, apply_asr, apply_csp
-
-    epochs = Epochs.from_dataframe(df)
+def _eeg_steps(path):
     steps = []
     for node in path:
         stage = str(node.get("stage") or "").upper()
@@ -752,6 +820,22 @@ def _prepare_eeg_run(df, path):
     # original channel space and must run before projection and power extraction.
     order = {"asr": 0, "csp": 1, "ica": 2, "pca": 3}
     steps.sort(key=lambda step: order[step[0]])
+    return steps
+
+
+def _prepare_eeg_run(df, path):
+    # Script entry in the container must serialize canonical package names so
+    # independently started remote workers can import the EEG classes/functions.
+    if __package__:
+        from .eeg import Epochs, apply_asr, apply_csp
+    else:
+        source_root = str(Path(__file__).resolve().parents[1])
+        if source_root not in sys.path:
+            sys.path.insert(0, source_root)
+        from aws_jobs.eeg import Epochs, apply_asr, apply_csp
+
+    epochs = Epochs.from_dataframe(df)
+    steps = _eeg_steps(path)
     if any(algorithm == "asr" for algorithm, _ in steps) and not epochs.calibration.any():
         raise ValueError("ASR requires training epochs marked asr_clean=1")
 
@@ -769,10 +853,10 @@ def _prepare_eeg_run(df, path):
         "folds": [],
     }
 
-    def fold_features(train_idx, val_idx, labels):
+    def fold_features(train_idx, val_idx, labels, selected_path=None):
         train, validation = epochs.signal[train_idx], epochs.signal[val_idx]
         fold = {"train_epochs": len(train), "validation_epochs": len(validation), "steps": []}
-        for algorithm, settings in steps:
+        for algorithm, settings in steps if selected_path is None else _eeg_steps(selected_path):
             if algorithm == "asr":
                 candidates = train_idx[epochs.calibration[train_idx]]
                 if not len(candidates):
@@ -800,6 +884,7 @@ def _prepare_eeg_run(df, path):
 
         return train.reshape(len(train), -1), validation.reshape(len(validation), -1), fold
 
+    fold_features.calibration_indices = np.flatnonzero(epochs.calibration)
     return epochs.labels, fold_features, metadata
 
 
@@ -841,6 +926,9 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
         X, y = _prepare_features(df)
 
     report: Dict[str, Any] = {}
+    search_metadata: Dict[str, Any] = {}
+    if graphStructureSettings.get("hyperOptimizationMinutesPerPipeline") is not None:
+        classifier_options.update(search_path=path, search_metadata=search_metadata)
    
     total = len(path)
     progress_for_one_step = 90/ total
@@ -919,6 +1007,8 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
     duration = max(time.time() - started_at, 0.0)
     if eeg_run:
         report["eegProcessing"] = json.dumps(eeg_metadata, ensure_ascii=False, allow_nan=False)
+    if search_metadata:
+        report["hyperparameterSearch"] = json.dumps(search_metadata, ensure_ascii=False, allow_nan=False)
     report["sampleCount"] = len(y)
     report["duration"] = duration
 

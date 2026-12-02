@@ -39,7 +39,17 @@ A **pipeline** (also called a run) is the computation of one graph path in one q
 | `admissionId`            | ID                       | Id of the current queue admission: new on every queueing, kept by a claim. |
 | `createdAt`, `updatedAt` | Date!                    | Times.                                                                     |
 
-The result has one value per cross-validation fold: `accuracyScores`, `f1Scores`, `rocAucScores`, `optimizationIntermediateScores`, `confusionMatrixes`, `predictionSampleCounts`, plus `sampleCount`, `duration` (seconds), `channelNames` (the class labels), `predictionDataPercent`, `cvDuration` (seconds spent in the folds), `completedFoldCount` and `eegProcessing` (JSON text that describes the EEG processing).
+The result has one value per cross-validation fold: `accuracyScores`, `f1Scores`, `rocAucScores`, `optimizationIntermediateScores`, `confusionMatrixes`, `predictionSampleCounts`, plus `sampleCount`, `duration` (seconds), `channelNames` (the class labels), `predictionDataPercent`, `cvDuration` (seconds spent in final fold training/prediction, excluding search), `completedFoldCount` and `eegProcessing` (JSON text that describes the EEG processing).
+
+`hyperparameterSearch` is optional JSON text with the Optuna method, total search
+budget and a fold-aligned `folds` array. Each fold includes the selected complete
+path in `configuration.path`, suggested parameters, actual classifier parameters,
+inner score and weights, seed, trial counts, search duration and termination
+reason. It is accepted by `ComputationResultPayloadInput` and saved with the
+execution's result. A timeout before any successful trial uses the configured
+path and records `fallbackReason: "no_completed_trial"`; `parameters` and
+`bestScore` are null, while actual refitted classifier parameters are still saved.
+Older results can omit it.
 
 ## Executions
 

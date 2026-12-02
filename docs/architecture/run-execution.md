@@ -75,6 +75,18 @@ Details and the guarantees are in [Claiming runs](../domain/experiments.md#claim
 
 ## Optimization
 
+Parameter selection happens during each pipeline's computation, before the
+experiment-level ranking below. Optuna's TPE sampler jointly searches the
+effective settings of all path stages using inner stratified validation on each
+outer training part. It then refits the winning path on that training part and
+evaluates the outer prediction part. The configured minutes per pipeline are
+divided between outer folds; a subprocess deadline interrupts a slow trial and
+keeps the best completed trial. If none completed successfully, computation
+continues with the configured path's original settings. Final refitting/prediction are outside that
+search budget. Selected paths and search diagnostics are persisted in
+`computingResult.hyperparameterSearch`. See
+[Automatic parameter selection](../../aws-jobs/README.md#automatic-parameter-selection).
+
 1. The user calls `optimizeExperimentRuns` on an experiment in `computing` or `completed`. The backend checks the graph metrics and that **every** pipeline of the experiment is `completed`. The call is also accepted on an experiment that is already in `optimization` when `experiment.optimization.status` is no longer `optimizing`, for example `failed` after the container reported an error. This is the retry path: the experiment does not move to `optimization` again, the backend runs the container again, and the experiment moves to `completed` when it succeeds. While the optimization status is `optimizing` the call is refused.
 2. The experiment moves to `optimization` (not on a retry), and `OptimizationRunner` starts the `aws-jobs-optimization` container on the backend host. It sends the payload (experiment id, backend URL, service token, minutes per pipeline) on stdin.
 3. The container reads the experiment and all its pipelines through GraphQL, normalizes the metric values of the pipelines, ranks them with the metric weights, and reports through `updateExperimentProgress`, `updatePipelineOptimization` (a score for each pipeline) and `updateExperimentOptimizationResult` (the best pipeline and its score).

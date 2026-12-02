@@ -17,6 +17,7 @@ query Pipelines($experimentId: ID!, $queue: ComputationQueue) {
       sampleCount
       cvDuration
       completedFoldCount
+      hyperparameterSearch
     }
     machineInfo {
       hostname

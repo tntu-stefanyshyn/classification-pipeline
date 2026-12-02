@@ -6,6 +6,7 @@ import tempfile
 import threading
 import time
 import unittest
+from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
@@ -14,7 +15,8 @@ try:
     import numpy as np
     import pandas as pd
     from distributed import Client, LocalCluster, get_worker
-    from joblib import Parallel, delayed
+    from joblib import Parallel, delayed, parallel_backend
+    from sklearn.decomposition import FastICA, PCA
     from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_auc_score
     from sklearn.model_selection import StratifiedShuffleSplit
     from sklearn.pipeline import make_pipeline
@@ -47,6 +49,109 @@ class DaskComputeTests(unittest.TestCase):
         self.X = pd.DataFrame(rng.normal(size=(40, 3)), columns=["a", "b", "c"])
         self.y = pd.Series(np.where(self.X.a > 0, "left", "right"))
         self.nodes = [{"stage": "PREPROCESSING", "technology": "Normalize"}]
+
+    def test_repeated_evaluation_never_fits_scaler_ica_pca_or_classifier_on_test_data(self):
+        # Exercise the driver as well as the folds: preprocessing the full frame
+        # in run_compute would leak even if each fold's Pipeline.fit were safe.
+        nodes = self.nodes + [
+            {"stage": "FEATURE_EXTRACTION", "technology": "ICA", "settings": [
+                {"key": "n_components", "value": "3"},
+                {"key": "random_state", "value": "7"},
+                {"key": "max_iter", "value": "1000"},
+            ]},
+            {"stage": "DIMENSIONALITY_REDUCTION", "technology": "PCA", "settings": [
+                {"key": "n_components", "value": "2"},
+            ]},
+        ]
+        classifier_node = {"stage": "CLASSIFICATION", "technology": "SVM", "settings": [
+            {"key": "kernel", "value": "linear"},
+            {"key": "random_state", "value": "7"},
+        ]}
+        frame = self.X.copy()
+        # Unequal feature scales make preprocessing the full frame observable.
+        frame["b"] *= 100
+        frame["c"] += np.arange(len(frame)) ** 2
+        frame.insert(0, "class", self.y)
+        expected_inputs, expected_metrics = [], []
+        for train_idx, test_idx in StratifiedShuffleSplit(
+            n_splits=3, test_size=0.25, random_state=7
+        ).split(self.X, self.y):
+            train, test = frame.iloc[train_idx, 1:], frame.iloc[test_idx, 1:]
+            inputs = []
+            for transformer in (
+                StandardScaler(), FastICA(n_components=3, random_state=7, max_iter=1000),
+                PCA(n_components=2),
+            ):
+                inputs.append((np.asarray(train).copy(), np.asarray(test).copy()))
+                train = transformer.fit_transform(train)
+                test = transformer.transform(test)
+            inputs.append((train, test))
+            expected_inputs.append(inputs)
+            model = SVC(kernel="linear", probability=True, random_state=7)
+            model.fit(train, self.y.iloc[train_idx])
+            truth, predicted = self.y.iloc[test_idx], model.predict(test)
+            accuracy = accuracy_score(truth, predicted)
+            f1 = f1_score(truth, predicted, average="weighted")
+            auc = roc_auc_score(truth, model.predict_proba(test)[:, 1])
+            expected_metrics.append((accuracy, f1, auc, np.linalg.norm([accuracy, f1, auc]),
+                confusion_matrix(truth, predicted, labels=["left", "right"]).tolist()))
+
+        calls, models = {}, []
+        build_pipeline = self.worker._build_pipeline
+
+        def capture_pipeline(*args):
+            model = build_pipeline(*args)
+            models.append(model)
+            return model
+
+        def audit(method_name, original):
+            def invoke(estimator, values, *args, **kwargs):
+                calls.setdefault(id(estimator), []).append((method_name, np.asarray(values).copy()))
+                return original(estimator, values, *args, **kwargs)
+            return invoke
+
+        with ExitStack() as stack:
+            for cls in (StandardScaler, FastICA, PCA, SVC):
+                methods = ("fit",) if cls is SVC else ("fit", "fit_transform", "transform")
+                for method_name in methods:
+                    stack.enter_context(patch.object(cls, method_name, audit(method_name, getattr(cls, method_name))))
+            stack.enter_context(patch.object(self.worker, "_build_pipeline", capture_pipeline))
+            # Keep real Joblib and fold computation, with no network/worker startup.
+            stack.enter_context(patch.object(self.worker, "_dask_backend", return_value=parallel_backend("sequential")))
+            stack.enter_context(patch.object(self.worker, "_emit"))
+            stack.enter_context(patch.object(self.worker, "_fetch_path_from_backend", return_value=(
+                nodes + [classifier_node], "file-1", {"folds": 3, "predictDataPercent": 25},
+            )))
+            stack.enter_context(patch.object(self.worker, "_load_dataframe", return_value=frame))
+            stack.enter_context(patch.dict(os.environ, {"COMPUTE_BACKEND_URL": "http://backend/graphql"}))
+            report = self.worker.run_compute({"pipelineId": "pipeline", "executionId": "1"})
+
+        self.assertEqual(len(models), 3)
+        components = [component for model in models for _, component in model.steps]
+        self.assertEqual(len({id(component) for component in components}), 12)
+        # Also reject any fitting outside the three fold pipelines.
+        self.assertEqual(set(calls), {id(component) for component in components})
+        for model, inputs in zip(models, expected_inputs):
+            self.assertEqual([type(component) for _, component in model.steps], [StandardScaler, FastICA, PCA, SVC])
+            for (_, component), (train, test) in zip(model.steps, inputs):
+                component_calls = calls[id(component)]
+                for method_name, values in component_calls:
+                    if method_name in {"fit", "fit_transform"}:
+                        np.testing.assert_allclose(values, train, atol=1e-12)
+                if isinstance(component, SVC):
+                    self.assertEqual([name for name, _ in component_calls], ["fit"])
+                else:
+                    self.assertEqual(sum(name == "fit_transform" for name, _ in component_calls), 1)
+                    test_transforms = [values for name, values in component_calls if name == "transform" and len(values) == 10]
+                    self.assertTrue(test_transforms)
+                    for values in test_transforms:
+                        np.testing.assert_allclose(values, test, atol=1e-12)
+        for index, key in enumerate(("accuracyScores", "f1Scores", "rocAucScores", "optimizationIntermediateScores")):
+            np.testing.assert_allclose(report[key], [metrics[index] for metrics in expected_metrics])
+        self.assertEqual(report["confusionMatrixes"], [metrics[4] for metrics in expected_metrics])
+        self.assertEqual(report["predictionSampleCounts"], [10, 10, 10])
+        self.assertEqual(report["completedFoldCount"], 3)
+        self.assertEqual(report["predictionDataPercent"], 25)
 
     def test_pipeline_fits_scaler_and_pca_only_on_training_rows(self):
         nodes = self.nodes + [{

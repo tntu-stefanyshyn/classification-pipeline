@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Types } from 'mongoose';
+import { PipelineModel } from '../../../core/pipeline/models/PipelineModel';
 
 import { buildGraphqlSchema, executeGraphql, toPlainValue } from '../../../test/graphqlTestUtils';
 import { stub } from '../../../test/testUtils';
@@ -8,6 +9,31 @@ import { AuthFlow } from '../../auth/services/AuthFlow';
 import { ExperimentAccess } from '../../experiments/services/ExperimentAccess';
 import { ComputationManager } from '../services/ComputationManager';
 import { ComputationResolver } from './computation';
+
+test('pipeline result retains selected parameters when cast for MongoDB storage', () => {
+  const selection = JSON.stringify({
+    method: 'optuna.TPESampler',
+    folds: [
+      {
+        configuration: {
+          path: [{ technology: 'PCA', settings: [{ key: 'n_components', value: '2' }] }],
+        },
+      },
+    ],
+  });
+  const pipeline = new PipelineModel({
+    computingResult: {
+      accuracyScores: [0.9],
+      f1Scores: [0.9],
+      rocAucScores: [0.9],
+      sampleCount: 40,
+      duration: 3,
+      channelNames: ['a', 'b'],
+      hyperparameterSearch: selection,
+    },
+  });
+  assert.equal(pipeline.toObject().computingResult?.hyperparameterSearch, selection);
+});
 
 test('Computation GraphQL executes optimization and run lifecycle mutations', async (t) => {
   const schema = buildGraphqlSchema([ComputationResolver]);
@@ -206,6 +232,8 @@ test('Computation GraphQL executes optimization and run lifecycle mutations', as
             predictionSampleCount: 12,
             predictionDataPercent: 20,
             eegProcessing: '{"code_sha256":"test-source"}',
+            hyperparameterSearch:
+              '{"method":"optuna.TPESampler","folds":[{"parameters":{"1:svm.c":2.5}}]}',
           },
         },
       },
@@ -291,6 +319,8 @@ test('Computation GraphQL executes optimization and run lifecycle mutations', as
           predictionSampleCount: 12,
           predictionDataPercent: 20,
           eegProcessing: '{"code_sha256":"test-source"}',
+          hyperparameterSearch:
+            '{"method":"optuna.TPESampler","folds":[{"parameters":{"1:svm.c":2.5}}]}',
         },
       },
     ],

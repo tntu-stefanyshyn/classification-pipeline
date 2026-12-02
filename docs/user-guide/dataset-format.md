@@ -67,6 +67,13 @@ every class in both parts approximately (a stratified random split). The size of
 **Prediction data percentage** in the graph settings (not by the number of splits). This gives
 these requirements:
 
+Automatic parameter selection also splits each training part internally. Every
+outer training part must contain **at least two examples of every class** (epochs
+for EEG paths), or the run fails before selection. ASR reserves one marked clean
+epoch from the outer training part for calibration in every inner split; after
+reserving it, at least two examples per class must remain. Prediction epochs
+cannot be used for calibration. Use more examples and clean epochs for reliable splits.
+
 | Requirement                                  | Details                                                                                   |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | At least two classes                         | The first column must contain at least two different labels.                              |

@@ -129,7 +129,7 @@ type ComputationResultPayload {
   confusionMatrixes: [[[Int!]!]!]
 
   """
-  Seconds spent in the cross-validation folds (training and prediction), without the time spent on reading and preparing the data.
+  Seconds spent in final fold training and prediction, excluding hyperparameter search and data loading.
   """
   cvDuration: Float
 
@@ -143,6 +143,11 @@ type ComputationResultPayload {
 
   """Weighted F1 score of each fold, from 0 to 1."""
   f1Scores: [Float!]!
+
+  """
+  JSON text with the Optuna method, search budget and fold-aligned selected path settings, classifier parameters, inner scores and trial counts. Empty for runs without search.
+  """
+  hyperparameterSearch: String
 
   """
   Length of the vector of the three metrics of each fold (an intermediate value for the optimization).
@@ -184,7 +189,7 @@ input ComputationResultPayloadInput {
   confusionMatrixes: [[[Int!]!]!]!
 
   """
-  Seconds spent in the cross-validation folds (training and prediction), without the time spent on reading and preparing the data.
+  Seconds spent in final fold training and prediction, excluding hyperparameter search and data loading.
   """
   cvDuration: Float
 
@@ -198,6 +203,11 @@ input ComputationResultPayloadInput {
 
   """Weighted F1 score of each fold, from 0 to 1."""
   f1Scores: [Float!]!
+
+  """
+  JSON text with the Optuna method, search budget and fold-aligned selected path settings, classifier parameters, inner scores and trial counts. Empty for runs without search.
+  """
+  hyperparameterSearch: String
 
   """
   Length of the vector of the three metrics of each fold (an intermediate value for the optimization).

@@ -17,6 +17,8 @@ dependencies = [
   "asrpy==0.0.8",
   "joblib>=1.4,<2",
   "dask[distributed]>=2024.4,<2027",
+  "optuna>=4,<6",
+  "cloudpickle>=3,<4",
   "pydantic>=2.9,<3",
   "python-dotenv>=1.0,<2",
   "pyyaml>=6.0,<7",

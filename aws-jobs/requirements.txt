@@ -2,7 +2,7 @@ boto3>=1.35,<2
 pandas>=2.2,<3
 scikit-learn>=1.5,<2
 numpy>=1.26,<2.4
-mne==1.10.2
+mne==1.12.1
 asrpy==0.0.8
 joblib>=1.4,<2
 dask[distributed]>=2024.4,<2027

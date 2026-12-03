@@ -466,15 +466,20 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       }
 
       const labels = pipeline.channelNames ?? [];
+      const hasFoldMatrices = Boolean(pipeline.computingResult?.confusionMatrixes?.length);
       return pipeline.confusionMatrices
         .map((matrix, matrixIndex) => {
+          const matrixTitle = hasFoldMatrices
+            ? `Крок перехресної валідації ${matrixIndex + 1} з ${pipeline.confusionMatrices.length}`
+            : 'Матриця невідповідностей';
           const rowCount = matrix.length;
           const colCount = matrix.reduce((max, row) => Math.max(max, row.length), 0);
           const size = Math.max(rowCount, colCount);
           if (size === 0) {
             return `
               <div class="matrix">
-                <p class="muted">Крок ${matrixIndex + 1}: порожня матриця.</p>
+                <div class="matrix-title">${matrixTitle}</div>
+                <p class="muted">Порожня матриця.</p>
               </div>
             `;
           }
@@ -506,6 +511,7 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
           return `
             <div class="matrix">
               <table class="table matrix-table">
+                <caption class="matrix-title">${matrixTitle}</caption>
                 <thead>
                   <tr><th></th>${header}</tr>
                 </thead>
@@ -650,20 +656,25 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       scoreLabel: string;
       scoreValue: number | null;
       titleIndex?: number;
-    }) => `
+    }) => {
+      const panelHeading = titleIndex ? 'h4' : 'h3';
+      const subsectionHeading = titleIndex ? 'h5' : 'h4';
+      return `
       <div class="pipeline-stack">
         <div class="pipeline-head">
           <div>
-            <div class="pipeline-title">${titleIndex ? `${titleIndex}. ` : ''}${escapeHtml(
-              pipeline.pathLabel
-            )}</div>
+            ${
+              titleIndex
+                ? `<h3 class="pipeline-title" id="pipeline-detail-${titleIndex}">4.${titleIndex}. ${escapeHtml(pipeline.pathLabel)}</h3>`
+                : `<div class="pipeline-title">${escapeHtml(pipeline.pathLabel)}</div>`
+            }
           </div>
           <div class="badge">${escapeHtml(formatQueue(pipeline.queue))}</div>
         </div>
 
         <div class="pipeline-panels">
           <div class="pipeline-panel-card">
-            <h3>Деталі конвеєра</h3>
+            <${panelHeading}>Деталі конвеєра</${panelHeading}>
             <table class="table compact">
               <tbody>
                 <tr><th>Черга</th><td>${escapeHtml(formatQueue(pipeline.queue))}</td></tr>
@@ -674,13 +685,13 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
               </tbody>
             </table>
             <div class="subsection">
-              <h4>Параметри етапів</h4>
+              <${subsectionHeading}>Параметри етапів</${subsectionHeading}>
               ${renderPipelineStageSettings(pipeline)}
             </div>
           </div>
 
           <div class="pipeline-panel-card">
-            <h3>Метрики</h3>
+            <${panelHeading}>Метрики</${panelHeading}>
             <table class="table compact">
               <tbody>
                 <tr><th>Середня точність</th><td>${formatNumber(pipeline.avgAccuracy)}</td></tr>
@@ -690,23 +701,33 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
               </tbody>
             </table>
             <div class="subsection">
-              <h4>Проміжні метрики по кроках</h4>
+              <${subsectionHeading}>Проміжні метрики по кроках</${subsectionHeading}>
               ${renderFoldMetrics(pipeline)}
             </div>
           </div>
 
           <div class="pipeline-panel-card">
-            <h3>Матриця невідповідностей</h3>
+            <${panelHeading}>${pipeline.confusionMatrices.length > 1 ? 'Матриці невідповідностей' : 'Матриця невідповідностей'}</${panelHeading}>
             ${renderConfusionMatrices(pipeline)}
           </div>
 
           <div class="pipeline-panel-card">
-            <h3>Проміжні оцінки оптимізації</h3>
+            <${panelHeading}>Проміжні оцінки оптимізації</${panelHeading}>
             ${renderIntermediateOptimizationScores(pipeline)}
           </div>
         </div>
       </div>
     `;
+    };
+
+    const pipelineContents = pipelineDetails.length
+      ? `<ol class="toc-sublist">${pipelineDetails
+          .map(
+            (pipeline, index) =>
+              `<li><a class="toc-link" href="#pipeline-detail-${index + 1}">4.${index + 1}. ${escapeHtml(pipeline.pathLabel)}</a></li>`
+          )
+          .join('')}</ol>`
+      : '';
 
     const pipelineBlocks =
       pipelineDetails.length === 0
@@ -741,11 +762,12 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       h1 { font-size: 22px; margin: 0 0 8px; }
       h2 { font-size: 19px; margin: 0 0 10px; }
       h3 { font-size: 15px; margin: 0 0 8px; }
-      h4 { font-size: 14px; margin: 0 0 8px; }
+      h4, h5 { font-size: 14px; margin: 0 0 8px; }
+      h2, h3, h4, h5 { page-break-after: avoid; }
       .meta { font-size: 12px; color: #475569; margin-bottom: 0; }
-      .section { margin: 14px 0 18px; page-break-inside: avoid; }
+      .section { margin: 14px 0 18px; }
       .section:first-of-type { margin-top: 0; }
-      .card { background: var(--card-bg); border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+      .card { background: var(--card-bg); border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; page-break-inside: avoid; }
       .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
       .file-card { display: flex; flex-direction: column; gap: 8px; }
@@ -764,22 +786,24 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       .value { font-size: 13px; font-weight: 600; color: #0f172a; word-break: break-word; }
       .muted { color: #64748b; font-size: 12px; }
       .alert { border-radius: 10px; border: 1px solid #f59e0b; background: #fffbeb; color: #92400e; padding: 10px 12px; font-size: 12px; margin-bottom: 10px; }
-      .pipeline-stack { margin-bottom: 12px; page-break-inside: avoid; }
-      .pipeline-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-      .pipeline-title { font-size: 14px; font-weight: 700; }
+      .pipeline-stack { margin-bottom: 12px; }
+      .pipeline-stack + .pipeline-stack { margin-top: 20px; padding-top: 14px; border-top: 1px solid #cbd5e1; }
+      .pipeline-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; page-break-inside: avoid; page-break-after: avoid; }
+      .pipeline-title { font-size: 14px; font-weight: 700; margin: 0; }
       .badge { display: inline-block; padding: 5px 10px; border-radius: 999px; background: #e2e8f0; color: #0f172a; font-size: 11px; font-weight: 700; }
-      .pipeline-panels { display: grid; grid-template-columns: 1fr; gap: 10px; }
-      .pipeline-panel-card { border: 1px solid #e2e8f0; border-radius: 12px; background: var(--card-bg); padding: 10px; }
+      .pipeline-panel-card { border: 1px solid #e2e8f0; border-radius: 12px; background: var(--card-bg); padding: 10px; margin-bottom: 10px; page-break-inside: avoid; }
       .subsection { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
       .table { width: 100%; border-collapse: collapse; }
       .table th, .table td { text-align: left; border-bottom: 1px solid #e2e8f0; padding: 6px; font-size: 12px; }
       .table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
       .table.compact th, .table.compact td { padding: 4px 6px; font-size: 11px; }
       .matrix { margin-bottom: 10px; }
-      .matrix-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-      .matrix-table th, .matrix-table td { text-align: center; }
-      .matrix-table thead th:first-child { width: 86px; min-width: 86px; max-width: 86px; white-space: normal; line-height: 1.2; }
-      .matrix-table tbody th { width: 86px; min-width: 86px; max-width: 86px; white-space: normal; line-height: 1.2; word-break: break-word; text-align: left; }
+      .matrix-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; text-align: left; }
+      .matrix-table { table-layout: fixed; }
+      .matrix-table th, .matrix-table td { padding: 3px 0.5px; font-size: 8.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+      .matrix-table th { font-size: 8px; letter-spacing: 0; }
+      .matrix-table thead th:first-child, .matrix-table tbody th { width: 64px; white-space: normal; }
+      .matrix-table tbody th { text-align: left; }
       .chart-row { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
       .chart-rank { font-size: 12px; font-weight: 700; color: #475569; }
       .chart-main { display: flex; flex-direction: column; gap: 3px; }
@@ -792,6 +816,8 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       .toc-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
       .toc-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
       .toc-list li { margin: 0; font-size: 15px; color: #0f172a; line-height: 1.35; }
+      .toc-sublist { margin: 8px 0 0; padding-left: 16px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      .toc-sublist li { font-size: 12px; }
       .toc-link { color: #0f172a; text-decoration: none; }
       .charts-sheet { page-break-after: always; }
       .charts-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -816,11 +842,11 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
         <li><a class="toc-link" href="#section-intro">Вступ і контекст</a></li>
         <li><a class="toc-link" href="#section-best-pipeline">Найефективніший конвеєр</a></li>
         <li><a class="toc-link" href="#section-charts">Порівняльний графічний аналіз конвеєрів</a></li>
-        <li><a class="toc-link" href="#section-details">Детальний розбір кожного конвеєра</a></li>
+        <li><a class="toc-link" href="#section-details">Детальний розбір кожного конвеєра</a>${pipelineContents}</li>
       </ol>
     </div>
 
-    <div class="section">
+    <div class="section page-break">
       <h2 id="section-intro">1. Вступ і контекст</h2>
       <div class="card">
         <h3>Використаний файл</h3>
@@ -922,7 +948,7 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
       </div>
     </div>
 
-    <div class="section">
+    <div class="section page-break">
       <h2 id="section-details">4. Детальний розбір кожного конвеєра</h2>
       ${pipelineBlocks}
     </div>

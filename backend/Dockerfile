@@ -1,6 +1,6 @@
 FROM docker:29-cli AS docker-cli
 
-FROM node:24-slim
+FROM node:26-slim
 # docker CLI: the backend starts compute containers through the mounted docker.sock
 # Use the official CLI; Debian's docker.io can be too old for the host daemon.
 COPY --from=docker-cli /usr/local/bin/docker /usr/local/bin/docker

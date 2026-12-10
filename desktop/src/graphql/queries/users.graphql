@@ -1,0 +1,9 @@
+query Users {
+  users {
+    _id
+    email
+    name
+    role
+    isBlocked
+  }
+}

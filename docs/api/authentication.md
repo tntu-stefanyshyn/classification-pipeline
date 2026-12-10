@@ -11,6 +11,31 @@ An empty `BACKEND_SERVICE_TOKEN` matches nothing, so worker operations stay clos
 
 ## Who can call what
 
+### Account roles and administration
+
+Accounts have `role` (`RESEARCHER` or `ADMIN`) and `isBlocked` (boolean).
+Existing accounts without these fields and newly registered accounts default to active
+researchers. Registration does not accept role or blocked state. Administrators retain
+the same ownership restrictions for files, experiments, configurations and reports.
+
+Only administrators may call `users`, `blockUser(_id)`, `unblockUser(_id)` and
+`changeUserRole(_id, role)`. Researchers receive `FORBIDDEN`; unsigned requests receive
+`UNAUTHENTICATED`. Administrators cannot block themselves or remove their own admin role.
+A blocked account cannot log in, refresh its session or authenticate an existing JWT.
+Login with correct credentials for a blocked account reports `ACCOUNT_BLOCKED`, displayed
+as a localized message on the login form; existing blocked sessions receive `UNAUTHENTICATED`.
+Unblocking restores access. The desktop exposes these actions at `/app/users`.
+
+To appoint the first administrator, register an account, then run from the repository root
+with the backend's `MONGODB_URI` configured (the command also loads `backend/.env`):
+
+```bash
+npm run admin:grant --workspace backend -- user@example.com
+```
+
+This grants the role to an existing active account. It does not create or unblock accounts.
+Sign in again or reload the desktop app to refresh the role used by navigation.
+
 | Operation                                                                                                                                                          | User JWT                   | Service token |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | ------------- |
 | `enqueueExperimentRuns`, `queueExperimentRuns`, `stopExperimentRun`, `pauseExperimentRuns`, `resumeExperimentRuns`, `optimizeExperimentRuns`                       | Owner of the experiment    | Rejected      |

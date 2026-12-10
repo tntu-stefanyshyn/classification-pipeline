@@ -5,3 +5,6 @@ export const UNAUTHENTICATED = 'UNAUTHENTICATED';
 
 /** A login with a wrong email or password: shown on the form, never refreshes a session. */
 export const INVALID_CREDENTIALS = 'INVALID_CREDENTIALS';
+
+/** Correct credentials for a blocked account: shown on the login form. */
+export const ACCOUNT_BLOCKED = 'ACCOUNT_BLOCKED';

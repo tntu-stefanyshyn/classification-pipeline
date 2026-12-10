@@ -69,3 +69,12 @@ test('setFormikFormErrorFromApollo writes translated form-level error', () => {
 
   assert.deepEqual(calls, [['form', 'Перевірте введені дані.']]);
 });
+test('blocked accounts receive an account access message on the login form', () => {
+  assert.equal(
+    translateGraphQLError({
+      message: 'Account is blocked',
+      extensions: { code: 'ACCOUNT_BLOCKED' },
+    }),
+    'Ваш обліковий запис заблоковано. Зверніться до адміністратора.'
+  );
+});

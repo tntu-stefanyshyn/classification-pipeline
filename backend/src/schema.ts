@@ -2,6 +2,7 @@ import { buildSchemaSync } from 'type-graphql';
 
 import { User } from './core/user';
 import { Auth } from './modules/auth/graphql/Auth';
+import { Users } from './modules/users/graphql/Users';
 import { Health } from './graphql/Health';
 import { ServerInfoApi } from './graphql/ServerInfo';
 import { Experiments } from './modules/experiments/graphql/Experiments';
@@ -18,6 +19,7 @@ export const buildAppSchema = (emitSchemaFile?: string) =>
     resolvers: [
       Health,
       Auth,
+      Users,
       ServerInfoApi,
       Experiments,
       Technologies,

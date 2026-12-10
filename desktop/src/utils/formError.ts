@@ -12,6 +12,7 @@ const getErrorMessages = () => {
 
 // Errors the backend marks with a stable `extensions.code`.
 const getCodeMessages = (): Record<string, string> => ({
+  ACCOUNT_BLOCKED: getMessages(localeService.getLocale()).errors.accountBlocked,
   INVALID_CREDENTIALS: getMessages(localeService.getLocale()).errors.invalidCredentials,
 });
 

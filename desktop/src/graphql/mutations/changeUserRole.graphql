@@ -1,0 +1,7 @@
+mutation ChangeUserRole($_id: ID!, $role: UserRole!) {
+  changeUserRole(_id: $_id, role: $role) {
+    _id
+    role
+    isBlocked
+  }
+}

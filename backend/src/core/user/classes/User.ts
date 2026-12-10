@@ -2,6 +2,7 @@ import { prop } from '@typegoose/typegoose';
 import { TimeStamps } from '@typegoose/typegoose/lib/defaultClasses';
 import { Types } from 'mongoose';
 import { Field, ID, ObjectType } from 'type-graphql';
+import { UserRole } from '../enums/UserRole';
 
 @ObjectType({ description: 'A registered user.' })
 export class User extends TimeStamps {
@@ -18,6 +19,16 @@ export class User extends TimeStamps {
   @Field({ nullable: true, description: 'Display name.' })
   @prop({ trim: true })
   name?: string;
+
+  @Field(() => UserRole, {
+    description: 'Account role. Administrators retain owner-scoped research access.',
+  })
+  @prop({ type: String, enum: UserRole, default: UserRole.RESEARCHER })
+  role!: UserRole;
+
+  @Field({ description: 'Whether access to this account is blocked.' })
+  @prop({ default: false })
+  isBlocked!: boolean;
 
   @Field(() => Date, { nullable: true, description: 'When the account was created.' })
   declare createdAt?: Date;

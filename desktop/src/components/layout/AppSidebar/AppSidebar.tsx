@@ -4,6 +4,7 @@ import type { AppSidebarProps } from './AppSidebar.types';
 import { useI18n } from '../../../i18n';
 
 const AppSidebar: FC<AppSidebarProps> = ({
+  isAdmin = false,
   onLogout,
   isOpen = true,
   isMobile = false,
@@ -29,6 +30,14 @@ const AppSidebar: FC<AppSidebarProps> = ({
       to: '/app/files',
     },
   ];
+
+  if (isAdmin) {
+    navItems.push({
+      label: messages.sidebar.nav.users.label,
+      hint: messages.sidebar.nav.users.hint,
+      to: '/app/users',
+    });
+  }
 
   return (
     <aside className={`app-sidebar ${isOpen ? 'open' : ''} ${isMobile ? 'mobile' : ''}`}>

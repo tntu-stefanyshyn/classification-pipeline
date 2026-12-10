@@ -19,6 +19,7 @@ const stubReactHooks = (t: TestContext, compiledFile: string, seededValues: unkn
 
   stubResolvedModule(t, compiledFile, 'react', {
     ...React,
+    useContext: () => null,
     useState: state.useState,
     useMemo: <T,>(factory: () => T) => factory(),
     useCallback: <T extends (...args: any[]) => any>(callback: T) => callback,

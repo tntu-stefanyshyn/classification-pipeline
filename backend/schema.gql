@@ -582,6 +582,9 @@ input LoginInput {
 }
 
 type Mutation {
+  """Blocks account access. Administrators only."""
+  blockUser(_id: ID!): User!
+
   """
   Moves the experiment along the allowed status transitions. Moving to `computing` checks the dataset file and generates the pipelines.
   """
@@ -597,6 +600,9 @@ type Mutation {
     """The pipeline and the status to move to."""
     input: ChangePipelineStatusInput!
   ): Boolean!
+
+  """Changes an account role. Administrators only."""
+  changeUserRole(_id: ID!, role: UserRole!): User!
 
   """
   Takes the next queued pipeline of a queue for a worker, atomically, and starts a new execution. Returns `null` when nothing is queued. Worker operation (service token).
@@ -752,6 +758,9 @@ type Mutation {
     """Id of the pipeline to stop."""
     input: StopExperimentRunInput!
   ): Pipeline!
+
+  """Restores account access. Administrators only."""
+  unblockUser(_id: ID!): User!
 
   """
   Changes the name, description, file, graph nodes, graph settings or computation mode. Rejected once computations have started, except for attaching a file to an experiment that has none.
@@ -1074,6 +1083,9 @@ type Query {
 
   """The files of the signed-in user, newest first."""
   uploadedFiles: [UploadedFile!]!
+
+  """Lists accounts, roles and status. Administrators only."""
+  users: [User!]!
 }
 
 """Data for creating an account."""
@@ -1334,9 +1346,21 @@ type User {
   """Email address, unique and stored in lower case."""
   email: String!
 
+  """Whether access to this account is blocked."""
+  isBlocked: Boolean!
+
   """Display name."""
   name: String
 
+  """Account role. Administrators retain owner-scoped research access."""
+  role: UserRole!
+
   """When the account was last changed."""
   updatedAt: DateTimeISO
+}
+
+"""Researcher or account administrator."""
+enum UserRole {
+  ADMIN
+  RESEARCHER
 }

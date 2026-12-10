@@ -3,9 +3,13 @@ import type { MiddlewareFn } from 'type-graphql';
 
 import { AuthenticationError } from '../classes/AuthenticationError';
 import { InvalidCredentialsError } from '../classes/InvalidCredentialsError';
-import { INVALID_CREDENTIALS, UNAUTHENTICATED } from '../constants/errorCodes';
+import { ForbiddenError } from '../classes/ForbiddenError';
+import { AccountBlockedError } from '../classes/AccountBlockedError';
+import { ACCOUNT_BLOCKED, INVALID_CREDENTIALS, UNAUTHENTICATED } from '../constants/errorCodes';
 
 const codeOf = (error: unknown) => {
+  if (error instanceof ForbiddenError) return 'FORBIDDEN';
+  if (error instanceof AccountBlockedError) return ACCOUNT_BLOCKED;
   if (error instanceof AuthenticationError) return UNAUTHENTICATED;
   if (error instanceof InvalidCredentialsError) return INVALID_CREDENTIALS;
   return null;

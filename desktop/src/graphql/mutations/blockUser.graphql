@@ -1,0 +1,7 @@
+mutation BlockUser($_id: ID!) {
+  blockUser(_id: $_id) {
+    _id
+    role
+    isBlocked
+  }
+}

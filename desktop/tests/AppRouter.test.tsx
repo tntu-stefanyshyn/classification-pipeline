@@ -71,6 +71,9 @@ const stubRouterPages = (t: any) => {
         'data-logout': String(Boolean(onLogout)),
       }),
   });
+  stubResolvedModule(t, routerCompiledFile, '../../pages/private/UsersPage', {
+    UsersPage: () => React.createElement('div', { 'data-page': 'users' }),
+  });
   stubResolvedModule(t, routerCompiledFile, '../../pages/public/LoginPage', {
     LoginPage: ({ onLoginSuccess }: any) =>
       React.createElement('div', {
@@ -229,3 +232,28 @@ test('AppRouter keeps the user signed in when the me query fails', (t) => {
   assert.match(html, /data-page="dashboard"/);
   assert.doesNotMatch(html, /navigate:\/login/);
 });
+
+for (const [role, expected] of [
+  ['ADMIN', 'data-page="users"'],
+  ['RESEARCHER', 'navigate:/app'],
+  [undefined, 'navigate:/app'],
+]) {
+  test(`AppRouter restricts users page for role ${role}`, (t) => {
+    stubResolvedModule(
+      t,
+      routerCompiledFile,
+      'react-router-dom',
+      createReactRouterDomStub('/app/users')
+    );
+    stubRouterPages(t);
+    stubResolvedModule(t, routerCompiledFile, './graphql', {
+      useMeQuery: () => ({ data: { me: { _id: 'user-1', role } }, loading: false, error: null }),
+    });
+    const { default: Router } =
+      loadFreshModule<typeof import('../src/router/AppRouter/AppRouter')>(routerModulePath);
+    const html = renderToStaticMarkup(
+      <Router isAuthenticated onLoginSuccess={() => undefined} onLogout={() => undefined} />
+    );
+    assert.ok(html.includes(expected!));
+  });
+}

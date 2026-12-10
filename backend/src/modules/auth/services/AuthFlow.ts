@@ -12,6 +12,7 @@ import { LoginInput } from '../classes/LoginInput';
 import { RegisterInput } from '../classes/RegisterInput';
 import { AuthenticationError } from '../classes/AuthenticationError';
 import { InvalidCredentialsError } from '../classes/InvalidCredentialsError';
+import { AccountBlockedError } from '../classes/AccountBlockedError';
 import { SessionStore } from './SessionStore';
 
 export class AuthFlow {
@@ -46,6 +47,10 @@ export class AuthFlow {
       throw new InvalidCredentialsError();
     }
 
+    if (user.isBlocked) {
+      throw new AccountBlockedError();
+    }
+
     return this.startSession(user);
   }
 
@@ -57,7 +62,7 @@ export class AuthFlow {
   async refreshSession(refreshToken: string, attemptId?: string | null): Promise<AuthPayload> {
     const next = await this.sessions.rotate(refreshToken, attemptId);
     const user = await UserModel.findById(next.userId);
-    if (!user) {
+    if (!user || user.isBlocked) {
       await this.sessions.revoke(next.refreshToken);
       throw AuthenticationError.sessionExpired();
     }
@@ -95,6 +100,10 @@ export class AuthFlow {
     const user = await UserModel.findById(userId);
     if (!user) {
       throw new AuthenticationError('User not found');
+    }
+
+    if (user.isBlocked) {
+      throw new AuthenticationError('Account is blocked');
     }
 
     return user;

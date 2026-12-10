@@ -5,6 +5,9 @@ import { ExperimentsPage } from '../../pages/private/ExperimentsPage';
 import { ExperimentDetailsPage } from '../../pages/private/ExperimentDetailsPage';
 import { ExperimentConstructorPage } from '../../pages/private/ExperimentConstructorPage';
 import { FilesPage } from '../../pages/private/FilesPage';
+import { UsersPage } from '../../pages/private/UsersPage';
+import { CurrentUserContext } from '../../contexts/CurrentUserContext';
+import { UserRole } from '../../graphql/types.generated';
 import { LoginPage } from '../../pages/public/LoginPage';
 import { RegisterPage } from '../../pages/public/RegisterPage';
 import { useMeQuery } from './graphql';
@@ -26,65 +29,85 @@ const AppRouter: FC<AppRouterProps> = ({ isAuthenticated, onLoginSuccess, onLogo
 
   return (
     <HashRouter>
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            resolvedAuth ? (
-              <Navigate to="/app" replace />
-            ) : (
-              <LoginPage onLoginSuccess={onLoginSuccess} />
-            )
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            resolvedAuth ? (
-              <Navigate to="/app" replace />
-            ) : (
-              <RegisterPage onRegisterSuccess={onLoginSuccess} />
-            )
-          }
-        />
-        <Route
-          path="/app"
-          element={
-            resolvedAuth ? <DashboardPage onLogout={onLogout} /> : <Navigate to="/login" replace />
-          }
-        />
-        <Route
-          path="/app/experiments"
-          element={
-            resolvedAuth ? (
-              <ExperimentsPage onLogout={onLogout} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        <Route
-          path="/app/files"
-          element={
-            resolvedAuth ? <FilesPage onLogout={onLogout} /> : <Navigate to="/login" replace />
-          }
-        />
-        <Route
-          path="/app/experiments/:id"
-          element={
-            resolvedAuth ? (
-              <ExperimentDetailsPage onLogout={onLogout} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        <Route
-          path="/app/experiments/:id/constructor"
-          element={resolvedAuth ? <ExperimentConstructorPage /> : <Navigate to="/login" replace />}
-        />
-        <Route path="*" element={<Navigate to={resolvedAuth ? '/app' : '/login'} replace />} />
-      </Routes>
+      <CurrentUserContext.Provider value={data?.me ?? null}>
+        <Routes>
+          <Route
+            path="/login"
+            element={
+              resolvedAuth ? (
+                <Navigate to="/app" replace />
+              ) : (
+                <LoginPage onLoginSuccess={onLoginSuccess} />
+              )
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              resolvedAuth ? (
+                <Navigate to="/app" replace />
+              ) : (
+                <RegisterPage onRegisterSuccess={onLoginSuccess} />
+              )
+            }
+          />
+          <Route
+            path="/app"
+            element={
+              resolvedAuth ? (
+                <DashboardPage onLogout={onLogout} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/app/experiments"
+            element={
+              resolvedAuth ? (
+                <ExperimentsPage onLogout={onLogout} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/app/files"
+            element={
+              resolvedAuth ? <FilesPage onLogout={onLogout} /> : <Navigate to="/login" replace />
+            }
+          />
+          <Route
+            path="/app/users"
+            element={
+              !resolvedAuth ? (
+                <Navigate to="/login" replace />
+              ) : data?.me?.role === UserRole.ADMIN ? (
+                <UsersPage onLogout={onLogout} />
+              ) : (
+                <Navigate to="/app" replace />
+              )
+            }
+          />
+          <Route
+            path="/app/experiments/:id"
+            element={
+              resolvedAuth ? (
+                <ExperimentDetailsPage onLogout={onLogout} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/app/experiments/:id/constructor"
+            element={
+              resolvedAuth ? <ExperimentConstructorPage /> : <Navigate to="/login" replace />
+            }
+          />
+          <Route path="*" element={<Navigate to={resolvedAuth ? '/app' : '/login'} replace />} />
+        </Routes>
+      </CurrentUserContext.Provider>
     </HashRouter>
   );
 };

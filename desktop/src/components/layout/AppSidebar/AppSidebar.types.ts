@@ -1,4 +1,5 @@
 export type AppSidebarProps = {
+  isAdmin?: boolean;
   onLogout?: () => void;
   isOpen?: boolean;
   isMobile?: boolean;

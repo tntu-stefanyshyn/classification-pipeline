@@ -50,10 +50,41 @@ const en = {
     themeDark: 'Dark theme',
     logout: 'Log out',
     nav: {
+      users: { label: 'Users', hint: 'Accounts and roles' },
       dashboard: { label: 'Overview', hint: 'System overview' },
       experiments: { label: 'Experiments', hint: 'List and creation' },
       files: { label: 'Files', hint: 'Uploads and listing' },
     },
+  },
+  usersPage: {
+    badge: 'Administration',
+    title: 'Users',
+    subtitle: 'Manage accounts, access and roles.',
+    listTitle: 'User accounts',
+    listHint: 'Actions for the selected account: block, unblock or change role.',
+    columns: {
+      name: 'Name',
+      email: 'Email',
+      role: 'Role',
+      status: 'Account status',
+      actions: 'Actions',
+    },
+    roles: { RESEARCHER: 'Researcher', ADMIN: 'Administrator' },
+    active: 'Active',
+    blocked: 'Blocked',
+    block: 'Block account',
+    unblock: 'Unblock account',
+    changeRole: 'Change user role',
+    blockConfirm:
+      'Block access for this account? The user will be unable to sign in or continue working.',
+    unblockConfirm: 'Restore access for this account?',
+    roleHint:
+      'Administrators can manage accounts and roles. Research data remains accessible only to its owner.',
+    selfProtected: 'You cannot block yourself or remove your own administrator role.',
+    saved: 'Account changes saved.',
+    saveFailed: 'Could not save the changes. Refresh the list and try again.',
+    loadFailed: 'Could not load users. Try refreshing the list.',
+    empty: 'No users found.',
   },
   auth: {
     loginPage: {
@@ -90,6 +121,7 @@ const en = {
     },
   },
   errors: {
+    accountBlocked: 'Your account is blocked. Contact an administrator.',
     badUserInput: 'Check the entered data.',
     invalidCredentials: 'Wrong email or password.',
     logoutPending:

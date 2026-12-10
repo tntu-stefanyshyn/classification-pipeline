@@ -8,6 +8,8 @@ import { config } from '../../../config/config';
 import { UserModel } from '../../../core/user';
 import { stub } from '../../../test/testUtils';
 import { InvalidCredentialsError } from '../classes/InvalidCredentialsError';
+import { AuthenticationError } from '../classes/AuthenticationError';
+import { SessionStore } from './SessionStore';
 import { RefreshTokenModel } from '../models/RefreshTokenModel';
 import { SessionModel } from '../models/SessionModel';
 import { AuthFlow } from './AuthFlow';
@@ -145,4 +147,41 @@ test('AuthFlow.login rejects invalid credentials', async (t) => {
   await assert.rejects(login, invalidCredentials);
   found = null;
   await assert.rejects(login, invalidCredentials);
+});
+
+test('blocked accounts cannot log in, use an existing JWT or refresh a session', async (t) => {
+  const user = new UserModel({
+    email: 'blocked@example.com',
+    passwordHash: 'hash',
+    isBlocked: true,
+  });
+  const flow = new AuthFlow();
+  const refreshTokens = stubRefreshTokens(t);
+  stub(t, UserModel as unknown as Record<string, unknown>, 'findOne', async () => user);
+  stub(t, UserModel as unknown as Record<string, unknown>, 'findById', async () => user);
+  stub(t, bcrypt as unknown as Record<string, unknown>, 'compare', async () => true);
+  const revoked: string[] = [];
+  stub(t, SessionStore.prototype as unknown as Record<string, unknown>, 'rotate', async () => ({
+    userId: user._id,
+    refreshToken: 'rotated-token',
+  }));
+  stub(
+    t,
+    SessionStore.prototype as unknown as Record<string, unknown>,
+    'revoke',
+    async (token: string) => {
+      revoked.push(token);
+    }
+  );
+  await assert.rejects(() => flow.login({ email: user.email, password: 'secret' }), /blocked/i);
+  assert.equal(refreshTokens.length, 0);
+  const token = jwt.sign({ sub: user._id.toString() }, config.jwtSecret);
+  await assert.rejects(
+    () => flow.me({ headers: { authorization: `Bearer ${token}` } } as any),
+    AuthenticationError
+  );
+  await assert.rejects(() => flow.refreshSession('old-token'), AuthenticationError);
+  assert.deepEqual(revoked, ['rotated-token']);
+  user.set('isBlocked', false);
+  assert.equal((await flow.login({ email: user.email, password: 'secret' })).user._id, user._id);
 });

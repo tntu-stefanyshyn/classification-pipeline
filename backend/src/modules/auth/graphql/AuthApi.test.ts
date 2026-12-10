@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import bcrypt from 'bcryptjs';
 import { test } from 'node:test';
 import { Types } from 'mongoose';
 
@@ -221,4 +222,19 @@ test('Auth GraphQL reports a failed login with the INVALID_CREDENTIALS code', as
   assert.equal(result.errors?.[0]?.message, 'Invalid credentials');
   // Not UNAUTHENTICATED: a wrong password must not make the client refresh a session.
   assert.equal(result.errors?.[0]?.extensions?.code, 'INVALID_CREDENTIALS');
+});
+
+test('a blocked login reports ACCOUNT_BLOCKED without creating a session', async (t) => {
+  const user = new UserModel({
+    email: 'blocked@example.com',
+    passwordHash: 'hash',
+    isBlocked: true,
+  });
+  stub(t, UserModel as unknown as Record<string, unknown>, 'findOne', async () => user);
+  stub(t, bcrypt as unknown as Record<string, unknown>, 'compare', async () => true);
+  const result = await executeGraphql(
+    buildGraphqlSchema([Auth]),
+    'mutation { login(input: { email: "blocked@example.com", password: "secret" }) { token } }'
+  );
+  assert.equal(result.errors?.[0]?.extensions?.code, 'ACCOUNT_BLOCKED');
 });

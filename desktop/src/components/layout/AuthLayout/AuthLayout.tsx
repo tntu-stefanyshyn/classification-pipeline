@@ -3,6 +3,8 @@ import { AppSidebar } from '../AppSidebar';
 import { getIsMobile } from './utils/getIsMobile';
 import type { AuthLayoutProps, ThemeMode } from './AuthLayout.types';
 import { useI18n } from '../../../i18n';
+import { useCurrentUser } from '../../../contexts/CurrentUserContext';
+import { UserRole } from '../../../graphql/types.generated';
 
 const AuthLayout: FC<AuthLayoutProps> = ({
   badge,
@@ -13,6 +15,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({
   onLogout,
 }) => {
   const { messages } = useI18n();
+  const currentUser = useCurrentUser();
   const [theme, setTheme] = useState<ThemeMode>(() =>
     localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
   );
@@ -42,6 +45,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({
   return (
     <div className="app-shell">
       <AppSidebar
+        isAdmin={currentUser?.role === UserRole.ADMIN}
         onLogout={onLogout}
         isOpen={sidebarOpen}
         onCloseMobile={() => setSidebarOpen(false)}

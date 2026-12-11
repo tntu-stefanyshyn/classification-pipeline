@@ -112,7 +112,8 @@ def _compute_ntps(result: Dict[str, Any]) -> Optional[float]:
         duration = _to_number(result.get("duration"))
         return duration / sample_count if duration is not None else None
 
-    duration = _to_number(cv_duration)
+    # With a recorded fold count and no separate CV timer, use the full run time.
+    duration = _to_number(result.get("duration") if cv_duration is None else cv_duration)
     fold_count = _to_number(completed_folds)
     if (
         duration is None

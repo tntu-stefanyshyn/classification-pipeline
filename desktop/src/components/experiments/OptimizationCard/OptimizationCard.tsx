@@ -56,17 +56,18 @@ const normalizeProcessingTime = (
       ? duration / sampleCount
       : null;
   }
+  const evaluationDuration = cvDuration ?? duration;
   if (
-    typeof cvDuration !== 'number' ||
-    !Number.isFinite(cvDuration) ||
-    cvDuration < 0 ||
+    typeof evaluationDuration !== 'number' ||
+    !Number.isFinite(evaluationDuration) ||
+    evaluationDuration < 0 ||
     typeof completedFoldCount !== 'number' ||
     !Number.isInteger(completedFoldCount) ||
     completedFoldCount <= 0
   ) {
     return null;
   }
-  return cvDuration / (sampleCount * completedFoldCount);
+  return evaluationDuration / (sampleCount * completedFoldCount);
 };
 
 const OptimizationCard: FC = () => {

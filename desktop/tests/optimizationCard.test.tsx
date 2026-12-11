@@ -126,6 +126,7 @@ test('OptimizationCard starts optimization, renders leaderboard, and exposes his
               rocAucScores: [0.75, 0.65],
               duration: 9.5,
               sampleCount: 10,
+              completedFoldCount: 2,
             },
           },
         ],
@@ -213,7 +214,7 @@ test('OptimizationCard starts optimization, renders leaderboard, and exposes his
   assert.equal(
     leaderboardTable.props.data.find((row: { id: string }) => row.id === 'pipe-2')
       .normalizedProcessingTime,
-    0.95
+    0.475
   );
   leaderboardTable.props.columns[6].cell({
     row: { original: { queue: 'local' } },

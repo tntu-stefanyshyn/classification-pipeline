@@ -6,6 +6,21 @@ from module_loader import load_optimization_handler
 
 
 class OptimizationHandlerTests(unittest.TestCase):
+    def test_ntps_full_run_time_with_recorded_fold_count(self):
+        module = load_optimization_handler()
+        self.assertAlmostEqual(
+            module._compute_ntps(
+                {"duration": 116.06182432174683, "sampleCount": 840050, "completedFoldCount": 2}
+            ),
+            0.00006908030731608048,
+        )
+        self.assertIsNone(
+            module._compute_ntps(
+                {"duration": 116.06182432174683, "sampleCount": 840050, "completedFoldCount": 0}
+            )
+        )
+        self.assertEqual(module._compute_ntps({"duration": 10, "sampleCount": 100}), 0.1)
+
     def test_load_payload_normalizes_required_fields(self):
         module = load_optimization_handler()
 

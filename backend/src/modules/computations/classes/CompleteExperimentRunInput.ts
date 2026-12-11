@@ -1,3 +1,4 @@
+import { PipelineMachineInfoInput } from '../../../core/pipeline/classes/PipelineMachineInfo';
 import { Field, ID, InputType } from 'type-graphql';
 import { ComputationResultPayloadInput } from './ComputationResultPayload';
 
@@ -5,6 +6,12 @@ import { ComputationResultPayloadInput } from './ComputationResultPayload';
   description: 'Result of a finished run, sent by the worker or the compute container.',
 })
 export class CompletePipelineInput {
+  @Field(() => PipelineMachineInfoInput, {
+    nullable: true,
+    description: 'Metadata of the actual executor for this execution, when available.',
+  })
+  machineInfo?: PipelineMachineInfoInput;
+
   @Field(() => ID, { description: 'Id of the pipeline.' })
   pipelineId!: string;
 

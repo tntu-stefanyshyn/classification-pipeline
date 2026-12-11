@@ -11,6 +11,10 @@ query Experiment($_id: ID!) {
       hostname
       cpuModel
       gpuModel
+      instanceType
+      gpuCount
+      containerVcpus
+      containerMemoryGb
       memoryGb
       cores
       platform

@@ -293,7 +293,10 @@ test('ComputationManager.claimNextRun takes the next queued run after losing a r
   stubQueuedWorkflows(t);
   stubPipelineUpdates(t);
 
-  assert.deepEqual(await manager.claimNextRun(ComputationQueue.cloud), { ...free, executionId: 1 });
+  const claimed = await manager.claimNextRun(ComputationQueue.cloud);
+  assert.equal(claimed?._id, free._id);
+  assert.equal(claimed?.executionId, 1);
+  assert.equal(claimed?.machineInfo?.hostname, undefined);
   assert.deepEqual(
     attempts,
     [takenByConflict, takenAlready, free].map((run) => String(run._id))
@@ -379,9 +382,13 @@ test('ComputationManager.claimNextRun starts a new execution and writes the host
   // The fence is raised before the status change; machine info is written for this execution only.
   assert.deepEqual(pipelineUpdates[0], [
     { _id: run._id, executionId: { $not: { $gte: 5 } } },
-    { $set: { executionId: 5 }, $unset: { computingResult: '' } },
+    { $set: { executionId: 5 }, $unset: { computingResult: '', machineInfo: '' } },
   ]);
-  assert.deepEqual(pipelineUpdates[1][0], { _id: run._id, executionId: 5 });
+  assert.deepEqual(pipelineUpdates[1][0], {
+    _id: run._id,
+    executionId: 5,
+    stoppedExecutionId: { $ne: 5 },
+  });
 });
 
 test('ComputationManager.claimNextRun skips a candidate that is no longer queued', async (t) => {

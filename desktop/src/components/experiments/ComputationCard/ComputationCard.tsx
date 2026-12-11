@@ -1,3 +1,4 @@
+import MachineInfoDetails from '../MachineInfoDetails';
 import { useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState, type FC } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -112,22 +113,13 @@ const ComputationCard: FC = () => {
     return map;
   }, [runs]);
 
-  const localMachineInfo = useMemo(() => {
-    const runsWithMachine = runs.filter((run) => {
-      const machine = run.machineInfo;
-      return (
-        Boolean(machine?.hostname || machine?.cpuModel || machine?.gpuModel) ||
-        typeof machine?.memoryGb === 'number' ||
-        typeof machine?.cores === 'number'
-      );
-    });
-    if (runsWithMachine.length === 0) return null;
-
+  const executionMachineInfo = useMemo(() => {
+    const runsWithMachine = runs.filter((run) => run.queue === activeQueue && run.machineInfo);
     const [latestRun] = [...runsWithMachine].sort(
       (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
     );
     return latestRun?.machineInfo ?? null;
-  }, [runs]);
+  }, [runs, activeQueue]);
 
   const graphSettingsReady = useMemo(() => {
     if (!graphSettings?.metrics) return false;
@@ -553,21 +545,17 @@ const ComputationCard: FC = () => {
               </div>
             )}
             <p className="muted small">
-              {messages.computationCard.localDevice}:{' '}
+              {activeQueue === ComputationQueue.cloud
+                ? messages.computationCard.cloudDevice
+                : messages.computationCard.localDevice}
+              :{' '}
               <strong>
-                {localMachineInfo?.hostname || messages.computationCard.noMachineData}
+                {executionMachineInfo?.hostname || messages.computationCard.noMachineData}
               </strong>
             </p>
-            {localMachineInfo && (
-              <p className="muted small">
-                CPU: {localMachineInfo.cpuModel || messages.resultView.noData} (
-                {localMachineInfo.cores ?? '—'} {messages.resultView.cores}), GPU:{' '}
-                {localMachineInfo.gpuModel || messages.resultView.noData}, RAM:{' '}
-                {typeof localMachineInfo.memoryGb === 'number'
-                  ? `${localMachineInfo.memoryGb} GB`
-                  : messages.resultView.noData}
-              </p>
-            )}
+            <div className="result-meta-grid">
+              <MachineInfoDetails machineInfo={executionMachineInfo} />
+            </div>
             {runBlocker && <p className="error small">{runBlocker}</p>}
             {runsLoading && (
               <p className="muted small">{messages.computationCard.refreshStatuses}</p>

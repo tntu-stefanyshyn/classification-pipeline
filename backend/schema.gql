@@ -77,6 +77,9 @@ input CompletePipelineInput {
   """The execution that finished, as returned by `claimExperimentRun`."""
   executionId: ID!
 
+  """Metadata of the actual executor for this execution, when available."""
+  machineInfo: PipelineMachineInfoInput
+
   """The result: metrics per cross-validation fold and run statistics."""
   payload: ComputationResultPayloadInput!
 
@@ -787,6 +790,11 @@ type Mutation {
   ): Boolean!
 
   """
+  Stores actual executor metadata for the current, unstopped execution. Returns false for stale reports. Worker operation (service token).
+  """
+  updatePipelineMachineInfo(input: UpdatePipelineMachineInfoInput!): Boolean!
+
+  """
   Stores the optimization score of a pipeline. Worker operation (service token).
   """
   updatePipelineOptimization(
@@ -927,11 +935,29 @@ type PipelineMachineInfo {
   """CPU architecture, for example `x64`."""
   arch: String
 
-  """Number of CPU cores."""
+  """Container memory limit in GiB (2^30 bytes), separate from host memory."""
+  containerMemoryGb: Float
+
+  """
+  Container CPU allocation in vCPUs as reported by ECS, separate from host logical CPUs.
+  """
+  containerVcpus: Float
+
+  """
+  Number of logical CPUs on the executor host; not the container CPU limit.
+  """
   cores: Int
 
   """CPU model."""
   cpuModel: String
+
+  """Execution that reported this environment snapshot."""
+  executionId: ID
+
+  """
+  Number of GPUs visible to the compute process. Zero means confirmed absent; missing means unknown.
+  """
+  gpuCount: Int
 
   """GPU model, if known."""
   gpuModel: String
@@ -941,11 +967,19 @@ type PipelineMachineInfo {
   """
   hostname: String
 
+  """EC2 instance type of the actual executor, when known."""
+  instanceType: String
+
   """When the machine last claimed a run."""
   lastSeenAt: DateTimeISO
 
-  """Memory in gigabytes."""
+  """
+  Executor host memory in GiB (2^30 bytes); not the container memory limit.
+  """
   memoryGb: Float
+
+  """Pipeline that reported this environment snapshot."""
+  pipelineId: ID
 
   """Operating system platform, for example `win32` or `linux`."""
   platform: String
@@ -965,11 +999,26 @@ input PipelineMachineInfoInput {
   """CPU architecture, for example `x64`."""
   arch: String
 
-  """Number of CPU cores."""
+  """Container memory limit in GiB (2^30 bytes), separate from host memory."""
+  containerMemoryGb: Float
+
+  """
+  Container CPU allocation in vCPUs as reported by ECS, separate from host logical CPUs.
+  """
+  containerVcpus: Float
+
+  """
+  Number of logical CPUs on the executor host; not the container CPU limit.
+  """
   cores: Int
 
   """CPU model."""
   cpuModel: String
+
+  """
+  Number of GPUs visible to the compute process. Zero means confirmed absent; missing means unknown.
+  """
+  gpuCount: Int
 
   """GPU model, if known."""
   gpuModel: String
@@ -979,7 +1028,12 @@ input PipelineMachineInfoInput {
   """
   hostname: String
 
-  """Memory in gigabytes."""
+  """EC2 instance type of the actual executor, when known."""
+  instanceType: String
+
+  """
+  Executor host memory in GiB (2^30 bytes); not the container memory limit.
+  """
   memoryGb: Float
 
   """Operating system platform, for example `win32` or `linux`."""
@@ -1249,6 +1303,15 @@ input UpdateExperimentProgressInput {
 
   """New optimization status."""
   status: OptimizationStatus
+}
+
+"""
+Executor metadata reported by the compute process for its claimed execution.
+"""
+input UpdatePipelineMachineInfoInput {
+  executionId: ID!
+  machineInfo: PipelineMachineInfoInput!
+  pipelineId: ID!
 }
 
 """Score of one pipeline calculated by the optimization."""

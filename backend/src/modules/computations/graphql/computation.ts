@@ -1,3 +1,4 @@
+import { UpdatePipelineMachineInfoInput } from '../classes/UpdatePipelineMachineInfoInput';
 import { Arg, Ctx, ID, Mutation, Query, Resolver } from 'type-graphql';
 import { OptimizationResult } from '../classes/OptimizationResult';
 import { ComputationQueue } from '../classes/ComputationQueue';
@@ -136,6 +137,18 @@ export class ComputationResolver {
     const user = await this.auth.me(context.req);
     await this.access.assertExperimentOwner(user._id, experimentId);
     return this.manager.resumeExperimentRuns(experimentId);
+  }
+
+  @Mutation(() => Boolean, {
+    description:
+      'Stores actual executor metadata for the current, unstopped execution. Returns false for stale reports. Worker operation (service token).',
+  })
+  updatePipelineMachineInfo(
+    @Arg('input', () => UpdatePipelineMachineInfoInput) input: UpdatePipelineMachineInfoInput,
+    @Ctx() context: GraphQLContext
+  ): Promise<boolean> {
+    this.auth.requireService(context.req);
+    return this.manager.updatePipelineMachineInfo(input);
   }
 
   /** False when the report came from an execution that is no longer current. */

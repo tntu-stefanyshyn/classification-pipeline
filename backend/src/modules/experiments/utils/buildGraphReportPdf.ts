@@ -53,6 +53,10 @@ type GraphReportInput = {
       release?: string;
       cpuModel?: string;
       gpuModel?: string;
+      instanceType?: string;
+      gpuCount?: number;
+      containerVcpus?: number;
+      containerMemoryGb?: number;
       cores?: number;
       memoryGb?: number;
       appVersion?: string;
@@ -292,34 +296,48 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
             (a, b) => new Date(b.updatedAt ?? 0).getTime() - new Date(a.updatedAt ?? 0).getTime()
           );
         const executionMachine = latestRunWithMachine?.machineInfo ?? null;
+        const gpuDescription =
+          executionMachine?.gpuCount === 0
+            ? 'GPU відсутній'
+            : typeof executionMachine?.gpuCount === 'number' && executionMachine.gpuCount > 0
+              ? `${executionMachine.gpuCount} × ${executionMachine.gpuModel || 'Немає даних'}`
+              : executionMachine?.gpuModel || 'Немає даних';
         const machineDetails = executionMachine
           ? `
             <div class="execution-device-grid">
-              <div><div class="label">Пристрій</div><div class="value">${escapeHtml(executionMachine.hostname ?? '—')}</div></div>
+              <div><div class="label">Пристрій</div><div class="value">${escapeHtml(executionMachine.hostname ?? 'Немає даних')}</div></div>
               <div><div class="label">Платформа</div><div class="value">${escapeHtml(
-                executionMachine.platform ?? '—'
+                executionMachine.platform ?? 'Немає даних'
               )}</div></div>
               <div><div class="label">ОС / реліз</div><div class="value">${escapeHtml(
-                [executionMachine.arch, executionMachine.release].filter(Boolean).join(' / ') || '—'
+                [executionMachine.arch, executionMachine.release].filter(Boolean).join(' / ') ||
+                  'Немає даних'
               )}</div></div>
-              <div><div class="label">CPU</div><div class="value">${escapeHtml(
-                `${executionMachine.cpuModel ?? '—'} (${typeof executionMachine.cores === 'number' ? executionMachine.cores : '—'} ядер)`
+              <div><div class="label">Тип інстансу EC2</div><div class="value">${escapeHtml(executionMachine.instanceType || 'Немає даних')}</div></div>
+              <div><div class="label">CPU хоста</div><div class="value">${escapeHtml(
+                `${executionMachine.cpuModel || 'Немає даних'} (${executionMachine.cores ?? 'Немає даних'} логічних CPU)`
               )}</div></div>
-              <div><div class="label">GPU</div><div class="value">${escapeHtml(executionMachine.gpuModel ?? '—')}</div></div>
-              <div><div class="label">RAM</div><div class="value">${escapeHtml(
+              <div><div class="label">GPU</div><div class="value">${escapeHtml(gpuDescription)}</div></div>
+              <div><div class="label">RAM хоста</div><div class="value">${escapeHtml(
                 typeof executionMachine.memoryGb === 'number'
-                  ? `${formatNumber(executionMachine.memoryGb, 2)} ГБ`
-                  : '—'
+                  ? `${formatNumber(executionMachine.memoryGb, 2)} ГіБ`
+                  : 'Немає даних'
+              )}</div></div>
+              <div><div class="label">vCPU контейнера</div><div class="value">${escapeHtml(String(executionMachine.containerVcpus ?? 'Немає даних'))}</div></div>
+              <div><div class="label">RAM контейнера</div><div class="value">${escapeHtml(
+                typeof executionMachine.containerMemoryGb === 'number'
+                  ? `${formatNumber(executionMachine.containerMemoryGb, 2)} ГіБ`
+                  : 'Немає даних'
               )}</div></div>
               <div><div class="label">Версія застосунку</div><div class="value">${escapeHtml(
-                executionMachine.appVersion ?? '—'
+                executionMachine.appVersion ?? 'Немає даних'
               )}</div></div>
               <div><div class="label">Останній контакт</div><div class="value">${escapeHtml(
                 formatDate(executionMachine.lastSeenAt)
               )}</div></div>
             </div>
           `
-          : '<p class="muted">Інформація про пристрій для цього режиму відсутня.</p>';
+          : '<p class="muted">Немає даних про пристрій для цього режиму.</p>';
         return `
           <div class="execution-env-card">
             <div class="label">Режим виконання</div>

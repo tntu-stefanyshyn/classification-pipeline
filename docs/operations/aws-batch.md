@@ -269,3 +269,15 @@ Technical note:
 - In the graph settings, enable the queues you need: **Local** or **Cloud** (the labels follow the UI language).
 - The computation card has a switch for the execution environment.
 - If both queues are enabled, the same path can be run either locally or through AWS Batch.
+
+## Executor environment metadata
+
+Cloud claims no longer record the submitting backend as the executor. The compute process reports its environment through the service-authenticated `updatePipelineMachineInfo` mutation before computing and repeats the snapshot in `completePipeline`. Both inputs carry the claimed `executionId`; older or stopped executions cannot overwrite current metadata. Experiment queue snapshots replace old properties rather than inheriting unknown CPU/GPU values from a previous executor.
+
+`cores` is the logical CPU count visible on the executor node; `memoryGb` is node memory in GiB (2^30 bytes). `containerVcpus` and `containerMemoryGb` separately contain the ECS current-container allocation. ECS container CPU units are divided by 1024 and memory MiB by 1024. These describe the reported allocation, not measured CPU use or throughput. See [AWS ECS v4 metadata response fields](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html).
+
+`instanceType` comes from a bounded IMDSv2 request in the executor. IMDS must be reachable from the container under the deployment's metadata policy; disabled/unreachable metadata leaves it unknown. `gpuCount` and `gpuModel` describe GPUs visible to a successful `nvidia-smi` query. A missing tool/driver leaves the count unknown; successful empty output means zero. Hostname identifies the compute process environment and may be a container hostname.
+
+Deploy the backend/schema first, then rebuild/push the `aws-jobs` image and select its new image or job-definition revision in AWS Batch. Rebuild the desktop client with regenerated GraphQL types. The new metadata endpoint requires the existing service token and reachable `COMPUTE_BACKEND_URL`; it needs no additional AWS API permissions. ECS metadata v4 must be exposed for container allocations; NVIDIA tooling must be available for GPU observations. A reporting transport/API failure stops the cloud computation instead of silently proceeding without execution provenance.
+
+No migration or backfill is performed. Existing records keep their values, and absent fields render as unknown. The fix applies to subsequent executions.

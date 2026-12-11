@@ -10,6 +10,7 @@ def completePipeline(
   payload: Dict[str, Any],
   executionId: str,
   token: Optional[str] = None,
+  machineInfo: Optional[Dict[str, Any]] = None,
 ):
   mutation = """
   mutation CompletePipeline($input: CompletePipelineInput!) {
@@ -24,6 +25,8 @@ def completePipeline(
       "executionId": executionId,
     }
   }
+  if machineInfo is not None:
+    variables["input"]["machineInfo"] = machineInfo
   print(
     {
       "backend_url": backend_url,

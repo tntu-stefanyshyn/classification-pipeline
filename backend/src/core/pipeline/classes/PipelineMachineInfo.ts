@@ -1,9 +1,53 @@
 import { prop } from '@typegoose/typegoose';
-import { Field, Float, InputType, Int, ObjectType } from 'type-graphql';
+import { Field, Float, ID, InputType, Int, ObjectType } from 'type-graphql';
 import { ComputationQueue } from '../../../modules/computations/classes/ComputationQueue';
 
 @ObjectType({ description: 'Description of the machine that runs a pipeline.' })
 export class PipelineMachineInfo {
+  @Field(() => String, {
+    nullable: true,
+    description: 'EC2 instance type of the actual executor, when known.',
+  })
+  @prop({ trim: true })
+  instanceType?: string;
+
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'Number of GPUs visible to the compute process. Zero means confirmed absent; missing means unknown.',
+  })
+  @prop({ min: 0 })
+  gpuCount?: number;
+
+  @Field(() => Float, {
+    nullable: true,
+    description:
+      'Container CPU allocation in vCPUs as reported by ECS, separate from host logical CPUs.',
+  })
+  @prop({ min: 0 })
+  containerVcpus?: number;
+
+  @Field(() => Float, {
+    nullable: true,
+    description: 'Container memory limit in GiB (2^30 bytes), separate from host memory.',
+  })
+  @prop({ min: 0 })
+  containerMemoryGb?: number;
+
+  @Field(() => ID, {
+    nullable: true,
+    description: 'Pipeline that reported this environment snapshot.',
+  })
+  @prop({ trim: true })
+  pipelineId?: string;
+
+  @Field(() => ID, {
+    nullable: true,
+    description: 'Execution that reported this environment snapshot.',
+  })
+  @prop({ type: () => Number, min: 1 })
+  executionId?: number;
+
   @Field({
     nullable: true,
     description:
@@ -35,11 +79,17 @@ export class PipelineMachineInfo {
   @prop({ trim: true })
   gpuModel?: string;
 
-  @Field(() => Int, { nullable: true, description: 'Number of CPU cores.' })
+  @Field(() => Int, {
+    nullable: true,
+    description: 'Number of logical CPUs on the executor host; not the container CPU limit.',
+  })
   @prop({ min: 1 })
   cores?: number;
 
-  @Field(() => Float, { nullable: true, description: 'Memory in gigabytes.' })
+  @Field(() => Float, {
+    nullable: true,
+    description: 'Executor host memory in GiB (2^30 bytes); not the container memory limit.',
+  })
   @prop({ min: 0 })
   memoryGb?: number;
 
@@ -58,6 +108,32 @@ export class PipelineMachineInfo {
 
 @InputType({ description: 'Description of the machine that a worker sends when it claims a run.' })
 export class PipelineMachineInfoInput {
+  @Field(() => String, {
+    nullable: true,
+    description: 'EC2 instance type of the actual executor, when known.',
+  })
+  instanceType?: string;
+
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'Number of GPUs visible to the compute process. Zero means confirmed absent; missing means unknown.',
+  })
+  gpuCount?: number;
+
+  @Field(() => Float, {
+    nullable: true,
+    description:
+      'Container CPU allocation in vCPUs as reported by ECS, separate from host logical CPUs.',
+  })
+  containerVcpus?: number;
+
+  @Field(() => Float, {
+    nullable: true,
+    description: 'Container memory limit in GiB (2^30 bytes), separate from host memory.',
+  })
+  containerMemoryGb?: number;
+
   @Field({
     nullable: true,
     description:
@@ -83,10 +159,16 @@ export class PipelineMachineInfoInput {
   @Field({ nullable: true, description: 'GPU model, if known.' })
   gpuModel?: string;
 
-  @Field(() => Int, { nullable: true, description: 'Number of CPU cores.' })
+  @Field(() => Int, {
+    nullable: true,
+    description: 'Number of logical CPUs on the executor host; not the container CPU limit.',
+  })
   cores?: number;
 
-  @Field(() => Float, { nullable: true, description: 'Memory in gigabytes.' })
+  @Field(() => Float, {
+    nullable: true,
+    description: 'Executor host memory in GiB (2^30 bytes); not the container memory limit.',
+  })
   memoryGb?: number;
 
   @Field({ nullable: true, description: 'Version of the application or worker.' })

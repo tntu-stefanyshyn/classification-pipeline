@@ -1,5 +1,6 @@
 import { type CSSProperties, useMemo, type FC } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
+import MachineInfoDetails from '../../../../../MachineInfoDetails';
 import { ResultViewProps } from './ResultView.types';
 import { HistoryTable } from './components';
 import { DataTable } from '../../../../../../ui/DataTable';
@@ -277,25 +278,7 @@ const ResultView: FC<ResultViewProps> = ({ pipeline }) => {
                 <span className="muted small">{messages.resultView.device}</span>
                 <span>{machineInfo?.hostname || messages.resultView.noData}</span>
               </div>
-              <div className="result-meta-item">
-                <span className="muted small">{messages.resultView.cpu}</span>
-                <span>
-                  {machineInfo?.cpuModel || messages.resultView.noData} ({machineInfo?.cores ?? '—'}{' '}
-                  {messages.resultView.cores})
-                </span>
-              </div>
-              <div className="result-meta-item">
-                <span className="muted small">{messages.resultView.gpu}</span>
-                <span>{machineInfo?.gpuModel || messages.resultView.noData}</span>
-              </div>
-              <div className="result-meta-item">
-                <span className="muted small">{messages.resultView.ram}</span>
-                <span>
-                  {typeof machineInfo?.memoryGb === 'number'
-                    ? `${machineInfo.memoryGb} GB`
-                    : messages.resultView.noData}
-                </span>
-              </div>
+              <MachineInfoDetails machineInfo={machineInfo} />
               <div className="result-meta-item">
                 <span className="muted small">{messages.resultView.platform}</span>
                 <span>

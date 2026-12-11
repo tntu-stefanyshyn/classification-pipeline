@@ -23,6 +23,10 @@ query Pipelines($experimentId: ID!, $queue: ComputationQueue) {
       hostname
       cpuModel
       gpuModel
+      instanceType
+      gpuCount
+      containerVcpus
+      containerMemoryGb
       memoryGb
       cores
       queue

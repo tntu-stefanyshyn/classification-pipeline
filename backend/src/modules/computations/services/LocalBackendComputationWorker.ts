@@ -68,7 +68,7 @@ export class LocalBackendComputationWorker {
     while (!this.stopping) {
       let run = null;
       try {
-        run = await this.manager.claimNextRun(this.queue, this.buildMachineInfo());
+        run = await this.manager.claimNextRun(this.queue);
       } catch (error) {
         console.warn('Локальний backend-воркер не зміг отримати запуск з черги', error);
         await sleep(this.pollMs);
@@ -178,7 +178,7 @@ export class LocalBackendComputationWorker {
       '--rm',
       '-i',
       '--env',
-      `COMPUTE_PAYLOAD_JSON=${JSON.stringify({ pipelineId: runId, executionId: String(executionId) })}`,
+      `COMPUTE_PAYLOAD_JSON=${JSON.stringify({ pipelineId: runId, executionId: String(executionId), queue: this.queue })}`,
       '--env',
       `COMPUTE_BACKEND_URL=${backendUrl}`,
     ];
@@ -444,19 +444,5 @@ export class LocalBackendComputationWorker {
         console.warn('Локальний backend-воркер не зміг отримати workflow запуску', error);
         return null;
       });
-  }
-
-  private buildMachineInfo() {
-    const cpus = os.cpus();
-    const cpuModel = cpus[0]?.model ?? '';
-    return {
-      hostname: os.hostname(),
-      platform: os.platform(),
-      arch: os.arch(),
-      release: os.release(),
-      cpuModel: cpuModel || undefined,
-      cores: cpus.length || undefined,
-      memoryGb: Math.round((os.totalmem() / 1024 ** 3) * 10) / 10,
-    };
   }
 }

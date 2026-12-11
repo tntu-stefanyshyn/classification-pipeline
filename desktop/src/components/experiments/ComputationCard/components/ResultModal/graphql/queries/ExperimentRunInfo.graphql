@@ -10,6 +10,10 @@ query PipelineInfo($pipelineId: ID!) {
       hostname
       cpuModel
       gpuModel
+      instanceType
+      gpuCount
+      containerVcpus
+      containerMemoryGb
       memoryGb
       cores
       platform

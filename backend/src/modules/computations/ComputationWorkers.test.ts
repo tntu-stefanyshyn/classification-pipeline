@@ -38,23 +38,12 @@ test('CloudComputationWorker builds payloads, reads results and submits runs', a
     settings: [{ key: 'kernel', value: 'rbf' }],
   };
 
-  stub(t, os as unknown as Record<string, unknown>, 'cpus', () => [
-    { model: 'CPU' },
-    { model: 'CPU' },
-  ]);
-  stub(t, os as unknown as Record<string, unknown>, 'hostname', () => 'host-1');
-  stub(t, os as unknown as Record<string, unknown>, 'platform', () => 'linux');
-  stub(t, os as unknown as Record<string, unknown>, 'arch', () => 'x64');
-  stub(t, os as unknown as Record<string, unknown>, 'release', () => '6.0');
-  stub(t, os as unknown as Record<string, unknown>, 'totalmem', () => 16 * 1024 ** 3);
-
   worker.inputBucket = 'input-bucket';
   worker.resultsBucket = 'results-bucket';
   worker.resultsPrefix = 'prefix';
   worker.jobQueue = 'queue';
   worker.jobDefinition = 'definition';
   worker.jobNamePrefix = 'job';
-  const machineInfo = (worker as any).buildMachineInfo();
 
   const payload = worker.buildPayload(
     runId,
@@ -67,7 +56,6 @@ test('CloudComputationWorker builds payloads, reads results and submits runs', a
   );
 
   assert.equal(payload.result_s3_key, `prefix/${runId}/2.json`);
-  assert.equal(machineInfo.hostname, 'host-1');
 
   stub(t, worker, 's3', {
     send: async () => ({
@@ -150,7 +138,7 @@ test('CloudComputationWorker reconciles AWS results into manager calls', async (
   assert.deepEqual(calls, [['failRun', { runId, executionId: 5, statusMessage: 'AWS failed' }]]);
 });
 
-test('LocalBackendComputationWorker resolves backend urls, aws-jobs dir, workflow and machine info', async (t) => {
+test('LocalBackendComputationWorker resolves backend urls, aws-jobs dir and workflow', async (t) => {
   const worker = new LocalBackendComputationWorker() as any;
   const originalGraphqlUrl = config.backend.graphqlUrl;
   const originalServiceToken = config.backend.serviceToken;
@@ -192,8 +180,6 @@ test('LocalBackendComputationWorker resolves backend urls, aws-jobs dir, workflo
   assert.equal(worker.resolveContainerBackendUrl(), 'not-a-valid-url');
   assert.equal(worker.resolveAwsJobsDir(), tempDir);
   assert.equal(await worker.getWorkflow('run-1'), null);
-  assert.equal(worker.buildMachineInfo().hostname, 'host-1');
-  assert.equal(worker.buildMachineInfo().memoryGb, 8);
 });
 
 test('LocalBackendComputationWorker marks unfinished local runs as failed', async (t) => {

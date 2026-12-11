@@ -100,6 +100,7 @@ const stubBackend = (t: TestContext) => {
   stub(t, manager, 'pauseExperimentRuns', record('pauseExperimentRuns', [pipeline]));
   stub(t, manager, 'resumeExperimentRuns', record('resumeExperimentRuns', [pipeline]));
   stub(t, manager, 'completePipeline', record('completePipeline', true));
+  stub(t, manager, 'updatePipelineMachineInfo', record('updatePipelineMachineInfo', true));
   stub(t, manager, 'failRun', record('failRun', pipeline));
 
   const pipelineManager = PipelineManager.prototype as unknown as Record<string, unknown>;
@@ -210,6 +211,20 @@ const operations: Array<{
     executes: 'claimNextRun',
     source: 'mutation { claimExperimentRun(queue: local) { _id } }',
     variables: {},
+    expected: WORKER_ONLY,
+  },
+  {
+    name: 'updatePipelineMachineInfo',
+    executes: 'updatePipelineMachineInfo',
+    source:
+      'mutation($input: UpdatePipelineMachineInfoInput!) { updatePipelineMachineInfo(input: $input) }',
+    variables: {
+      input: {
+        pipelineId,
+        executionId: '1',
+        machineInfo: { instanceType: 'c7i.large', gpuCount: 0 },
+      },
+    },
     expected: WORKER_ONLY,
   },
   {

@@ -1,6 +1,5 @@
 import { BatchClient, SubmitJobCommand } from '@aws-sdk/client-batch';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import os from 'node:os';
 import { Readable } from 'node:stream';
 import { Types } from 'mongoose';
 import { config } from '../../../config/config';
@@ -20,6 +19,7 @@ import {
 } from '../../../core/pipeline';
 import { WorkflowManager } from '../../../core/workflow/services/WorkflowManager';
 import { sleep } from '../../../utils';
+import { PipelineMachineInfoInput } from '../../../core/pipeline/classes/PipelineMachineInfo';
 
 const DEFAULT_POLL_MS = 5000;
 
@@ -41,7 +41,7 @@ type HandlerPayload = {
   }>;
 };
 
-type ResultPayload = { executionId?: string } & (
+type ResultPayload = { executionId?: string; machineInfo?: PipelineMachineInfoInput } & (
   | { status: 'completed'; result: Record<string, unknown>; completed_at?: string }
   | { status: 'failed'; error: string; failed_at?: string }
 );
@@ -152,7 +152,7 @@ export class CloudComputationWorker {
 
       let run = null;
       try {
-        run = await this.manager.claimNextRun(ComputationQueue.cloud, this.buildMachineInfo());
+        run = await this.manager.claimNextRun(ComputationQueue.cloud);
       } catch (error) {
         console.warn('Хмарний воркер не зміг отримати запуск з черги', error);
         await sleep(this.pollMs);
@@ -203,6 +203,15 @@ export class CloudComputationWorker {
       const resultPayload = await this.fetchResultPayload(runId, executionId);
       if (!resultPayload) continue;
       if (resultPayload.executionId && resultPayload.executionId !== String(executionId)) continue;
+
+      if (resultPayload.machineInfo) {
+        const accepted = await this.manager.updatePipelineMachineInfo({
+          pipelineId: runId,
+          executionId: String(executionId),
+          machineInfo: resultPayload.machineInfo,
+        });
+        if (!accepted) continue;
+      }
 
       if (resultPayload.status === 'failed') {
         const message = resultPayload.error || 'Помилка виконання в AWS';
@@ -360,19 +369,5 @@ export class CloudComputationWorker {
   private getResultKey(runId: string, executionId: number) {
     const name = `${runId}/${executionId}.json`;
     return this.resultsPrefix ? `${this.resultsPrefix}/${name}` : name;
-  }
-
-  private buildMachineInfo() {
-    const cpus = os.cpus();
-    const cpuModel = cpus[0]?.model ?? '';
-    return {
-      hostname: os.hostname(),
-      platform: os.platform(),
-      arch: os.arch(),
-      release: os.release(),
-      cpuModel: cpuModel || undefined,
-      cores: cpus.length || undefined,
-      memoryGb: Math.round((os.totalmem() / 1024 ** 3) * 10) / 10,
-    };
   }
 }

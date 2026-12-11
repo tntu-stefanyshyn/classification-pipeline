@@ -1,3 +1,4 @@
+import { UpdatePipelineMachineInfoInput } from '../classes/UpdatePipelineMachineInfoInput';
 import { BatchClient, TerminateJobCommand } from '@aws-sdk/client-batch';
 import { Types } from 'mongoose';
 import { config } from '../../../config/config';
@@ -561,7 +562,10 @@ export class ComputationManager {
       throw new Error('Для локальних запусків потрібна назва машини (machineInfo.hostname)');
     }
 
-    const normalizedMachineInfo = this.normalizeMachineInfo(queue, machineInfo);
+    const normalizedMachineInfo = this.normalizeMachineInfo(
+      queue,
+      queue === ComputationQueue.cloud ? undefined : machineInfo
+    );
     const candidates = await WorkflowModel.aggregate<Pipeline>([
       { $match: { type: WorkflowType.PIPELINE, status: PipelineStatus.queued } },
       {
@@ -593,7 +597,7 @@ export class ComputationManager {
       // A result left by an earlier execution goes too, so the new one cannot inherit it.
       await PipelineModel.updateOne(
         { _id: pipeline._id, executionId: { $not: { $gte: executionId } } },
-        { $set: { executionId }, $unset: { computingResult: '' } }
+        { $set: { executionId }, $unset: { computingResult: '', machineInfo: '' } }
       );
       try {
         await this.pipelineManager.changeStatus(
@@ -611,15 +615,17 @@ export class ComputationManager {
         throw error;
       }
 
+      const snapshot = { ...normalizedMachineInfo, pipelineId: String(pipeline._id), executionId };
       if (normalizedMachineInfo) {
-        await PipelineModel.updateOne(
-          { _id: pipeline._id, executionId },
-          { $set: { machineInfo: normalizedMachineInfo } }
+        const written = await PipelineModel.updateOne(
+          { _id: pipeline._id, executionId, stoppedExecutionId: { $ne: executionId } },
+          { $set: { machineInfo: snapshot } }
         );
-        await this.registerMachineInfo(pipeline.experimentId, normalizedMachineInfo);
+        if (written.matchedCount === 1)
+          await this.registerMachineInfo(pipeline.experimentId, snapshot);
       }
 
-      return { ...pipeline, executionId };
+      return { ...pipeline, executionId, machineInfo: snapshot };
     }
   }
 
@@ -710,7 +716,33 @@ export class ComputationManager {
     }
   }
   /** Returns false when the report belongs to an execution that is no longer current. */
-  async completePipeline({ payload, pipelineId, executionId }: CompletePipelineInput) {
+  async updatePipelineMachineInfo({
+    pipelineId,
+    executionId,
+    machineInfo,
+  }: UpdatePipelineMachineInfoInput): Promise<boolean> {
+    const execution = executionFilter(executionId);
+    const pipeline = await PipelineBaseService.getById(pipelineId);
+    const snapshot = {
+      ...this.normalizeMachineInfo(pipeline.queue, machineInfo),
+      pipelineId: String(pipeline._id),
+      executionId: execution.executionId,
+    };
+    const written = await PipelineModel.updateOne(
+      { _id: pipeline._id, ...execution, stoppedExecutionId: { $ne: execution.executionId } },
+      { $set: { machineInfo: snapshot } }
+    );
+    if (written.matchedCount !== 1) return false;
+    await this.registerMachineInfo(pipeline.experimentId, snapshot);
+    return true;
+  }
+
+  async completePipeline({ payload, pipelineId, executionId, machineInfo }: CompletePipelineInput) {
+    if (
+      machineInfo &&
+      !(await this.updatePipelineMachineInfo({ pipelineId, executionId, machineInfo }))
+    )
+      return false;
     const pipeline = await PipelineBaseService.getById(pipelineId);
     return this.saveResult(pipeline._id, executionId, payload, 'Завершено');
   }
@@ -901,6 +933,15 @@ export class ComputationManager {
     if (release) normalized.release = release;
     const cpuModel = trim(input?.cpuModel);
     if (cpuModel) normalized.cpuModel = cpuModel;
+    const instanceType = trim(input?.instanceType);
+    if (instanceType) normalized.instanceType = instanceType;
+    const gpuCount = input?.gpuCount;
+    if (typeof gpuCount === 'number' && Number.isSafeInteger(gpuCount) && gpuCount >= 0)
+      normalized.gpuCount = gpuCount;
+    for (const key of ['containerVcpus', 'containerMemoryGb'] as const) {
+      const value = input?.[key];
+      if (typeof value === 'number' && Number.isFinite(value) && value > 0) normalized[key] = value;
+    }
     const gpuModel = trim(input?.gpuModel);
     if (gpuModel) normalized.gpuModel = gpuModel;
 
@@ -925,29 +966,78 @@ export class ComputationManager {
     experimentId: Types.ObjectId,
     machineInfo: PipelineMachineInfo
   ) {
-    const experiment = await ExperimentModel.findById(experimentId).lean();
-    if (!experiment) return;
-
-    const existingHosts = experiment.computationHosts ?? [];
-    const matchIndex = existingHosts.findIndex(
-      (host) => String(host.queue ?? '') === String(machineInfo.queue ?? '')
-    );
-
-    const nextHosts = [...existingHosts];
-    if (matchIndex >= 0) {
-      const current = nextHosts[matchIndex];
-      nextHosts[matchIndex] = {
-        ...current,
-        ...machineInfo,
-        lastSeenAt: machineInfo.lastSeenAt ?? current.lastSeenAt,
-      };
-    } else {
-      nextHosts.push(machineInfo);
-    }
-
-    await ExperimentModel.findByIdAndUpdate(experimentId, {
-      $set: { computationHosts: nextHosts },
-    });
+    // A queue snapshot is replaced, never merged: an unknown property on a new executor must
+    // not inherit the previous executor's CPU/GPU/instance type. The update is atomic across
+    // queues, and delayed registrations cannot replace newer observations or execution fences.
+    await ExperimentModel.updateOne({ _id: experimentId }, [
+      {
+        $set: {
+          computationHosts: {
+            $let: {
+              vars: {
+                hosts: { $ifNull: ['$computationHosts', []] },
+                incoming: { $literal: machineInfo },
+              },
+              in: {
+                $cond: [
+                  {
+                    $anyElementTrue: [
+                      {
+                        $map: {
+                          input: '$$hosts',
+                          as: 'host',
+                          in: {
+                            $and: [
+                              { $eq: ['$$host.queue', '$$incoming.queue'] },
+                              {
+                                $cond: [
+                                  {
+                                    $and: [
+                                      { $eq: ['$$host.pipelineId', '$$incoming.pipelineId'] },
+                                      { $isNumber: '$$host.executionId' },
+                                      { $isNumber: '$$incoming.executionId' },
+                                    ],
+                                  },
+                                  {
+                                    $or: [
+                                      { $gt: ['$$host.executionId', '$$incoming.executionId'] },
+                                      {
+                                        $and: [
+                                          { $eq: ['$$host.executionId', '$$incoming.executionId'] },
+                                          { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
+                                        ],
+                                      },
+                                    ],
+                                  },
+                                  { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
+                                ],
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    ],
+                  },
+                  '$$hosts',
+                  {
+                    $concatArrays: [
+                      {
+                        $filter: {
+                          input: '$$hosts',
+                          as: 'host',
+                          cond: { $ne: ['$$host.queue', '$$incoming.queue'] },
+                        },
+                      },
+                      ['$$incoming'],
+                    ],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    ]);
   }
 
   private getBatchClient() {

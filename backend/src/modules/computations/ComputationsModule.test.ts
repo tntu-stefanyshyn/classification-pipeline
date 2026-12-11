@@ -403,20 +403,6 @@ test('ComputationManager pauses, resumes and normalizes machine info', async (t)
   assert.equal(normalized.platform, 'linux');
   assert.equal(normalized.cores, 8);
   assert.equal(normalized.memoryGb, 15.4);
-
-  await (manager as any).registerMachineInfo(experimentId, {
-    queue: ComputationQueue.local,
-    hostname: 'host-1',
-    lastSeenAt: new Date(),
-  });
-  assert.equal(
-    calls.some((entry) => entry[0] === 'cancelCloudJob'),
-    true
-  );
-  assert.equal(
-    calls.some((entry) => entry[0] === 'findByIdAndUpdate'),
-    true
-  );
 });
 
 test('ComputationManager private AWS/result helpers work as expected', async (t) => {

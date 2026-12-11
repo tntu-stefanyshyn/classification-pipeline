@@ -429,7 +429,7 @@ test('ComputationManager.stopRun and claimNextRun cover queue transitions and ma
     'updateOne',
     async (...args: any[]) => {
       calls.push(['updateOne', ...args]);
-      return {};
+      return { matchedCount: 1 };
     }
   );
   stub(
@@ -493,15 +493,8 @@ test('ComputationManager.stopRun and claimNextRun cover queue transitions and ma
       machineInfo: {
         queue: ComputationQueue.cloud,
         lastSeenAt: machineInfoUpdate?.[2].$set.machineInfo.lastSeenAt,
-        hostname: 'host',
-        platform: 'linux',
-        arch: 'x64',
-        release: '6.0',
-        cpuModel: 'cpu',
-        gpuModel: 'gpu',
-        cores: 8,
-        memoryGb: 15.4,
-        appVersion: '1.2.3',
+        pipelineId: String(queuedPipelineId),
+        executionId: machineInfoUpdate?.[2].$set.machineInfo.executionId,
       },
     },
   });
@@ -511,7 +504,7 @@ test('ComputationManager.stopRun and claimNextRun cover queue transitions and ma
   assert.equal(normalizedWithoutInput.lastSeenAt instanceof Date, true);
 });
 
-test('ComputationManager helper branches cover empty resumes, registerMachineInfo and AWS fallbacks', async (t) => {
+test('ComputationManager helper branches cover empty resumes and AWS fallbacks', async (t) => {
   const manager = new ComputationManager();
   const experimentId = new Types.ObjectId();
   const pipelineId = new Types.ObjectId();
@@ -531,7 +524,7 @@ test('ComputationManager helper branches cover empty resumes, registerMachineInf
     'updateOne',
     async (...args: any[]) => {
       calls.push(['updateOne', ...args]);
-      return {};
+      return { matchedCount: 1 };
     }
   );
   stub(t, PipelineModel as unknown as Record<string, unknown>, 'find', () => ({
@@ -588,27 +581,6 @@ test('ComputationManager helper branches cover empty resumes, registerMachineInf
   await assert.rejects(() => manager.resumeExperimentRuns('   '), /Experiment _id is required/);
   await assert.rejects(() => manager.resumeExperimentRuns('bad-id'), /Experiment _id is invalid/);
 
-  await (manager as any).registerMachineInfo(experimentId, {
-    queue: ComputationQueue.local,
-    hostname: 'host-1',
-    lastSeenAt: new Date(),
-  });
-  assert.equal(
-    calls.some((entry) => entry[0] === 'findByIdAndUpdate'),
-    false
-  );
-
-  experimentDoc = { computationHosts: [] };
-  await (manager as any).registerMachineInfo(experimentId, {
-    queue: ComputationQueue.local,
-    hostname: 'host-1',
-    lastSeenAt: new Date(),
-  });
-  assert.equal(
-    calls.some((entry) => entry[0] === 'findByIdAndUpdate'),
-    true
-  );
-
   await (manager as any).cancelCloudJob('');
   await (manager as any).cancelCloudJob('job-1');
   assert.equal(
@@ -623,43 +595,19 @@ test('ComputationManager helper branches cover empty resumes, registerMachineInf
   );
 });
 
-test('ComputationManager merges machine hosts and reuses initialized batch client', async (t) => {
+test('ComputationManager reuses initialized batch client', async (t) => {
   const manager = new ComputationManager();
-  const experimentId = new Types.ObjectId();
   const calls: any[] = [];
   const originalConfig = {
     awsRegion: config.aws.region,
     awsAccessKeyId: config.aws.accessKeyId,
     awsSecretAccessKey: config.aws.secretAccessKey,
   };
-  const experimentDoc: any = {
-    computationHosts: [
-      {
-        queue: ComputationQueue.local,
-        hostname: 'old-host',
-        lastSeenAt: new Date('2024-01-01T00:00:00.000Z'),
-      },
-    ],
-  };
-
   t.after(() => {
     config.aws.region = originalConfig.awsRegion;
     config.aws.accessKeyId = originalConfig.awsAccessKeyId;
     config.aws.secretAccessKey = originalConfig.awsSecretAccessKey;
   });
-
-  stub(t, ExperimentModel as unknown as Record<string, unknown>, 'findById', () =>
-    createLeanResult(experimentDoc)
-  );
-  stub(
-    t,
-    ExperimentModel as unknown as Record<string, unknown>,
-    'findByIdAndUpdate',
-    async (...args: any[]) => {
-      calls.push(['findByIdAndUpdate', ...args]);
-      return {};
-    }
-  );
 
   config.aws.region = 'eu-central-1';
   config.aws.accessKeyId = 'key';
@@ -667,20 +615,6 @@ test('ComputationManager merges machine hosts and reuses initialized batch clien
   const batchClient = (manager as any).getBatchClient();
   const sameBatchClient = (manager as any).getBatchClient();
   assert.equal(batchClient, sameBatchClient);
-
-  await (manager as any).registerMachineInfo(experimentId, {
-    queue: ComputationQueue.local,
-    hostname: 'new-host',
-  });
-  assert.equal(
-    calls.some(
-      (entry) =>
-        entry[0] === 'findByIdAndUpdate' &&
-        entry[2].$set.computationHosts[0].hostname === 'new-host' &&
-        entry[2].$set.computationHosts[0].lastSeenAt.toISOString() === '2024-01-01T00:00:00.000Z'
-    ),
-    true
-  );
 
   calls.length = 0;
   stub(t, manager as unknown as Record<string, unknown>, 'getBatchClient', () => ({

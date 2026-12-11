@@ -28,10 +28,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from sklearn.svm import SVC
 if __package__:
+    from .machine_info import collect_machine_info
     from .graphql.completePipeline import completePipeline
     from .graphql.graphqlRequest import graphqlRequest
     from .graphql.updatePipelineProgress import updatePipelineProgress
 else:
+    from machine_info import collect_machine_info
     from graphql.completePipeline import completePipeline
     from graphql.graphqlRequest import graphqlRequest
     from graphql.updatePipelineProgress import updatePipelineProgress
@@ -1030,6 +1032,24 @@ def main() -> None:
         if not backend_url or not pipelineId or not _execution_id:
             raise ValueError("MISSING_PARAMS")
 
+        machine_info = None
+        if os.getenv("AWS_BATCH_JOB_ID") or payload.get("queue") == "cloud":
+            machine_info = collect_machine_info()
+            mutation = """
+              mutation UpdatePipelineMachineInfo($input: UpdatePipelineMachineInfoInput!) {
+                updatePipelineMachineInfo(input: $input)
+              }
+            """
+            response = graphqlRequest(backend_url, mutation, {
+                "input": {
+                    "pipelineId": pipelineId,
+                    "executionId": _execution_id,
+                    "machineInfo": machine_info,
+                }
+            }, token)
+            if response.get("updatePipelineMachineInfo") is not True:
+                raise RuntimeError("EXECUTOR_MACHINE_INFO_REPORT_REJECTED")
+
         result = run_compute(payload)
 
         completePipeline(
@@ -1038,6 +1058,7 @@ def main() -> None:
             pipelineId=pipelineId,
             token=token,
             executionId=_execution_id,
+            **({"machineInfo": machine_info} if machine_info is not None else {}),
         )
         print((json.dumps(result, indent=2)))
     except Exception as exc:

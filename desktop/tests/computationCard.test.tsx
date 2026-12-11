@@ -3,6 +3,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import type { TestContext } from 'node:test';
 import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import {
   createUseStateStub,
@@ -20,6 +21,7 @@ const stubReactHooks = (t: TestContext, compiledFile: string, seededState: unkno
     ...React,
     useState: state.useState,
     useMemo: <T,>(factory: () => T) => factory(),
+    useSyncExternalStore: <T,>(_subscribe: unknown, getSnapshot: () => T) => getSnapshot(),
     useEffect: (effect: () => void | (() => void)) => {
       const cleanup = effect();
       if (typeof cleanup === 'function') cleanup();
@@ -148,7 +150,22 @@ test('ComputationCard runs bulk and re-run actions, renders table actions, and p
               gpuModel: 'RTX',
               memoryGb: 32,
               cores: 12,
+              instanceType: 'local-type',
+              gpuCount: 0,
+              containerVcpus: 2,
+              containerMemoryGb: 3.5,
             },
+          },
+          {
+            _id: 'cloud-run',
+            pathNodeIds: ['cloud-node'],
+            pathNodes: [],
+            queue: 'cloud',
+            status: 'completed',
+            createdAt: '2026-04-10T11:00:00Z',
+            updatedAt: '2026-04-10T11:30:00Z',
+            history: [],
+            machineInfo: { instanceType: 'g4dn.xlarge', gpuCount: 2 },
           },
           // An idle and a running run, so both bulk actions have something to count.
           {
@@ -336,4 +353,22 @@ test('ComputationCard runs bulk and re-run actions, renders table actions, and p
     )
   );
   assert.ok(statuses.some((text) => text === 'Готово, конвеєрів оброблено: 1.'));
+
+  const environmentHtml = (view: any) =>
+    renderToStaticMarkup(findElement(view, (element) => element.props.className === 'path-meta')!);
+  const localEnvironment = environmentHtml(tree);
+  assert.match(localEnvironment, /Локальний пристрій/);
+  assert.match(localEnvironment, /GPU відсутній/);
+  assert.match(localEnvironment, /12 логічних CPU/);
+  assert.match(localEnvironment, /32 ГіБ/);
+  assert.match(localEnvironment, /3.5 ГіБ/);
+  assert.ok(!localEnvironment.includes('g4dn.xlarge'));
+
+  state.values[0] = 'cloud';
+  state.reset();
+  const cloudEnvironment = environmentHtml(module.default({}));
+  assert.match(cloudEnvironment, /Хмарний пристрій/);
+  assert.match(cloudEnvironment, /g4dn.xlarge/);
+  assert.match(cloudEnvironment, /2 × Немає даних/);
+  assert.ok(!cloudEnvironment.includes('workstation'));
 });

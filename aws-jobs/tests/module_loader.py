@@ -158,6 +158,9 @@ def _base_graphql_stubs() -> Dict[str, types.ModuleType]:
 
 def load_compute_handler():
     stubs = _base_graphql_stubs()
+    stubs["machine_info"] = _load_module(
+        "test_compute_machine_info_module", "src/aws_jobs/machine_info.py"
+    )
     stubs.update(
         {
             "joblib": _make_module(

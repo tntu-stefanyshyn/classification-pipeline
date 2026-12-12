@@ -39,6 +39,7 @@ def suggest_path(trial, path, feature_count, training_count, eeg_context=None):
             reg = categorical("reg", ["auto", "ledoit_wolf", "oas", "none", "numeric"])
             if reg == "numeric":
                 real("reg", 0.0, 1.0, suffix=".value")
+            # Before ASR, log applies to the component power computed after ASR.
             categorical("log", [True, False])
             categorical("cov_est", ["concat", "epoch"])
             categorical("norm_trace", [True, False])

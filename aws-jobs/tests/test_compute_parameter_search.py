@@ -170,6 +170,15 @@ class ParameterSearchTests(unittest.TestCase):
         self.assertGreater(float(settings[1]["cutoff"]), 0)
         self.assertLessEqual(float(settings[1]["window_ms"]), 800)
         self.assertIn("learning_rate", settings[-1])
+        # Before ASR, log applies to the CSP component power computed after ASR.
+        self.assertIn(settings[0]["log"], {"true", "false"})
+
+        csp_only = parameter_space.suggest_path(
+            optuna.create_study().ask(), [path[0], path[-1]], 2048, 12,
+            eeg_context={"channels": ["C3", "C4"], "sampling_rate_hz": 128,
+                         "samples_per_epoch": 1024},
+        )
+        self.assertIn(worker._settings_to_dict(csp_only[0]["settings"])["log"], {"true", "false"})
 
     def test_nested_selection_refits_selected_path_without_outer_prediction_rows(self):
         from aws_jobs import compute_handler as worker
@@ -371,6 +380,81 @@ class ParameterSearchTests(unittest.TestCase):
         self.assertEqual(len(calibrations), 7)
         self.assertEqual(result["prediction_count"], 4)
         self.assertEqual(result["search"]["configuration"]["calibrationEpochIndex"], 3)
+
+    def test_csp_then_asr_search_uses_the_evaluation_order_and_training_component_space(self):
+        from aws_jobs import compute_handler as worker
+        from aws_jobs import eeg
+        search = self.search_module()
+        rng = np.random.default_rng(23)
+        signal = rng.normal(size=(16, 3, 1024)) * 1e-6
+        labels = np.array(["a", "b"] * 8)
+        signal[labels == "b", 0] *= 3
+        frame = pd.DataFrame({
+            "class": np.repeat(labels, 1024),
+            "epoch_id": np.repeat(np.arange(16).astype(str), 1024),
+            "sample": np.tile(np.arange(1024), 16), "sampling_rate_hz": 128,
+            "asr_clean": np.repeat([1, 0, 0, 1] + [0] * 12, 1024),
+            **{name: signal[:, index].ravel() for index, name in enumerate(["C3", "C4", "Cz"])},
+        })
+        path = [
+            {"stage": "PREPROCESSING", "technology": "CSP", "settings": [
+                {"key": "n_components", "value": "2"}, {"key": "log", "value": "true"},
+            ]},
+            {"stage": "DATA_ENHANCEMENT", "technology": "ASR"},
+            {"stage": "CLASSIFICATION", "technology": "SVM", "settings": [
+                {"key": "kernel", "value": "linear"},
+            ]},
+        ]
+        outer = np.arange(1, 13)  # epoch 0 is marked clean but held out.
+        holdout = np.array([0, 13, 14, 15])
+        rows = {signal[index].tobytes(): index for index in range(16)}
+        real_csp, calls = eeg.apply_csp, []
+
+        def csp(train, y_train, validation, settings, transform_into="average_power"):
+            result = real_csp(train, y_train, validation, settings, transform_into)
+            calls.append(("csp", [rows[epoch.tobytes()] for epoch in train], transform_into,
+                          result[0]))
+            return result
+
+        def asr(signal_, calibration, channels, sampling_rate, settings):
+            _, train_rows, transform_into, transformed = calls[-1]
+            self.assertEqual(transform_into, "csp_space")
+            self.assertEqual(signal_.ndim, 3)
+            self.assertEqual(channels, [f"CSP{i}" for i in range(1, signal_.shape[1] + 1)])
+            self.assertEqual(calibration.shape, signal_.shape[1:])
+            # The calibration signal is the reference training epoch after the
+            # CSP filters fitted on that same (inner or outer) training part.
+            np.testing.assert_array_equal(calibration, transformed[train_rows.index(3)])
+            calls.append(("asr",))
+            return signal_, {"channels": channels, "parameters": {}}
+
+        def in_process(objective, budget, seed=0, **kwargs):
+            with tempfile.TemporaryDirectory() as directory:
+                return search._search(objective, Path(directory) / "checkpoint.json", budget,
+                                      seed=seed, n_trials=2)
+
+        with patch("aws_jobs.eeg.apply_csp", side_effect=csp), \
+             patch("aws_jobs.eeg.apply_asr", side_effect=asr), \
+             patch.object(search, "timed_search", side_effect=in_process):
+            y, features, context = worker._prepare_eeg_run(frame, path)
+            result = worker._compute_fold(
+                1, outer, holdout, y, y, "svm", {"kernel": "linear"}, ["a", "b"], [],
+                features, 7, search_options={"budget_seconds": 10, "path": path,
+                                             "eeg_context": context},
+            )
+        # 2 trials x 3 inner folds, plus the outer refit; always CSP then ASR.
+        self.assertEqual([call[0] for call in calls], ["csp", "asr"] * 7)
+        for call in calls[::2]:
+            self.assertTrue(set(call[1]) <= set(outer))
+            self.assertIn(3, call[1])
+        self.assertEqual(set(calls[-2][1]), set(outer))
+        self.assertEqual(result["metadata"]["order"], ["csp", "asr", "csp_power"])
+        self.assertEqual(result["metadata"]["steps"][2]["output_shape"],
+                         [result["metadata"]["steps"][0]["parameters"]["n_components"]])
+        self.assertEqual(result["metadata"]["steps"][0]["parameters"]["transform_into"], "csp_space")
+        selected = result["search"]["configuration"]["path"]
+        self.assertEqual([node["technology"] for node in selected], ["CSP", "ASR", "SVM"])
+        self.assertEqual(result["prediction_count"], 4)
 
     def test_wide_inputs_never_sample_dimensionally_invalid_unwhitened_ica(self):
         from aws_jobs import compute_handler as worker

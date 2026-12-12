@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Documentation statements that no longer matched the code were corrected (pipeline statuses, experiment statuses, aws-jobs Docker images).
 - The desktop worker for the `local` queue now requires `BACKEND_SERVICE_TOKEN` (`desktop/.env` or the shell).
 - AWS Batch job definitions now require `COMPUTE_BACKEND_TOKEN`.
+- EEG paths run CSP, ASR, ICA and PCA in graph order instead of moving ASR before CSP. For CSP → ASR, CSP outputs component time series (`csp_space`), ASR is calibrated on the CSP-transformed clean training epoch, and the CSP node's average-power features (with its `log` setting) are computed from the ASR output. Incompatible orders, such as ICA or PCA before ASR, are rejected. The EEG execution record now lists the step order and each step's input and output shape. ASRpy calibration failures are reported as a clear error.
 
 ### Added
 

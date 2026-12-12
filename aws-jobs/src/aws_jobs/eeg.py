@@ -68,9 +68,34 @@ def _boolean(settings, key, default):
     return value in {"true", "1"}
 
 
-def apply_csp(train, labels, validation, settings):
+CSP_OUTPUTS = {"average_power", "csp_space"}
+
+
+def csp_component_names(count):
+    return [f"CSP{index}" for index in range(1, count + 1)]
+
+
+def _require_time_series(name, *arrays):
+    for array in arrays:
+        if np.ndim(array) != 3:
+            raise ValueError(
+                f"{name} requires epochs x channels x samples input, got shape {np.shape(array)}"
+            )
+    if len({np.shape(array)[1:] for array in arrays}) != 1:
+        raise ValueError(f"{name} training and validation epochs must have the same shape")
+
+
+def apply_csp(train, labels, validation, settings, transform_into="average_power"):
+    """Fit CSP on training epochs only and transform training and validation epochs.
+
+    ``average_power`` returns one feature per component. ``csp_space`` keeps the
+    time axis (epochs x components x samples) for a following time-domain step.
+    """
     from mne.decoding import CSP
 
+    if transform_into not in CSP_OUTPUTS:
+        raise ValueError(f"Unsupported CSP output: {transform_into}")
+    _require_time_series("CSP", train, validation)
     n_components = int(settings.get("n_components", min(4, train.shape[1])))
     if not 1 <= n_components <= train.shape[1]:
         raise ValueError("CSP n_components must be between 1 and the channel count")
@@ -79,24 +104,58 @@ def apply_csp(train, labels, validation, settings):
     reg = settings.get("reg", "auto").lower()
     if reg not in {"auto", "none", "ledoit_wolf", "oas"}:
         reg = float(reg)
+    # MNE accepts only log=None for component time series (csp_space). The
+    # node's log setting then applies to the component power computed after
+    # the following time-domain step (see csp_component_power).
+    log = None if transform_into == "csp_space" else _boolean(settings, "log", "true")
     params = {
         "n_components": n_components,
         "reg": {"auto": "ledoit_wolf", "none": None}.get(reg, reg),
-        "log": _boolean(settings, "log", "true"),
+        "log": log,
         "cov_est": settings.get("cov_est", "concat"),
         "norm_trace": _boolean(settings, "norm_trace", "false"),
-        "transform_into": "average_power",
+        "transform_into": transform_into,
     }
     csp = CSP(**params).fit(train, np.asarray(labels))
     if n_components > csp.filters_.shape[0]:
         raise ValueError("CSP n_components exceeds the fitted signal rank")
     train_features, validation_features = csp.transform(train), csp.transform(validation)
     if not np.isfinite(train_features).all() or not np.isfinite(validation_features).all():
-        raise ValueError("CSP produced non-finite component powers")
-    return train_features, validation_features, {
+        raise ValueError("CSP produced non-finite output")
+    info = {
         "algorithm": "mne.decoding.CSP", "library_version": version("mne"),
         "parameters": params,
     }
+    if transform_into == "csp_space":
+        info["output_channels"] = csp_component_names(n_components)
+        info["power_log"] = _boolean(settings, "log", "true")
+    return train_features, validation_features, info
+
+
+def csp_component_power(train, validation, log):
+    """Average power per CSP component, as MNE CSP ``average_power`` computes it.
+
+    Used for CSP -> ASR: the CSP node's power output is computed from the
+    ASR-reconstructed component time series. ``log=False`` standardizes with
+    training statistics only.
+    """
+    _require_time_series("CSP component power", train, validation)
+    train_power, validation_power = (train ** 2).mean(axis=2), (validation ** 2).mean(axis=2)
+    parameters = {"log": bool(log), "source": "mne.decoding.CSP average_power formula"}
+    if log:
+        if (train_power <= 0).any() or (validation_power <= 0).any():
+            raise ValueError("CSP component power must be positive for log=true")
+        train_power, validation_power = np.log(train_power), np.log(validation_power)
+    else:
+        mean, std = train_power.mean(axis=0), train_power.std(axis=0)
+        if (std <= 0).any():
+            raise ValueError("CSP component power has zero variance across training epochs")
+        train_power, validation_power = (train_power - mean) / std, (validation_power - mean) / std
+        parameters.update(train_mean=mean.tolist(), train_std=std.tolist())
+    if not np.isfinite(train_power).all() or not np.isfinite(validation_power).all():
+        raise ValueError("CSP component power is not finite")
+    return train_power, validation_power, {"algorithm": "csp_component_power",
+                                           "parameters": parameters}
 
 
 def apply_asr(epochs, calibration, channels, sampling_rate, settings):
@@ -104,6 +163,18 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
     from mne import create_info
     from mne.io import RawArray
 
+    if np.ndim(epochs) != 3 or np.ndim(calibration) != 2:
+        raise ValueError(
+            "ASR requires epochs x channels x samples input and a channels x samples "
+            f"calibration signal, got {np.shape(epochs)} and {np.shape(calibration)}"
+        )
+    if not epochs.shape[1] == calibration.shape[0] == len(channels):
+        raise ValueError(
+            f"ASR input has {epochs.shape[1]} channels/components, its calibration signal "
+            f"has {calibration.shape[0]} and {len(channels)} names were given"
+        )
+    if len(set(channels)) != len(channels):
+        raise ValueError("ASR channel/component names must be unique")
     cutoff = float(settings.get("cutoff", "20"))
     win_len = float(settings.get("window_ms", "500")) / 1000
     if sampling_rate <= 82:
@@ -120,8 +191,14 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
     info = create_info(channels, sampling_rate, ch_types="eeg")
     asr = ASR(sfreq=sampling_rate, cutoff=cutoff, win_len=win_len)
     if np.linalg.matrix_rank(calibration) < len(channels):
-        raise ValueError("ASR calibration channels must have full rank")
-    asr.fit(RawArray(calibration, info, verbose=False))
+        raise ValueError("ASR calibration channels/components must have full rank")
+    try:
+        asr.fit(RawArray(calibration, info, verbose=False))
+    except (IndexError, ValueError, np.linalg.LinAlgError) as exc:
+        raise ValueError(
+            "ASR calibration failed on the marked clean training epoch "
+            f"({type(exc).__name__}: {exc}); mark a longer or cleaner asr_clean epoch"
+        ) from exc
     if not np.isfinite(asr.M).all() or not np.isfinite(asr.T).all():
         raise ValueError("ASR calibration produced non-finite matrices")
     reconstructed = np.stack([
@@ -133,6 +210,7 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
     return reconstructed, {
         "algorithm": "asrpy.ASR",
         "library_version": version("asrpy"),
+        "channels": list(channels),
         "parameters": {
             "sfreq": sampling_rate, "cutoff": cutoff, "win_len": win_len,
             "blocksize": asr.blocksize, "win_overlap": asr.win_overlap,

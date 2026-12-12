@@ -799,7 +799,17 @@ def _eeg_algorithm(node):
     return None
 
 
+_EEG_STEP_NAMES = {"csp": "CSP", "asr": "ASR", "ica": "ICA", "pca": "PCA"}
+
+
 def _eeg_steps(path):
+    """Return EEG transformations in graph order with their data contract.
+
+    Each item is ``(algorithm, settings, options)``. Steps are never reordered:
+    CSP and ASR need epochs x channels x samples input, ICA and PCA flatten
+    their input into one feature row per epoch. CSP keeps the time axis only
+    when ASR follows it directly; otherwise it extracts average power.
+    """
     steps = []
     for node in path:
         stage = str(node.get("stage") or "").upper()
@@ -814,31 +824,58 @@ def _eeg_steps(path):
             }.get((stage, technology))
         if algorithm is None or any(step[0] == algorithm for step in steps):
             raise ValueError(f"Incompatible or repeated EEG pipeline step: {stage}/{technology}")
-        steps.append((algorithm, _settings_to_dict(node.get("settings") or [])))
+        steps.append((algorithm, _settings_to_dict(node.get("settings") or []), {}))
     else:
         raise ValueError("An EEG pipeline requires a classification node")
 
-    # The graph displays CSP before data enhancement. ASR calibrates in the
-    # original channel space and must run before projection and power extraction.
-    order = {"asr": 0, "csp": 1, "ica": 2, "pca": 3}
-    steps.sort(key=lambda step: order[step[0]])
+    time_series, producer = True, None
+    for position, (algorithm, _, options) in enumerate(steps, start=1):
+        name = _EEG_STEP_NAMES[algorithm]
+        if algorithm in {"csp", "asr"} and not time_series:
+            raise ValueError(
+                f"Incompatible EEG pipeline order: {name} (step {position}) requires "
+                f"epochs x channels x samples, but {producer} before it produces one "
+                "feature vector per epoch. Steps run in graph order and are not reordered."
+            )
+        if algorithm == "csp":
+            following = steps[position][0] if position < len(steps) else None
+            options["transform_into"] = "csp_space" if following == "asr" else "average_power"
+            time_series = options["transform_into"] == "csp_space"
+        elif algorithm == "asr" and position > 1 and steps[position - 2][0] == "csp":
+            time_series = False  # CSP component power follows ASR.
+        elif algorithm in {"ica", "pca"}:
+            time_series = False
+        producer = f"{name} (step {position})" + (
+            " with average_power output" if algorithm == "csp" and not time_series else
+            " followed by CSP component power" if algorithm == "asr" and not time_series else ""
+        )
     return steps
+
+
+def _eeg_order(steps):
+    """Executed operations; CSP before ASR emits its component power after ASR."""
+    order = []
+    for index, (algorithm, _, _) in enumerate(steps):
+        order.append(algorithm)
+        if algorithm == "asr" and index and steps[index - 1][2].get("transform_into") == "csp_space":
+            order.append("csp_power")
+    return order
 
 
 def _prepare_eeg_run(df, path):
     # Script entry in the container must serialize canonical package names so
     # independently started remote workers can import the EEG classes/functions.
     if __package__:
-        from .eeg import Epochs, apply_asr, apply_csp
+        from .eeg import Epochs, apply_asr, apply_csp, csp_component_power
     else:
         source_root = str(Path(__file__).resolve().parents[1])
         if source_root not in sys.path:
             sys.path.insert(0, source_root)
-        from aws_jobs.eeg import Epochs, apply_asr, apply_csp
+        from aws_jobs.eeg import Epochs, apply_asr, apply_csp, csp_component_power
 
     epochs = Epochs.from_dataframe(df)
     steps = _eeg_steps(path)
-    if any(algorithm == "asr" for algorithm, _ in steps) and not epochs.calibration.any():
+    if any(algorithm == "asr" for algorithm, _, _ in steps) and not epochs.calibration.any():
         raise ValueError("ASR requires training epochs marked asr_clean=1")
 
     code_hash = hashlib.sha256()
@@ -849,6 +886,7 @@ def _prepare_eeg_run(df, path):
         "channels": epochs.channels,
         "sampling_rate_hz": epochs.sampling_rate,
         "samples_per_epoch": epochs.signal.shape[-1],
+        "order": _eeg_order(steps),
         "dependencies": {
             name: version(name) for name in ("numpy", "scipy", "scikit-learn")
         },
@@ -856,24 +894,52 @@ def _prepare_eeg_run(df, path):
     }
 
     def fold_features(train_idx, val_idx, labels, selected_path=None):
+        train_idx, val_idx = np.asarray(train_idx), np.asarray(val_idx)
         train, validation = epochs.signal[train_idx], epochs.signal[val_idx]
-        fold = {"train_epochs": len(train), "validation_epochs": len(validation), "steps": []}
-        for algorithm, settings in steps if selected_path is None else _eeg_steps(selected_path):
+        fold_steps = steps if selected_path is None else _eeg_steps(selected_path)
+        fold = {
+            "train_epochs": len(train), "validation_epochs": len(validation),
+            "order": _eeg_order(fold_steps), "steps": [],
+        }
+        channels, space = list(epochs.channels), "channels"
+        reference = None
+        if any(algorithm == "asr" for algorithm, _, _ in fold_steps):
+            candidates = train_idx[epochs.calibration[train_idx]]
+            if not len(candidates):
+                raise ValueError("ASR split has no training epoch marked asr_clean=1")
+            reference = int(candidates.min())
+            # The reference is one of the training epochs, so every transformation
+            # fitted before ASR reaches it through the training array.
+            reference_position = int(np.flatnonzero(train_idx == reference)[0])
+
+        for algorithm, settings, options in fold_steps:
+            input_shape = list(train.shape[1:])
             if algorithm == "asr":
-                candidates = train_idx[epochs.calibration[train_idx]]
-                if not len(candidates):
-                    raise ValueError("ASR split has no training epoch marked asr_clean=1")
-                reference = int(candidates.min())
                 cleaned, info = apply_asr(
-                    np.concatenate((train, validation)), epochs.signal[reference],
-                    epochs.channels, epochs.sampling_rate, settings,
+                    np.concatenate((train, validation)), train[reference_position],
+                    channels, epochs.sampling_rate, settings,
                 )
                 train, validation = cleaned[:len(train)], cleaned[len(train):]
                 info["calibration"] = {
                     "source": "marked_training_epoch", "epoch_id": epochs.ids[reference],
+                    "space": space,
                 }
+                if space == "csp_space":
+                    # Output of the CSP node: component power, computed from the
+                    # ASR-reconstructed components. Recorded as its own entry.
+                    info.update(step=algorithm, input_shape=input_shape,
+                                output_shape=list(train.shape[1:]))
+                    fold["steps"].append(info)
+                    input_shape = list(train.shape[1:])
+                    train, validation, info = csp_component_power(train, validation, power_log)
+                    algorithm = "csp_power"
             elif algorithm == "csp":
-                train, validation, info = apply_csp(train, labels, validation, settings)
+                train, validation, info = apply_csp(
+                    train, labels, validation, settings, options["transform_into"],
+                )
+                if options["transform_into"] == "csp_space":
+                    channels, space = info["output_channels"], "csp_space"
+                    power_log = info["power_log"]
             else:
                 transformer = _build_ica(settings) if algorithm == "ica" else _build_pca(settings)
                 train = transformer.fit_transform(train.reshape(len(train), -1))
@@ -882,6 +948,7 @@ def _prepare_eeg_run(df, path):
                     "algorithm": type(transformer).__name__,
                     "parameters": transformer.get_params(),
                 }
+            info.update(step=algorithm, input_shape=input_shape, output_shape=list(train.shape[1:]))
             fold["steps"].append(info)
 
         return train.reshape(len(train), -1), validation.reshape(len(validation), -1), fold

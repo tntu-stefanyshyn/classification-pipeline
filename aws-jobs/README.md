@@ -113,7 +113,8 @@ subsequent trials are suggested automatically by Optuna.
 
 Each trial uses up to three stratified inner folds of the **outer training part**.
 Every inner fit creates fresh transformations and a classifier. EEG trials fit
-ASR calibration, CSP, ICA and PCA on their inner training epochs. The winning path
+ASR calibration, CSP, ICA and PCA on their inner training epochs, in the same
+graph order as the final evaluation. The winning path
 is refitted on the outer training part and evaluated on its untouched prediction
 part. Each outer training part must therefore contain at least two examples of
 every class. The inner objective is the weighted mean of accuracy, weighted F1
@@ -124,6 +125,9 @@ For ASR, one marked reference chosen from the outer training part stays in every
 inner training split and is excluded from inner validation. The remaining epochs
 must contain at least two examples of each class. This supports a single marked
 reference without ever calibrating on outer prediction epochs.
+When CSP precedes ASR, the reference is transformed by the CSP filters of the
+same inner or outer training part before calibration. The sampled CSP `log` option
+applies to the component power computed after ASR.
 
 The minutes setting is a total search budget per pipeline, divided equally among
 outer splits. Each search uses a disposable subprocess, including interpreter

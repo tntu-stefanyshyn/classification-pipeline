@@ -49,15 +49,32 @@ in the same part of a split.
   at least five seconds long and at least ten ASR windows long. Every training split needs a
   marked epoch. The ASR settings are `cutoff` (default 20 standard deviations) and `window_ms`
   (default 500 ms).
-- **CSP** learns spatial filters from the training epochs and their class labels. It generates one
-  average-power feature per selected component per epoch. Set `n_components` within the signal
-  rank. `reg=auto` selects Ledoit–Wolf. `log=true` returns log power. `log=false` standardizes the
-  component powers using training statistics.
-- When both nodes are on a path, the worker reconstructs the channel signals with ASR first and
-  then extracts CSP power features. If the path includes ASR without CSP, the reconstructed time
-  samples become features. The GraphQL field `computingResult.eegProcessing` contains the JSON
-  execution record with the fitted algorithm order, parameters, calibration epoch IDs, and worker
-  source SHA-256.
+- **CSP** learns spatial filters from the training epochs and their class labels. Set
+  `n_components` within the signal rank. `reg=auto` selects Ledoit–Wolf. When ASR does not follow
+  CSP directly, CSP generates one average-power feature per selected component per epoch:
+  `log=true` returns log power, and `log=false` standardizes the component powers using training
+  statistics.
+- The worker runs the nodes in the order of the graph path and never reorders them. CSP and ASR
+  need time samples (epochs × channels × samples); ICA and PCA turn each epoch into one feature
+  row. A path in which ICA or PCA, or CSP with average-power output, precedes ASR or CSP is
+  rejected with an error that names both steps.
+- **CSP → ASR**: CSP projects the channels onto its components and keeps the time axis
+  (`csp_space`). ASR is calibrated on the marked clean training epoch transformed by the same CSP
+  filters, in the CSP component space (`CSP1`, `CSP2`, …), and reconstructs the component time
+  series. The output of the CSP node, one average-power feature per component with the node's
+  `log` setting, is then computed from the reconstructed components and passed to ICA, PCA, or the
+  classifier. The calibration epoch must still be at least five seconds long, and its components
+  must have full rank. CSP learns its filters before ASR cleans the data, so strong artifacts in
+  training epochs can distort the filters; ASR → CSP avoids this.
+- **ASR → CSP**: ASR reconstructs the channel signals first, then CSP extracts power features. If
+  the path includes ASR without CSP, the reconstructed time samples become features.
+- In every split, CSP and ASR use only that split's training epochs. Prediction epochs pass through
+  the fitted transformations and are never used to fit CSP or to calibrate ASR, even when they are
+  marked `asr_clean=1`.
+- The GraphQL field `computingResult.eegProcessing` contains the JSON execution record: the
+  executed step order (`order`, with `csp_power` after ASR for CSP → ASR), and for each step its fitted parameters and input and output shape
+  per epoch, plus the ASR channel or component names, calibration epoch ID and calibration space,
+  and the worker source SHA-256.
 
 ## Classification requirements
 

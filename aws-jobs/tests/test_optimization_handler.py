@@ -1,8 +1,15 @@
+import importlib.util
 import io
 import unittest
 from unittest.mock import patch
 
 from module_loader import load_optimization_handler
+
+# optimize() solves the selection problem with scipy.optimize.milp.
+requires_scipy = unittest.skipUnless(
+    importlib.util.find_spec("scipy") is not None,
+    "Install aws-jobs/requirements.txt for optimization solver tests",
+)
 
 
 class OptimizationHandlerTests(unittest.TestCase):
@@ -89,6 +96,7 @@ class OptimizationHandlerTests(unittest.TestCase):
 
         self.assertEqual(module._min_max_normalize([5.0, 5.0, 5.0]), [0.0, 0.0, 0.0])
 
+    @requires_scipy
     def test_optimize_prefers_pipeline_with_lower_ntps(self):
         module = load_optimization_handler()
         payload = {
@@ -178,6 +186,7 @@ class OptimizationHandlerTests(unittest.TestCase):
             ],
         )
 
+    @requires_scipy
     def test_optimize_ignores_older_runs_of_a_path_after_a_rerun(self):
         # The old run may be in the same queue as the re-run or in the other one.
         for old_queue in ("cloud", "local"):
@@ -246,6 +255,8 @@ class OptimizationHandlerTests(unittest.TestCase):
 
         self.assertEqual([update[0][1] for update in pipeline_updates], ["a-new", "b"])
         self.assertEqual(experiment_updates[0][0][2], "a-new")
+
+    @requires_scipy
     def test_optimize_updates_pipeline_scores_and_best_pipeline(self):
         module = load_optimization_handler()
         payload = {

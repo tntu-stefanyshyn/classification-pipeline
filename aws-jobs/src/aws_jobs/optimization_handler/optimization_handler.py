@@ -7,6 +7,11 @@ from graphql.graphqlRequest import graphqlRequest
 from graphql.updateExperimentProgress import updateExperimentProgress
 from graphql.updateExperimentOptimizationResult import updateExperimentOptimizationResult
 from graphql.updatePipelineOptimizationResult import updatePipelineOptimizationResult
+from configuration_selection import SOLVER_NAME, select_configuration
+
+METRIC_NAMES = ("accuracy", "f1", "rocAuc", "ntps")
+# Metrics to maximize enter the integral score as 1 - normalized value.
+MAXIMIZED_METRICS = ("accuracy", "f1", "rocAuc")
 
 def _emit(
   backend_url: str,
@@ -161,6 +166,34 @@ def _min_max_normalize(values: List[float]) -> List[float]:
     return [(value - min_value) / (max_value - min_value) for value in values]
 
 
+def compute_integral_scores(
+    parsed_pipelines: List[Dict[str, Any]],
+    weights: Dict[str, float],
+) -> List[float]:
+    """Integral score F_i of every configuration (the evaluation model).
+
+    The fold metrics are already aggregated per configuration. Every metric is
+    min-max normalized over the configurations, metrics to maximize are turned
+    into 1 - value, and the weighted sum gives F_i (a lower F_i is better).
+    """
+    normalized = {
+        metric: _min_max_normalize(
+            [item["metrics"][metric] for item in parsed_pipelines]
+        )
+        for metric in METRIC_NAMES
+    }
+    scores: List[float] = []
+    for idx in range(len(parsed_pipelines)):
+        score = 0.0
+        for metric in METRIC_NAMES:
+            value = normalized[metric][idx]
+            if metric in MAXIMIZED_METRICS:
+                value = 1.0 - value
+            score += weights[metric] * value
+        scores.append(score)
+    return scores
+
+
 def optimize(payload: Dict[str, Any]):
     backend_url = str(payload.get("backend_url") or "")
     experimentId = str(payload.get("experimentId") or "")
@@ -297,15 +330,14 @@ def optimize(payload: Dict[str, Any]):
     if not parsedPipelines:
         raise ValueError("Немає завершених конвеєрів з валідними результатами для оптимізації.")
 
-    metric_names = ["accuracy", "f1", "rocAuc", "ntps"]
-    normalized = {
-      metric: _min_max_normalize(
-        [item["metrics"][metric] for item in parsedPipelines]
-      )
-      for metric in metric_names
+    weights_by_metric = {
+        "accuracy": accuracy_weight,
+        "f1": f1_weight,
+        "rocAuc": roc_weight,
+        "ntps": ntps_weight,
     }
+    scores = compute_integral_scores(parsedPipelines, weights_by_metric)
 
-    best: Optional[Dict[str, Any]] = None
     total_pipelines = len(parsedPipelines)
     progress_base = 10.0
     progress_span = 70.0 if total_pipelines > 0 else 0.0
@@ -314,7 +346,7 @@ def optimize(payload: Dict[str, Any]):
     _emit(
         backend_url,
         experimentId,
-        message="Лінійну оптимізацію розпочато",
+        message="Обчислення інтегральних оцінок конвеєрів розпочато",
         progress=progress_base,
         token=token,
     )
@@ -328,32 +360,10 @@ def optimize(payload: Dict[str, Any]):
             progress=start_progress,
             token=token,
         )
-        acc_norm = normalized["accuracy"][idx]
-        f1_norm = normalized["f1"][idx]
-        roc_norm = normalized["rocAuc"][idx]
-        ntps_norm = normalized["ntps"][idx]
-
-        acc_min = 1.0 - acc_norm
-        f1_min = 1.0 - f1_norm
-        roc_min = 1.0 - roc_norm
-
-        score = (
-            accuracy_weight * acc_min
-            + f1_weight * f1_min
-            + roc_weight * roc_min
-            + ntps_weight * ntps_norm
-        )
-
-        entry = {
-            "pipelineId": parsedPipeline["pipelineId"],
-            "score": score
-        }
-        if best is None or score < best["score"]:
-            best = entry
         _update_pipeline_optimization(
             backend_url,
             parsedPipeline["pipelineId"],
-            score,
+            scores[idx],
             token=token,
         )
         _emit(
@@ -364,13 +374,30 @@ def optimize(payload: Dict[str, Any]):
             token=token,
         )
 
-    if best is None:
-        raise ValueError("Failed to select best conveyor")
+    _emit(
+        backend_url,
+        experimentId,
+        message=(
+            "Розв'язання задачі бінарного лінійного програмування "
+            f"({total_pipelines} змінних, {SOLVER_NAME})"
+        ),
+        progress=85,
+        token=token,
+    )
+    # Raises SelectionSolverError when no confirmed optimum is found; main() reports it.
+    selection = select_configuration(scores)
+    best = {
+        "pipelineId": parsedPipelines[selection.selected_index]["pipelineId"],
+        "score": selection.objective_value,
+    }
 
     _emit(
         backend_url,
         experimentId,
-        message="Лінійну оптимізацію завершено",
+        message=(
+            "Задачу бінарного лінійного програмування розв'язано: "
+            f"ΣF_i·x_i = {selection.objective_value:.6g}"
+        ),
         progress=90,
         token=token,
     )

@@ -154,6 +154,52 @@ settings (`epochs`, `batch_size`, `learning_rate`, `optimizer`) are searched;
 `rmsprop` is also not supported by MLP, so automatic trials use Adam or SGD.
 Implementing an actual CNN is separate work.
 
+## Optimization: selecting the best pipeline configuration
+
+`optimization_handler.py` ranks the latest completed run of every path of an experiment
+in two separate steps.
+
+**1. Evaluation** (`compute_integral_scores` in `optimization_handler.py`). The fold
+metrics of each configuration are aggregated (accuracy, F1 and ROC AUC as the Euclidean
+norm of the fold values, NTPS as the processing time per sample and fold), every metric
+is min-max normalized over the configurations, metrics to maximize enter as `1 - value`,
+and the weighted sum with the graph metric weights gives the integral score `F_i`
+(lower is better). Each pipeline's `F_i` is reported with `updatePipelineOptimizationResult`.
+
+**2. Selection** (`configuration_selection.py`). The scores form a binary linear program,
+formulas (2.42)–(2.43):
+
+```text
+minimize    Σ F_i · x_i,   i = 1..m
+subject to  Σ x_i = 1,     x_i ∈ {0, 1}
+```
+
+`m` is the number of configurations with valid results and `x_i` selects configuration `i`.
+In matrix form `c = (F_1..F_m)`, `A_eq = [1..1]`, `b_eq = [1]`, bounds `0 ≤ x_i ≤ 1`,
+all variables integer. The problem is solved by
+[`scipy.optimize.milp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html)
+(HiGHS) with `mip_rel_gap = 0`, so the solver stops only at a proven optimum. The
+selected configuration is the one with `x_k = 1`; its `F_k` is reported with
+`updateExperimentOptimizationResult`.
+
+The solution is accepted only when the solver reports status `0` (optimal), every `x_i`
+is within `1e-6` of 0 or 1, `Σ x_i = 1`, the reported objective equals `Σ F_i · x_i`, and
+the objective does not exceed the solver's dual bound by more than `1e-6`. Otherwise
+(time or iteration limit, infeasible, solver exception, constraint violation, SciPy not
+installed) a `SelectionSolverError` is raised, no best pipeline is reported, and the
+experiment progress gets `status: "failed"` with the reason. An empty or non-numeric
+set of scores raises `SelectionInputError`.
+
+Equal scores: (2.42)–(2.43) can have several optimal vectors. A second, lexicographic
+stage adds the constraint `Σ F_i · x_i ≤ F*` (the stage-1 optimum) and minimizes
+`Σ (i − 1) · x_i`, so the configuration listed first among the optimal ones is
+selected on every run, which matches the previous behavior. The stage-2 choice is used
+only if its score is not greater than `F*`, so the main criterion never changes.
+
+SciPy is a direct dependency (`scipy>=1.11`, already required by scikit-learn) and
+needs no extra system packages in the Docker image. The tests that call the solver are
+skipped when SciPy is not installed; install `requirements.txt` to run them.
+
 ## Deploy to AWS
 
 For the ECR upload steps and the AWS Batch job definitions for the compute and optimization

@@ -223,11 +223,20 @@ def load_compute_handler():
     )
 
 
+def load_configuration_selection():
+    return _load_module(
+        "test_configuration_selection_module",
+        "src/aws_jobs/optimization_handler/configuration_selection.py",
+    )
+
+
 def load_optimization_handler():
+    stubs = _base_graphql_stubs()
+    stubs["configuration_selection"] = load_configuration_selection()
     return _load_module(
         "test_optimization_handler_module",
         "src/aws_jobs/optimization_handler/optimization_handler.py",
-        _base_graphql_stubs(),
+        stubs,
     )
 
 

@@ -36,5 +36,16 @@
     "db:upgrade-mongo": "bash ./backend/scripts/upgrade-compose-mongo.sh",
     "aws:run": "docker build -t aws-jobs -f aws-jobs/Dockerfile aws-jobs; docker run --rm -e COMPUTE_PAYLOAD_JSON='{\"pipelineId\":\"695a5cefefd2bcf5e12f9645\"}' -e COMPUTE_BACKEND_URL='http://host.docker.internal:4000/graphql' --add-host=host.docker.internal:host-gateway -e COMPUTE_BACKEND_TOKEN='YOUR_BACKEND_TOKEN_HERE' aws-jobs",
     "build:backend": "npm run build --workspace backend"
+  },
+  "overrides": {
+    "extract-zip": {
+      "yauzl": "^3.4.0"
+    }
+  },
+  "allowScripts": {
+    "electron-winstaller": true,
+    "esbuild": true,
+    "puppeteer": true,
+    "@apollo/protobufjs": true
   }
 }

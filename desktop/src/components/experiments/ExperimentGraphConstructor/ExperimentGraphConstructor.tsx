@@ -27,7 +27,7 @@ import { collectDescendantIds, getGraphSignature } from './utils/graph';
 import { buildStageSelectionsFromNodes } from './utils/buildStageSelectionsFromNodes';
 import { normalizeGraphNodes } from './utils/normalizeGraphNodes';
 import { buildSettingsMap, settingsMapToInput, settingsRecordToList } from './utils/settings';
-import { isClassificationStage } from './utils/stage';
+import { getAllowedStages, isClassificationStage } from './utils/stage';
 import {
   buildTechnologyIndex,
   getTechnologyDisplayName,
@@ -158,18 +158,15 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     });
   }, [graphNodes]);
 
-  const getAllowedStages = (parentStage?: ClassificationStage | null) => {
-    if (!parentStage) return classificationStages;
-    const stageIndex = classificationStages.indexOf(parentStage);
-    if (stageIndex < 0) return classificationStages;
-    return classificationStages.slice(stageIndex + 1);
+  const getNodeStage = (nodeId?: string | null) => {
+    if (!nodeId) return null;
+    return graphNodes.find((item) => item._id === nodeId)?.stage ?? null;
   };
 
   const getParentStage = (nodeId?: string | null) => {
     if (!nodeId) return null;
     const node = graphNodes.find((item) => item._id === nodeId);
-    if (!node?.parentId) return null;
-    return graphNodes.find((item) => item._id === node.parentId)?.stage ?? null;
+    return getNodeStage(node?.parentId);
   };
 
   const handleDraftStageChange = (stage: ClassificationStage) => {
@@ -210,8 +207,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
 
   const openAddModal = (parentId: string | null) => {
     if (graphActionsDisabled) return;
-    const parentNode = parentId ? graphNodes.find((node) => node._id === parentId) : null;
-    const allowedStages = getAllowedStages(parentNode?.stage ?? null);
+    const allowedStages = getAllowedStages(getNodeStage(parentId));
     const stage =
       allowedStages.find((candidate) =>
         Boolean(getDefaultTechnologyForStage(technologyIndex, candidate))
@@ -485,7 +481,8 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     }
   };
 
-  const addParentStage = modalState?.type === 'add' ? getParentStage(modalState.parentId) : null;
+  // The new node's parent is modalState.parentId itself; an edited node's parent is its parentId.
+  const addParentStage = modalState?.type === 'add' ? getNodeStage(modalState.parentId) : null;
   const editParentStage = modalState?.type === 'edit' ? getParentStage(modalState.nodeId) : null;
   const selectableStages =
     modalState?.type === 'add'

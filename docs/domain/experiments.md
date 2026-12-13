@@ -53,11 +53,11 @@ and the side effects are in [Lifecycle](../architecture/lifecycle.md#pipeline).
 - **Generation.** `generateExperimentGraph` builds the graph from the technologies the user selects for each stage (`GraphManager.generateGraphFromSelections`). At least one `CLASSIFICATION` technology is required, and each technology must belong to the stage it is selected for. Every selected technology gets a node under each node of the previous stages, and a stage without a selection is skipped.
 - **Optional stages.** A stage before classification does not have to be on every path: the nodes of later stages are attached to the nodes of the stage and also to the nodes that came before it. For example, 2 preprocessing technologies and 3 classification technologies give 2 + 9 nodes and 9 paths (6 with a preprocessing step and 3 without).
 - **Paths.** `buildGraphPaths` takes every node without a parent (or whose parent is not in the graph) as a root and walks the graph depth first. A path is the list of node ids from a root to a leaf; a node that is already on the current path is not visited again, so a cycle cannot loop forever. Each path becomes one pipeline per selected queue.
-- **Node rules** (checked when the graph is saved): node ids are unique, a node cannot be its own parent, the parent must exist, and the stage must come after the stage of the parent. Node settings start from the defaults of the technology.
+- **Node rules** (checked when the graph is saved): node ids are unique, the parent must exist, a node cannot be its own parent, the graph has no cycles, a classification node has no children, and a child's stage is the same as its parent's or later (for example preprocessing → preprocessing → classification). Node settings start from the defaults of the technology.
 
 ## Validations
 
-- The stage order of a graph is enforced: a child node must belong to a later stage than its parent.
+- The stage order of a graph is enforced: a child node belongs to the same stage as its parent or a later one, never an earlier one.
 - Computations can start only if **every** graph path contains a classification stage.
 - Graph settings require the four metric weights (`accuracy`, `f1`, `rocAuc`, `ntps`) to be in the range 0..1 and to sum to 1.
 - Graph settings require at least one allowed computation queue, and a run is accepted only for an allowed queue.
@@ -115,8 +115,8 @@ A run (pipeline) can be stopped or paused, queued again and claimed by a new exe
 ## Graph constructor (desktop)
 
 - The stage order is fixed: preprocessing → data enhancement → feature extraction → dimensionality reduction → classification.
-- Adding a node allows only the stages that come after the parent stage.
-- Editing a node cannot change its stage to an earlier one if a parent stage exists.
+- Adding a node offers the stage of its parent and the stages after it.
+- Editing a node offers the stage of its parent and the stages after it, so it cannot move to an earlier stage than its parent.
 - The classification stage has no button for adding a child node.
 
 ## Graph settings (desktop)

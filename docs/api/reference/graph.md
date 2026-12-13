@@ -89,7 +89,14 @@ mutation Generate($input: GenerateExperimentGraphInput!) {
 | `type`       | String!                  | `technology`.                                           |
 | `parentId`   | ID                       | The parent node; omit it for a node that starts a path. |
 
-The backend checks that every parent exists, that a node is not its own parent, that ids are unique, and that each stage comes after its parent's stage: `Наступний етап має йти після поточного у послідовності класифікації.` ("The next stage must come after the current one in the classification sequence."), or `Parent node not found for <id>`.
+The backend checks the nodes before it saves them and rejects the whole list on the first problem:
+
+- ids are unique: `Graph node _id must be unique: <id>`;
+- every parent exists: `Parent node not found for <id>`;
+- a node is not its own parent: `Вузол графа не може бути власним батьківським вузлом: <id>` ("A graph node cannot be its own parent");
+- a classification node has no children: `Після етапу класифікації не може бути дочірніх вузлів: …` ("There can be no child nodes after the classification stage");
+- a child's stage is the same as its parent's or later, so preprocessing → preprocessing → classification is valid: `Етап дочірнього вузла не може бути раніший за етап батьківського вузла.` ("A child node's stage cannot be earlier than its parent's stage");
+- the parent links form no cycle, for example between nodes of the same stage: `Граф не може містити циклів: a → b → a` ("The graph cannot contain cycles"), listed from parent to child.
 
 ## Settings
 

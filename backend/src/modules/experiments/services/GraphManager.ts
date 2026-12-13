@@ -374,11 +374,15 @@ export class GraphManager {
 
     const stageOrder = new Map(CLASSIFICATION_STAGE_VALUES.map((stage, index) => [stage, index]));
     const nodeById = new Map<string, GraphNodeInput>();
+    const parentIdByNodeId = new Map<string, string>();
 
     nodes.forEach((node) => {
       const nodeId = node._id.trim();
       if (!nodeId) {
         throw new Error('Graph node _id is required');
+      }
+      if (nodeById.has(nodeId)) {
+        throw new Error(`Graph node _id must be unique: ${nodeId}`);
       }
       nodeById.set(nodeId, node);
     });
@@ -394,6 +398,10 @@ export class GraphManager {
       const parentIdRaw = typeof node.parentId === 'string' ? node.parentId.trim() : '';
       if (!parentIdRaw) return;
 
+      if (parentIdRaw === nodeId) {
+        throw new Error(`Вузол графа не може бути власним батьківським вузлом: ${nodeId}`);
+      }
+
       const parent = nodeById.get(parentIdRaw);
       if (!parent) {
         throw new Error(`Parent node not found for ${nodeId}`);
@@ -404,9 +412,37 @@ export class GraphManager {
         throw new Error(`Unsupported parent stage for node ${nodeId}`);
       }
 
-      if (stageIndex <= parentStageIndex) {
-        throw new Error('Наступний етап має йти після поточного у послідовності класифікації.');
+      if (parent.stage === ClassificationStage.CLASSIFICATION) {
+        throw new Error(
+          `Після етапу класифікації не може бути дочірніх вузлів: ${nodeId} має батьківський вузол класифікації ${parentIdRaw}.`
+        );
       }
+
+      if (stageIndex < parentStageIndex) {
+        throw new Error('Етап дочірнього вузла не може бути раніший за етап батьківського вузла.');
+      }
+
+      parentIdByNodeId.set(nodeId, parentIdRaw);
+    });
+
+    // Every node has at most one parent, so a cycle shows up as a parent chain that
+    // returns to a node already seen on the same walk.
+    const acyclicNodeIds = new Set<string>();
+    nodeById.forEach((_node, startId) => {
+      const chain: string[] = [];
+      const chainIds = new Set<string>();
+      let currentId: string | undefined = startId;
+      while (currentId && !acyclicNodeIds.has(currentId)) {
+        if (chainIds.has(currentId)) {
+          // Listed from parent to child: X → child of X → … → X.
+          const cycle = [currentId, ...chain.slice(chain.indexOf(currentId)).reverse()];
+          throw new Error(`Граф не може містити циклів: ${cycle.join(' → ')}`);
+        }
+        chain.push(currentId);
+        chainIds.add(currentId);
+        currentId = parentIdByNodeId.get(currentId);
+      }
+      chain.forEach((id) => acyclicNodeIds.add(id));
     });
   }
 

@@ -138,29 +138,113 @@ test('GraphManager update helpers persist graph nodes, computation mode and norm
   ]);
 });
 
-test('GraphManager.updateGraph rejects invalid stage order', async () => {
+const graphNode = (_id: string, stage: ClassificationStage, parentId?: string) => ({
+  _id,
+  stage,
+  label: _id,
+  technology: _id,
+  type: 'technology',
+  ...(parentId ? { parentId } : {}),
+});
+
+test('GraphManager.updateGraph saves preprocessing → preprocessing → classification', async (t) => {
+  const manager = new GraphManager();
+  const updateCalls: any[] = [];
+  const nodes = [
+    graphNode('normalize', ClassificationStage.PREPROCESSING),
+    graphNode('filter', ClassificationStage.PREPROCESSING, 'normalize'),
+    graphNode('classifier', ClassificationStage.CLASSIFICATION, 'filter'),
+  ];
+
+  stub(
+    t,
+    GraphStructureModel as unknown as Record<string, unknown>,
+    'updateOne',
+    (...args: any[]) => {
+      updateCalls.push(args);
+      return createExecResult();
+    }
+  );
+  stub(t, manager as unknown as Record<string, unknown>, 'getByExperimentId', async () => ({}));
+
+  await manager.updateGraph('experiment-id', nodes as any);
+
+  assert.deepEqual(updateCalls, [[{ experimentId: 'experiment-id' }, { $set: { nodes } }]]);
+});
+
+test('GraphManager.updateGraph rejects a child on an earlier stage than its parent', async (t) => {
+  const manager = new GraphManager();
+  let updateCount = 0;
+  stub(t, GraphStructureModel as unknown as Record<string, unknown>, 'updateOne', () => {
+    updateCount += 1;
+    return createExecResult();
+  });
+
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('reduction', ClassificationStage.DIMENSIONALITY_REDUCTION),
+        graphNode('preprocessing', ClassificationStage.PREPROCESSING, 'reduction'),
+      ] as any),
+    /Етап дочірнього вузла не може бути раніший за етап батьківського вузла/
+  );
+  assert.equal(updateCount, 0);
+});
+
+test('GraphManager.updateGraph rejects a node that is its own parent', async () => {
   const manager = new GraphManager();
 
   await assert.rejects(
     () =>
       manager.updateGraph('experiment-id', [
-        {
-          _id: 'classification',
-          stage: ClassificationStage.CLASSIFICATION,
-          label: 'Classifier',
-          technology: 'Classifier',
-          type: 'technology',
-        },
-        {
-          _id: 'preprocessing',
-          stage: ClassificationStage.PREPROCESSING,
-          label: 'Normalize',
-          technology: 'Normalize',
-          type: 'technology',
-          parentId: 'classification',
-        },
+        graphNode('loop', ClassificationStage.PREPROCESSING, 'loop'),
       ] as any),
-    /Наступний етап має йти після поточного/
+    /Вузол графа не може бути власним батьківським вузлом: loop/
+  );
+});
+
+test('GraphManager.updateGraph rejects a cycle between nodes of the same stage', async () => {
+  const manager = new GraphManager();
+
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('a', ClassificationStage.PREPROCESSING, 'c'),
+        graphNode('b', ClassificationStage.PREPROCESSING, 'a'),
+        graphNode('c', ClassificationStage.PREPROCESSING, 'b'),
+      ] as any),
+    /Граф не може містити циклів: a → b → c → a/
+  );
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('root', ClassificationStage.PREPROCESSING),
+        graphNode('x', ClassificationStage.FEATURE_EXTRACTION, 'y'),
+        graphNode('y', ClassificationStage.FEATURE_EXTRACTION, 'x'),
+        graphNode('classifier', ClassificationStage.CLASSIFICATION, 'root'),
+      ] as any),
+    /Граф не може містити циклів: x → y → x/
+  );
+});
+
+test('GraphManager.updateGraph rejects a child of a classifier node', async () => {
+  const manager = new GraphManager();
+
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('classifier', ClassificationStage.CLASSIFICATION),
+        graphNode('preprocessing', ClassificationStage.PREPROCESSING, 'classifier'),
+      ] as any),
+    /Після етапу класифікації не може бути дочірніх вузлів/
+  );
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('classifier', ClassificationStage.CLASSIFICATION),
+        graphNode('second-classifier', ClassificationStage.CLASSIFICATION, 'classifier'),
+      ] as any),
+    /Після етапу класифікації не може бути дочірніх вузлів: second-classifier/
   );
 });
 
@@ -604,6 +688,22 @@ test('GraphManager.validateStageOrder checks ids, stages and parent ordering', (
         parentId: 'preprocessing',
       },
     ])
+  );
+  assert.doesNotThrow(() =>
+    validate([
+      { _id: 'enhance-1', stage: ClassificationStage.DATA_ENHANCEMENT },
+      { _id: 'enhance-2', stage: ClassificationStage.DATA_ENHANCEMENT, parentId: 'enhance-1' },
+      { _id: 'reduce', stage: ClassificationStage.DIMENSIONALITY_REDUCTION, parentId: 'enhance-2' },
+      { _id: 'classify', stage: ClassificationStage.CLASSIFICATION, parentId: 'reduce' },
+    ])
+  );
+  assert.throws(
+    () =>
+      validate([
+        { _id: 'node-1', stage: ClassificationStage.PREPROCESSING },
+        { _id: ' node-1 ', stage: ClassificationStage.PREPROCESSING },
+      ]),
+    /Graph node _id must be unique: node-1/
   );
   assert.throws(
     () => validate([{ _id: ' ', stage: ClassificationStage.PREPROCESSING }]),

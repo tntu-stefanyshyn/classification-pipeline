@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The desktop worker for the `local` queue now requires `BACKEND_SERVICE_TOKEN` (`desktop/.env` or the shell).
 - AWS Batch job definitions now require `COMPUTE_BACKEND_TOKEN`.
 - EEG paths run CSP, ASR, ICA and PCA in graph order instead of moving ASR before CSP. For CSP → ASR, CSP outputs component time series (`csp_space`), ASR is calibrated on the CSP-transformed clean training epoch, and the CSP node's average-power features (with its `log` setting) are computed from the ASR output. Incompatible orders, such as ICA or PCA before ASR, are rejected. The EEG execution record now lists the step order and each step's input and output shape. ASRpy calibration failures are reported as a clear error.
+- A graph node can have the same stage as its parent (for example preprocessing → preprocessing → classification); only a stage earlier than the parent's is rejected. When adding or editing a node, the graph constructor offers the stage of the node's direct parent and the later stages (adding a node used to start from the stage after the grandparent's).
+- Saving a graph explicitly rejects a node that is its own parent, cycles of parent links, child nodes of a classification node and duplicate node ids.
 
 ### Added
 

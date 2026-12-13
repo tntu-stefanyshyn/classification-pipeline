@@ -16,6 +16,7 @@ import {
   buildTechnologyIndex,
 } from '../src/components/experiments/ExperimentGraphConstructor/utils/technology';
 import {
+  getAllowedStages,
   getStageLabel,
   isClassificationStage,
 } from '../src/components/experiments/ExperimentGraphConstructor/utils/stage';
@@ -195,6 +196,28 @@ test('getStageLabel and isClassificationStage handle known and unknown values', 
   assert.equal(getStageLabel(null), 'Етап не вказано');
   assert.equal(isClassificationStage(ClassificationStage.PREPROCESSING), true);
   assert.equal(isClassificationStage('OTHER_STAGE'), false);
+});
+
+test('getAllowedStages offers the parent stage and every later stage', () => {
+  const allStages = [
+    ClassificationStage.PREPROCESSING,
+    ClassificationStage.DATA_ENHANCEMENT,
+    ClassificationStage.FEATURE_EXTRACTION,
+    ClassificationStage.DIMENSIONALITY_REDUCTION,
+    ClassificationStage.CLASSIFICATION,
+  ];
+
+  assert.deepEqual(getAllowedStages(null), allStages);
+  assert.deepEqual(getAllowedStages(undefined), allStages);
+  assert.deepEqual(getAllowedStages(ClassificationStage.PREPROCESSING), allStages);
+  assert.deepEqual(getAllowedStages(ClassificationStage.FEATURE_EXTRACTION), [
+    ClassificationStage.FEATURE_EXTRACTION,
+    ClassificationStage.DIMENSIONALITY_REDUCTION,
+    ClassificationStage.CLASSIFICATION,
+  ]);
+  assert.deepEqual(getAllowedStages(ClassificationStage.CLASSIFICATION), [
+    ClassificationStage.CLASSIFICATION,
+  ]);
 });
 
 test('buildTechnologyIndex sorts technologies per stage and maps by stage:name', () => {

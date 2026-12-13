@@ -44,5 +44,5 @@ await build({
   packages: 'external',
   platform: 'node',
   sourcemap: false,
-  target: 'node24',
+  target: 'node26',
 });

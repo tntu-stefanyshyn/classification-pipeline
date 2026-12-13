@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState, type FC } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { AuthLayout } from '../../layout/AuthLayout';
-import { DataTable } from '../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../ui/DataTable';
 import { Modal } from '../../ui/Modal';
 import { useCurrentUser } from '../../../contexts/CurrentUserContext';
 import { UserRole } from '../../../graphql/types.generated';
@@ -63,7 +62,7 @@ const UsersPage: FC<UsersPageProps> = ({ onLogout }) => {
     }
   };
 
-  const columns = useMemo<ColumnDef<UserRow>[]>(
+  const columns = useMemo<DataTableColumnDef<UserRow>[]>(
     () => [
       {
         header: copy.columns.name,

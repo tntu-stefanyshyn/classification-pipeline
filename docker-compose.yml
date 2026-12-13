@@ -1,6 +1,11 @@
 services:
   mongo:
-    image: mongo:9
+    image: mongo:9.0
+    # mongod 9 opens an eventfd per connection and aborts at the default soft limit of 1024 descriptors.
+    ulimits:
+      nofile:
+        soft: 64000
+        hard: 64000
     volumes:
       - mongo-data:/data/db
     healthcheck:

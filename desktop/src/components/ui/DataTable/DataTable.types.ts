@@ -1,4 +1,5 @@
-import type { ColumnDef } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
+import type { DataTableColumnDef } from './DataTable.features';
 
 export type DataTableLabels = {
   page: string;
@@ -8,9 +9,9 @@ export type DataTableLabels = {
   next: string;
 };
 
-export type DataTableProps<TData> = {
+export type DataTableProps<TData extends RowData> = {
   data: TData[];
-  columns: ColumnDef<TData, unknown>[];
+  columns: DataTableColumnDef<TData>[];
   pageSize?: number;
   pageSizeOptions?: number[];
   emptyMessage?: string;

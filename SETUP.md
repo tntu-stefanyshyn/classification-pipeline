@@ -22,26 +22,26 @@ On native Linux, use your normal desktop session. All remaining commands run in
 the Linux terminal, including on WSL. Keep the repository in your Linux home
 directory (for example, `~/projects/classification-pipeline`).
 
-You need Git, curl, Node.js 24 with npm 11+, local MongoDB, and Docker. On Ubuntu:
+You need Git, curl, Node.js 26 with npm 11+, local MongoDB, and Docker. On Ubuntu:
 
 ```bash
 sudo apt update
 sudo apt install -y git curl
 ```
 
-Install Node.js 24 with [NVM](https://github.com/nvm-sh/nvm/tree/v0.40.3), or use
+Install Node.js 26 with [NVM](https://github.com/nvm-sh/nvm/tree/v0.40.3), or use
 your existing installation if it meets the requirements:
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 source ~/.bashrc
-nvm install 24
-nvm use 24
+nvm install 26
+nvm use 26
 node --version
 npm --version
 ```
 
-Install MongoDB Community using the [official Ubuntu instructions](https://www.mongodb.com/docs/v8.0/tutorial/install-mongodb-on-ubuntu/)
+Install MongoDB Community using the [official Ubuntu instructions](https://www.mongodb.com/docs/v9.0/tutorial/install-mongodb-on-ubuntu/)
 or the [instructions for your Linux distribution](https://www.mongodb.com/docs/manual/administration/install-on-linux/).
 On a system with systemd, start it and check the connection:
 
@@ -213,6 +213,18 @@ installation steps above are then unnecessary. The backend uses `MONGODB_URI` fr
 `mongodb://mongo:27017/app`. The MongoDB container starts in either case. After
 changing the URI, run `docker compose up -d backend` to recreate the backend with
 the new environment.
+
+Compose runs MongoDB 9.0. A `mongo-data` volume created by an earlier MongoDB 7.0
+Compose setup does not start with 9.0: mongod opens data only from the previous major
+version. Upgrade it once before `docker compose up -d`:
+
+```bash
+npm run db:upgrade-mongo
+```
+
+The script stops `backend` and `mongo`, saves a backup to `backend/backups/db/`, and
+moves the data through MongoDB 8.0 to 9.0. Running it again on upgraded data changes
+nothing.
 
 ## 4b. Start manually (without Compose)
 

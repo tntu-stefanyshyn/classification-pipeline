@@ -19,7 +19,7 @@ Ukrainian is used just for the translations shown in the app UI.
 
 ## Quick start
 
-Use Node.js 24 and npm 11 or newer. The Node.js version is recorded in [`.nvmrc`](.nvmrc).
+Use Node.js 26 and npm 11 or newer. The Node.js version is recorded in [`.nvmrc`](.nvmrc).
 
 ```bash
 cp backend/.env.example backend/.env   # set JWT_SECRET, BACKEND_SERVICE_TOKEN and the S3 values

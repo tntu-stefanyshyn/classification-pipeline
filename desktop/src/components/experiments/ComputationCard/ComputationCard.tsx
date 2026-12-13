@@ -1,9 +1,8 @@
 import MachineInfoDetails from '../MachineInfoDetails';
 import { useParams } from 'react-router-dom';
 import { useEffect, useMemo, useState, type FC } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import ReactFlow from 'reactflow';
-import { DataTable } from '../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../ui/DataTable';
 import {
   GraphNode,
   buildFlowElements,
@@ -407,7 +406,7 @@ const ComputationCard: FC = () => {
         );
       },
     },
-  ] satisfies ColumnDef<PipelinesQuery['pipelines'][number]>[];
+  ] satisfies DataTableColumnDef<PipelinesQuery['pipelines'][number]>[];
 
   const activeQueueLabel = queueAllowed
     ? messages.statuses.computationQueue[activeQueue]

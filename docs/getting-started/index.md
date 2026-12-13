@@ -2,7 +2,7 @@
 
 ## Quick start
 
-Use the Node.js version recorded in [`.nvmrc`](../../.nvmrc) (Node.js 24) and npm 11 or newer.
+Use the Node.js version recorded in [`.nvmrc`](../../.nvmrc) (Node.js 26) and npm 11 or newer.
 
 ```bash
 cp backend/.env.example backend/.env   # set JWT_SECRET, BACKEND_SERVICE_TOKEN and the S3 values

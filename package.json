@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "engines": {
-    "node": "24.x",
+    "node": "26.x",
     "npm": ">=11"
   },
   "os": [
@@ -33,6 +33,7 @@
     "test:aws-jobs": "node ./scripts/run-aws-jobs-tests.mjs",
     "db:backup": "bash ./backend/scripts/backup-db.sh",
     "db:restore": "bash ./backend/scripts/restore-db.sh",
+    "db:upgrade-mongo": "bash ./backend/scripts/upgrade-compose-mongo.sh",
     "aws:run": "docker build -t aws-jobs -f aws-jobs/Dockerfile aws-jobs; docker run --rm -e COMPUTE_PAYLOAD_JSON='{\"pipelineId\":\"695a5cefefd2bcf5e12f9645\"}' -e COMPUTE_BACKEND_URL='http://host.docker.internal:4000/graphql' --add-host=host.docker.internal:host-gateway -e COMPUTE_BACKEND_TOKEN='YOUR_BACKEND_TOKEN_HERE' aws-jobs",
     "build:backend": "npm run build --workspace backend"
   }

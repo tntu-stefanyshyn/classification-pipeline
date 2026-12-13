@@ -1,11 +1,10 @@
 import { Form, Formik } from 'formik';
 import { useCallback, useMemo, useRef, useState, type FC } from 'react';
 import type { ChangeEvent } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../../layout/AuthLayout';
 import { FileInput } from '../../inputs/FileInput';
-import { DataTable } from '../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../ui/DataTable';
 import { Modal } from '../../ui/Modal';
 import { isCsvFile } from '../../../utils/fileValidation';
 import { InputField } from '../../inputs/InputField';
@@ -61,7 +60,7 @@ const ExperimentsPage: FC<ExperimentsPageProps> = ({ onLogout }) => {
   const uploadedFiles = uploadedFilesData?.uploadedFiles ?? [];
   const emptyMessage = loading ? messages.experimentsPage.loading : messages.experimentsPage.empty;
 
-  const columns = useMemo<ColumnDef<ExperimentRow>[]>(
+  const columns = useMemo<DataTableColumnDef<ExperimentRow>[]>(
     () => [
       {
         header: messages.experimentsPage.columns.experiment,

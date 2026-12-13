@@ -4,7 +4,9 @@ import { WorkflowType } from '../core/workflow/enums';
 import { WorkflowModel } from '../core/workflow/model/WorkflowModel';
 import type { Migration } from './types';
 
-const LEGACY_PIPELINE_STATUSES = ['paused', 'failed', 'stopped'];
+// These values were removed from PipelineStatus but still exist in old documents.
+// Mongoose 9 types filter values by the schema enum, so the cast lets the filters name them.
+const LEGACY_PIPELINE_STATUSES = ['paused', 'failed', 'stopped'] as unknown as PipelineStatus[];
 
 const migrationName = 'pipeline-legacy-statuses-to-idle';
 

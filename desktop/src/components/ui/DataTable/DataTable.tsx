@@ -1,16 +1,12 @@
 import { useMemo, useState, type MouseEvent } from 'react';
-import type { PaginationState } from '@tanstack/react-table';
-import {
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  useReactTable,
-} from '@tanstack/react-table';
+import type { PaginationState, RowData } from '@tanstack/react-table';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { dataTableFeatures, type DataTableColumnMeta } from './DataTable.features';
 import type { DataTableProps } from './DataTable.types';
 import { isInteractiveTarget } from './utils/isInteractiveTarget';
 import { useI18n } from '../../../i18n';
 
-const DataTable = <TData,>({
+const DataTable = <TData extends RowData>({
   data,
   columns,
   pageSize = 6,
@@ -42,13 +38,12 @@ const DataTable = <TData,>({
     return normalized.sort((a, b) => a - b);
   }, [pageSize, pageSizeOptions]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
     state: { pagination },
     onPaginationChange: setPagination,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     getRowId,
   });
 
@@ -63,10 +58,7 @@ const DataTable = <TData,>({
     onRowClick(row);
   };
 
-  const getColumnClassName = (meta: unknown) =>
-    typeof meta === 'object' && meta !== null && 'className' in meta
-      ? String((meta as { className?: string }).className ?? '')
-      : undefined;
+  const getColumnClassName = (meta: DataTableColumnMeta | undefined) => meta?.className;
 
   return (
     <div className={containerClassName}>
@@ -99,7 +91,7 @@ const DataTable = <TData,>({
                   className={rowClassName}
                   onClick={(event) => handleRowClick(event, row.original)}
                 >
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getAllCells().map((cell) => (
                     <td key={cell.id} className={getColumnClassName(cell.column.columnDef.meta)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

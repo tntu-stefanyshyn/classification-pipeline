@@ -4,8 +4,7 @@ import { ExperimentOperation } from '../../experiments/enums';
 import { ObjectIdOrString } from '../../../types/context';
 
 export type ExperimentLockResult =
-  | { acquired: true; token: string }
-  | { acquired: false; heldBy?: ExperimentOperation };
+  { acquired: true; token: string } | { acquired: false; heldBy?: ExperimentOperation };
 
 /**
  * One operation at a time per experiment: an optimization attempt holds the lock from the check of

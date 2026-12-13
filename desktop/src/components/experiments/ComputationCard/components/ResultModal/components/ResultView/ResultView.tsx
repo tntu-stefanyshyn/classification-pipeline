@@ -1,9 +1,8 @@
 import { type CSSProperties, useMemo, type FC } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import MachineInfoDetails from '../../../../../MachineInfoDetails';
 import { ResultViewProps } from './ResultView.types';
 import { HistoryTable } from './components';
-import { DataTable } from '../../../../../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../../../../../ui/DataTable';
 import { useI18n } from '../../../../../../../i18n';
 import { getLocalizedTechnologyLabel } from '../../../../../../../utils/technologyLabel';
 
@@ -104,8 +103,8 @@ const ResultView: FC<ResultViewProps> = ({ pipeline }) => {
     () => Math.max(0, ...metricRows.map((row) => row.values.length)),
     [metricRows]
   );
-  const metricColumns = useMemo<ColumnDef<MetricRow>[]>(() => {
-    const base: ColumnDef<MetricRow>[] = [
+  const metricColumns = useMemo<DataTableColumnDef<MetricRow>[]>(() => {
+    const base: DataTableColumnDef<MetricRow>[] = [
       {
         header: messages.resultView.metric,
         accessorKey: 'metric',

@@ -1,8 +1,7 @@
 import { useCallback, useMemo, useRef, useState, type FC, ChangeEvent } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { AuthLayout } from '../../layout/AuthLayout';
 import { FileInput } from '../../inputs/FileInput';
-import { DataTable } from '../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../ui/DataTable';
 import { Modal } from '../../ui/Modal';
 import { isCsvFile } from '../../../utils/fileValidation';
 import {
@@ -146,7 +145,7 @@ const FilesPage: FC<FilesPageProps> = ({ onLogout }) => {
     }
   }, [deleteFile, messages.filesPage.deleteUnknown, pendingDelete, refetch]);
 
-  const columns = useMemo<ColumnDef<FileRow>[]>(
+  const columns = useMemo<DataTableColumnDef<FileRow>[]>(
     () => [
       {
         header: messages.filesPage.columns.file,

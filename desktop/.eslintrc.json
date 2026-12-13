@@ -14,5 +14,13 @@
     "plugin:prettier/recommended"
   ],
   "parser": "@typescript-eslint/parser",
-  "ignorePatterns": ["**/generated/**", "*.generated.*"]
+  "ignorePatterns": ["**/generated/**", "*.generated.*"],
+  "rules": {
+    "import/no-unresolved": [
+      "error",
+      {
+        "ignore": ["^@tanstack/react-table$"]
+      }
+    ]
+  }
 }

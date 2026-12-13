@@ -4,7 +4,7 @@
 
 | Check                 | What it verifies                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Tests                 | One Docker container runs the lint, formatting and test steps below, with Node.js 24 and Python 3.11         |
+| Tests                 | One Docker container runs the lint, formatting and test steps below, with Node.js 26 and Python 3.11         |
 | - Lint                | `npm run lint`: ESLint for the desktop app and the backend; errors fail the check, warnings do not           |
 | - Formatting          | `npm run format:check`: Prettier check of the whole repository                                               |
 | - Tests               | `npm test`: desktop, backend, and Python suites; the coverage table is published in the run summary          |

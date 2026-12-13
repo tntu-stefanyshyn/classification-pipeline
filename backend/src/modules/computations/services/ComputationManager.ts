@@ -969,75 +969,81 @@ export class ComputationManager {
     // A queue snapshot is replaced, never merged: an unknown property on a new executor must
     // not inherit the previous executor's CPU/GPU/instance type. The update is atomic across
     // queues, and delayed registrations cannot replace newer observations or execution fences.
-    await ExperimentModel.updateOne({ _id: experimentId }, [
-      {
-        $set: {
-          computationHosts: {
-            $let: {
-              vars: {
-                hosts: { $ifNull: ['$computationHosts', []] },
-                incoming: { $literal: machineInfo },
-              },
-              in: {
-                $cond: [
-                  {
-                    $anyElementTrue: [
-                      {
-                        $map: {
-                          input: '$$hosts',
-                          as: 'host',
-                          in: {
-                            $and: [
-                              { $eq: ['$$host.queue', '$$incoming.queue'] },
-                              {
-                                $cond: [
-                                  {
-                                    $and: [
-                                      { $eq: ['$$host.pipelineId', '$$incoming.pipelineId'] },
-                                      { $isNumber: '$$host.executionId' },
-                                      { $isNumber: '$$incoming.executionId' },
-                                    ],
-                                  },
-                                  {
-                                    $or: [
-                                      { $gt: ['$$host.executionId', '$$incoming.executionId'] },
-                                      {
-                                        $and: [
-                                          { $eq: ['$$host.executionId', '$$incoming.executionId'] },
-                                          { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
-                                        ],
-                                      },
-                                    ],
-                                  },
-                                  { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
-                                ],
-                              },
-                            ],
+    await ExperimentModel.updateOne(
+      { _id: experimentId },
+      [
+        {
+          $set: {
+            computationHosts: {
+              $let: {
+                vars: {
+                  hosts: { $ifNull: ['$computationHosts', []] },
+                  incoming: { $literal: machineInfo },
+                },
+                in: {
+                  $cond: [
+                    {
+                      $anyElementTrue: [
+                        {
+                          $map: {
+                            input: '$$hosts',
+                            as: 'host',
+                            in: {
+                              $and: [
+                                { $eq: ['$$host.queue', '$$incoming.queue'] },
+                                {
+                                  $cond: [
+                                    {
+                                      $and: [
+                                        { $eq: ['$$host.pipelineId', '$$incoming.pipelineId'] },
+                                        { $isNumber: '$$host.executionId' },
+                                        { $isNumber: '$$incoming.executionId' },
+                                      ],
+                                    },
+                                    {
+                                      $or: [
+                                        { $gt: ['$$host.executionId', '$$incoming.executionId'] },
+                                        {
+                                          $and: [
+                                            {
+                                              $eq: ['$$host.executionId', '$$incoming.executionId'],
+                                            },
+                                            { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
+                                          ],
+                                        },
+                                      ],
+                                    },
+                                    { $gt: ['$$host.lastSeenAt', '$$incoming.lastSeenAt'] },
+                                  ],
+                                },
+                              ],
+                            },
                           },
                         },
-                      },
-                    ],
-                  },
-                  '$$hosts',
-                  {
-                    $concatArrays: [
-                      {
-                        $filter: {
-                          input: '$$hosts',
-                          as: 'host',
-                          cond: { $ne: ['$$host.queue', '$$incoming.queue'] },
+                      ],
+                    },
+                    '$$hosts',
+                    {
+                      $concatArrays: [
+                        {
+                          $filter: {
+                            input: '$$hosts',
+                            as: 'host',
+                            cond: { $ne: ['$$host.queue', '$$incoming.queue'] },
+                          },
                         },
-                      },
-                      ['$$incoming'],
-                    ],
-                  },
-                ],
+                        ['$$incoming'],
+                      ],
+                    },
+                  ],
+                },
               },
             },
           },
         },
-      },
-    ]);
+      ],
+      { updatePipeline: true }
+    );
   }
 
   private getBatchClient() {

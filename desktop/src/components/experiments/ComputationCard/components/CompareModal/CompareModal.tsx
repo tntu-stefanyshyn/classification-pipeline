@@ -1,7 +1,6 @@
 import { useMemo, type FC } from 'react';
-import type { ColumnDef } from '@tanstack/react-table';
 import { Modal } from '../../../../ui/Modal';
-import { DataTable } from '../../../../ui/DataTable';
+import { DataTable, type DataTableColumnDef } from '../../../../ui/DataTable';
 import { useI18n } from '../../../../../i18n';
 import { usePipelineInfoQuery } from './graphql';
 import type { CompareModalProps, CompareRow, MetricCompareRow } from './CompareModal.types';
@@ -61,7 +60,7 @@ const CompareModal: FC<CompareModalProps> = ({ ids, onClose }) => {
     [a, b, messages.metrics]
   );
 
-  const settingsColumns = useMemo<ColumnDef<CompareRow>[]>(
+  const settingsColumns = useMemo<DataTableColumnDef<CompareRow>[]>(
     () => [
       { header: '', accessorKey: 'label' },
       {
@@ -81,7 +80,7 @@ const CompareModal: FC<CompareModalProps> = ({ ids, onClose }) => {
     ],
     [m]
   );
-  const metricColumns = useMemo<ColumnDef<MetricCompareRow>[]>(() => {
+  const metricColumns = useMemo<DataTableColumnDef<MetricCompareRow>[]>(() => {
     return [
       { header: messages.resultView.metric, accessorKey: 'label' },
       {

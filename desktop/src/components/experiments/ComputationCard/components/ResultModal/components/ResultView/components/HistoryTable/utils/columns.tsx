@@ -1,4 +1,4 @@
-import { ColumnDef } from '@tanstack/react-table';
+import type { DataTableColumnDef } from '../../../../../../../../../ui/DataTable';
 import { HistoryItem } from '../HistoryTable.types';
 import { getMessages, localeService } from '../../../../../../../../../../i18n';
 
@@ -25,5 +25,5 @@ export const historyColumns = () => {
         return <span>{message}</span>;
       },
     },
-  ] satisfies ColumnDef<HistoryItem>[];
+  ] satisfies DataTableColumnDef<HistoryItem>[];
 };

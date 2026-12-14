@@ -96,3 +96,24 @@ export const resolveTechnology = (
   }
   return getDefaultTechnologyForStage(index, stage);
 };
+
+/**
+ * The stage a technology belongs to: the given stage when it has a technology with that name,
+ * otherwise the first stage that has one, or null for an unknown technology. The constructor
+ * passes it to the draft, which refuses a technology that does not belong to the node's stage.
+ */
+export const findTechnologyStage = (
+  index: TechnologyIndex,
+  stage: ClassificationStage,
+  name?: string | null
+): ClassificationStage | null => {
+  const technologyName = name?.trim();
+  if (!technologyName) return null;
+  if (index.byStageName.has(`${stage}:${technologyName}`)) return stage;
+  for (const [candidateStage, technologies] of index.byStage) {
+    if (technologies.some((technology) => technology.name === technologyName)) {
+      return candidateStage;
+    }
+  }
+  return null;
+};

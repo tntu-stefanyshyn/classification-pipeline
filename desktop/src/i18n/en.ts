@@ -227,6 +227,8 @@ const en = {
         parentIsClassification: 'A classification node cannot have child nodes.',
         stageBeforeParent: "A node's stage cannot be earlier than its parent's stage.",
         technologyRequired: 'Select the technology of the node.',
+        technologyStageMismatch: (technology: string) =>
+          `The technology "${technology}" is not compatible with the node's stage: it belongs to another stage.`,
         requiredSettingMissing: (setting: string) => `Fill in the required setting "${setting}".`,
         duplicateId: 'A node with this id is already in the draft.',
         nodeNotFound: 'The node is not in the draft.',

@@ -17,6 +17,7 @@ export type DraftErrorCode =
   | 'parentIsClassification'
   | 'stageBeforeParent'
   | 'technologyRequired'
+  | 'technologyStageMismatch'
   | 'requiredSettingMissing'
   | 'duplicateId'
   | 'nodeNotFound'
@@ -50,6 +51,11 @@ export type AddDraftNodeInput = {
   node: Omit<FlatGraphNode, 'parentId'>;
   /** Settings of the node's technology that must have a value. */
   requiredSettings?: RequiredSetting[];
+  /**
+   * The stage the node's technology belongs to (null: the technology is not known). When it is
+   * given, it must be the node's stage: a technology is compatible only with its own stage.
+   */
+  technologyStage?: ClassificationStage | null;
 };
 
 export type UpdateDraftNodeInput = {
@@ -57,6 +63,8 @@ export type UpdateDraftNodeInput = {
   /** A label left out keeps the node's current label. */
   changes: Pick<FlatGraphNode, 'stage' | 'technology' | 'settings'> & { label?: string };
   requiredSettings?: RequiredSetting[];
+  /** The stage the node's technology belongs to, as in AddDraftNodeInput. */
+  technologyStage?: ClassificationStage | null;
 };
 
 const stageIndex = (stage?: ClassificationStage | null) =>
@@ -74,13 +82,17 @@ const nodeName = (node: FlatGraphNode | undefined, fallbackId: string) =>
   node?.label || node?.technology || fallbackId;
 
 const checkNodeData = (
-  node: Pick<FlatGraphNode, 'technology' | 'settings'>,
+  node: Pick<FlatGraphNode, 'technology' | 'settings' | 'stage'>,
   requiredSettings: RequiredSetting[] | undefined,
+  technologyStage: ClassificationStage | null | undefined,
   locale?: AppLocale
 ): DraftFailure | null => {
   const messages = draftMessages(locale);
   if (!node.technology?.trim()) {
     return fail('technologyRequired', messages.technologyRequired);
+  }
+  if (technologyStage !== undefined && technologyStage !== node.stage) {
+    return fail('technologyStageMismatch', messages.technologyStageMismatch(node.technology));
   }
   const missing = (requiredSettings ?? []).find(
     (setting) => !(node.settings?.[setting.key] ?? '').trim()
@@ -93,7 +105,9 @@ const checkNodeData = (
 
 /**
  * Adds a node under parentId (null: a root node). The parent must be in the draft and must not
- * be a classification node, and the node's stage must be the parent's stage or a later one.
+ * be a classification node, the node's stage must be the parent's stage or a later one (two
+ * nodes of the same stage may follow each other), and the technology must belong to the
+ * node's stage.
  */
 export const addDraftNode = (
   nodes: FlatGraphNode[],
@@ -119,7 +133,12 @@ export const addDraftNode = (
     }
   }
 
-  const dataError = checkNodeData(node, input.requiredSettings, options.locale);
+  const dataError = checkNodeData(
+    node,
+    input.requiredSettings,
+    input.technologyStage,
+    options.locale
+  );
   if (dataError) return dataError;
 
   return { ok: true, nodes: [...nodes, { ...node, parentId }] };
@@ -156,7 +175,12 @@ export const updateDraftNode = (
     return fail('stageAfterChildren', messages.stageAfterChildren, [earlierChild._id]);
   }
 
-  const dataError = checkNodeData(input.changes, input.requiredSettings, options.locale);
+  const dataError = checkNodeData(
+    input.changes,
+    input.requiredSettings,
+    input.technologyStage,
+    options.locale
+  );
   if (dataError) return dataError;
 
   return {

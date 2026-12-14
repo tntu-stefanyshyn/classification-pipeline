@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Saving a graph explicitly rejects a node that is its own parent, cycles of parent links, child nodes of a classification node and duplicate node ids.
 - Saving a graph also rejects a leaf node that is not a classification node; this check runs before the construction rules. An empty graph is still saved.
 - The graph constructor edits a draft: adding, editing and deleting nodes and resetting the graph no longer write the graph at once. Each change is checked and refused with its reason when it is not allowed, and the new **Save graph** button writes the draft after the leaf check and the construction rules pass. **Discard changes** returns to the saved version.
+- The graph constructor refuses a node whose technology belongs to another stage than the node's, when adding and when editing it.
 
 ### Added
 

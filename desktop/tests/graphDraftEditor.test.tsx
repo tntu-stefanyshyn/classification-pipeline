@@ -301,3 +301,33 @@ test('GraphDraftEditor does not touch its state after it is unmounted', async ()
   assert.equal(draft().saving, true, 'no update after the unmount');
   assert.deepEqual(draft().feedback, { variant: 'info', message: messages.nodeAdded });
 });
+
+test('GraphDraftEditor does not write a graph with an unfinished branch', async () => {
+  const { draft, ids, persistCalls } = setup();
+
+  // Adding a node does not run the save checks: the unfinished branch stays in the draft.
+  const added = draft().addNode({
+    parentId: 'normalize',
+    node: newNode('pca', ClassificationStage.FEATURE_EXTRACTION),
+  });
+  assert.equal(added.ok, true);
+  assert.equal(draft().draftError, null);
+  assert.equal(persistCalls.length, 0);
+
+  assert.equal(await draft().save(), false);
+  assert.equal(persistCalls.length, 0);
+  assert.equal(draft().feedback?.variant, 'error');
+  assert.ok(draft().feedback?.message.includes('pca'));
+  assert.deepEqual(ids(), ['normalize', 'svm', 'pca']);
+  assert.deepEqual(
+    draft().savedNodes.map((item) => item._id),
+    ['normalize', 'svm']
+  );
+  assert.equal(draft().hasUnsavedChanges, true);
+
+  // Deleting the unfinished branch does not write either; it only changes the draft.
+  const removed = draft().removeNode('pca');
+  assert.equal(removed.ok, true);
+  assert.equal(persistCalls.length, 0);
+  assert.equal(draft().hasUnsavedChanges, false);
+});

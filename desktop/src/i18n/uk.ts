@@ -227,6 +227,8 @@ const uk = {
         parentIsClassification: 'Після етапу класифікації не може бути дочірніх вузлів.',
         stageBeforeParent: 'Етап вузла не може бути раніший за етап батьківського вузла.',
         technologyRequired: 'Оберіть технологію вузла.',
+        technologyStageMismatch: (technology: string) =>
+          `Технологія «${technology}» несумісна з етапом вузла: вона належить іншому етапу.`,
         requiredSettingMissing: (setting: string) =>
           `Заповніть обов’язкове налаштування «${setting}».`,
         duplicateId: 'Вузол з таким ідентифікатором уже є в чернетці.',

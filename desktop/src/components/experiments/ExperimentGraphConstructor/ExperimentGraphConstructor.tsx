@@ -35,6 +35,7 @@ import {
   getTechnologyDisplayName,
   getTechnologyStorageLabel,
   getDefaultTechnologyForStage,
+  findTechnologyStage,
   resolveTechnology,
 } from './utils/technology';
 import { createObjectId } from './utils/createObjectId';
@@ -461,6 +462,11 @@ const GraphConstructorView: FC<GraphConstructorViewProps> = ({
         settings: draftNode.settings,
       },
       requiredSettings: getRequiredSettings(),
+      technologyStage: findTechnologyStage(
+        technologyIndex,
+        draftNode.stage,
+        draftNode.technologyName
+      ),
     });
     // A refused node keeps the dialog open with the reason (draft.draftError).
     if (!result.ok) return;
@@ -479,6 +485,11 @@ const GraphConstructorView: FC<GraphConstructorViewProps> = ({
         settings: draftNode.settings,
       },
       requiredSettings: getRequiredSettings(),
+      technologyStage: findTechnologyStage(
+        technologyIndex,
+        draftNode.stage,
+        draftNode.technologyName
+      ),
     });
     if (!result.ok) return;
     setSelectedNodeId(modalState.nodeId);

@@ -335,3 +335,100 @@ test('isSameGraphStructure ignores labels and order but not saved fields', () =>
     false
   );
 });
+
+test('addDraftNode allows two compatible nodes of the same stage one after the other', () => {
+  const first = addDraftNode(baseGraph(), {
+    parentId: 'normalize',
+    node: withoutParent(node('filter', ClassificationStage.PREPROCESSING)),
+    technologyStage: ClassificationStage.PREPROCESSING,
+  });
+  assert.equal(first.ok, true);
+  if (!first.ok) return;
+
+  const second = addDraftNode(first.nodes, {
+    parentId: 'filter',
+    node: withoutParent(node('scale', ClassificationStage.PREPROCESSING)),
+    technologyStage: ClassificationStage.PREPROCESSING,
+  });
+  assert.equal(second.ok, true);
+  if (!second.ok) return;
+  assert.deepEqual(
+    second.nodes.slice(-2).map((item) => [item._id, item.parentId, item.stage]),
+    [
+      ['filter', 'normalize', ClassificationStage.PREPROCESSING],
+      ['scale', 'filter', ClassificationStage.PREPROCESSING],
+    ]
+  );
+});
+
+test('addDraftNode refuses a move to an earlier stage and keeps the draft', () => {
+  const draft = baseGraph();
+  const snapshot = structuredClone(draft);
+  const result = addDraftNode(
+    draft,
+    {
+      parentId: 'pca',
+      node: withoutParent(node('scale', ClassificationStage.PREPROCESSING)),
+      technologyStage: ClassificationStage.PREPROCESSING,
+    },
+    { locale: 'en' }
+  );
+
+  assert.equal(result.ok, false);
+  if (result.ok) return;
+  assert.equal(result.error.code, 'stageBeforeParent');
+  assert.deepEqual(result.error.nodeIds, ['pca']);
+  assert.deepEqual(draft, snapshot);
+});
+
+test('addDraftNode and updateDraftNode refuse a technology of another stage', () => {
+  const draft = baseGraph();
+  const snapshot = structuredClone(draft);
+
+  const added = addDraftNode(
+    draft,
+    {
+      parentId: 'pca',
+      node: withoutParent(node('lda', ClassificationStage.CLASSIFICATION)),
+      technologyStage: ClassificationStage.DIMENSIONALITY_REDUCTION,
+    },
+    { locale: 'en' }
+  );
+  assert.equal(added.ok, false);
+  if (added.ok) return;
+  assert.equal(added.error.code, 'technologyStageMismatch');
+  assert.ok(added.error.message.includes('lda'));
+
+  const unknown = addDraftNode(draft, {
+    parentId: 'pca',
+    node: withoutParent(node('mystery', ClassificationStage.CLASSIFICATION)),
+    technologyStage: null,
+  });
+  assert.equal(unknown.ok, false);
+  if (unknown.ok) return;
+  assert.equal(unknown.error.code, 'technologyStageMismatch');
+
+  const updated = updateDraftNode(draft, {
+    nodeId: 'svm',
+    changes: { stage: ClassificationStage.CLASSIFICATION, technology: 'pca', settings: {} },
+    technologyStage: ClassificationStage.FEATURE_EXTRACTION,
+  });
+  assert.equal(updated.ok, false);
+  if (updated.ok) return;
+  assert.equal(updated.error.code, 'technologyStageMismatch');
+  assert.deepEqual(draft, snapshot);
+});
+
+test('validateGraphForSave refuses a graph with an unfinished branch', () => {
+  // normalize → { pca (no classification after it), knn }
+  const unfinished = [
+    node('normalize', ClassificationStage.PREPROCESSING),
+    node('pca', ClassificationStage.FEATURE_EXTRACTION, 'normalize'),
+    node('knn', ClassificationStage.CLASSIFICATION, 'normalize'),
+  ];
+  const result = validateGraphForSave(unfinished, 'en');
+  assert.equal(result.ok, false);
+  if (result.ok) return;
+  assert.equal(result.error.code, 'leafWithoutClassification');
+  assert.deepEqual(result.error.nodeIds, ['pca']);
+});

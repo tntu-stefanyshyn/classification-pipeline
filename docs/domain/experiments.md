@@ -53,7 +53,7 @@ and the side effects are in [Lifecycle](../architecture/lifecycle.md#pipeline).
 - **Generation.** `generateExperimentGraph` builds the graph from the technologies the user selects for each stage (`GraphManager.generateGraphFromSelections`). At least one `CLASSIFICATION` technology is required, and each technology must belong to the stage it is selected for. Every selected technology gets a node under each node of the previous stages, and a stage without a selection is skipped.
 - **Optional stages.** A stage before classification does not have to be on every path: the nodes of later stages are attached to the nodes of the stage and also to the nodes that came before it. For example, 2 preprocessing technologies and 3 classification technologies give 2 + 9 nodes and 9 paths (6 with a preprocessing step and 3 without).
 - **Paths.** `buildGraphPaths` takes every node without a parent (or whose parent is not in the graph) as a root and walks the graph depth first. A path is the list of node ids from a root to a leaf; a node that is already on the current path is not visited again, so a cycle cannot loop forever. Each path becomes one pipeline per selected queue.
-- **Node rules** (checked when the graph is saved): node ids are unique, the parent must exist, a node cannot be its own parent, the graph has no cycles, a classification node has no children, and a child's stage is the same as its parent's or later (for example preprocessing → preprocessing → classification). Node settings start from the defaults of the technology.
+- **Node rules** (checked when the graph is saved): every leaf is a classification node (checked first), node ids are unique, the parent must exist, a node cannot be its own parent, the graph has no cycles, a classification node has no children, and a child's stage is the same as its parent's or later (for example preprocessing → preprocessing → classification). Node settings start from the defaults of the technology.
 
 ## Validations
 
@@ -118,6 +118,8 @@ A run (pipeline) can be stopped or paused, queued again and claimed by a new exe
 - Adding a node offers the stage of its parent and the stages after it.
 - Editing a node offers the stage of its parent and the stages after it, so it cannot move to an earlier stage than its parent.
 - The classification stage has no button for adding a child node.
+- The constructor edits a **draft**. Adding, editing and deleting a node, and resetting the graph, change only the draft. The draft and the saved version live in the class component `GraphDraftEditor`, and the checks are in `utils/draft.ts`; each change is checked first, and a refused change shows its reason and leaves the draft as it was. Adding checks that the parent is in the draft and is not a classification node, that the stage is the parent's or a later one, and that the technology and its required settings are filled in. Deleting a node removes its whole branch (every descendant) and selects its parent.
+- **Save graph** is the only action that writes the nodes. It checks the draft in order: every leaf is a classification node, then the node rules above. If a check fails, or the backend rejects the graph, the reason is shown, the saved version stays as it was and the draft stays open for correction. **Discard changes** returns the draft to the saved version. Auto-fill still writes the generated graph at once and replaces the draft.
 
 ## Graph settings (desktop)
 

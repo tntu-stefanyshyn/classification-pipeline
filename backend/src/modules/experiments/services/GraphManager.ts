@@ -77,6 +77,8 @@ export class GraphManager {
     experimentId: Types.ObjectId | string,
     nodes: GraphNodeInput[]
   ): Promise<GraphStructure> {
+    // Checked in this order: the classification at every leaf, then the construction rules.
+    this.validateLeafClassification(nodes);
     this.validateStageOrder(nodes);
     await GraphStructureModel.updateOne({ experimentId }, { $set: { nodes } }).exec();
 
@@ -367,6 +369,30 @@ export class GraphManager {
       hyperOptimizationMinutesPerPipeline,
       predictDataPercent,
     };
+  }
+
+  /**
+   * Every leaf (a node no other node names as its parent) must be a classification node, so
+   * that every path of the graph ends with a classification. An empty graph has no leaves.
+   */
+  private validateLeafClassification(nodes: GraphNodeInput[]): void {
+    if (!Array.isArray(nodes) || nodes.length === 0) return;
+
+    const parentIds = new Set(
+      nodes
+        .map((node) => (typeof node.parentId === 'string' ? node.parentId.trim() : ''))
+        .filter(Boolean)
+    );
+    const leavesWithoutClassification = nodes
+      .filter((node) => !parentIds.has(node._id.trim()))
+      .filter((node) => node.stage !== ClassificationStage.CLASSIFICATION)
+      .map((node) => node._id.trim());
+
+    if (leavesWithoutClassification.length > 0) {
+      throw new Error(
+        `Кожен листковий вузол графа має бути вузлом класифікації: ${leavesWithoutClassification.join(', ')}`
+      );
+    }
   }
 
   private validateStageOrder(nodes: GraphNodeInput[]): void {

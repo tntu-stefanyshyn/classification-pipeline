@@ -89,8 +89,9 @@ mutation Generate($input: GenerateExperimentGraphInput!) {
 | `type`       | String!                  | `technology`.                                           |
 | `parentId`   | ID                       | The parent node; omit it for a node that starts a path. |
 
-The backend checks the nodes before it saves them and rejects the whole list on the first problem:
+The backend checks the nodes before it saves them and rejects the whole list on the first problem. It checks the leaves first, then the construction rules:
 
+- every leaf (a node that no node names as its parent) is a classification node, so every path ends with a classification: `Кожен листковий вузол графа має бути вузлом класифікації: <ids>` ("Every leaf node of the graph must be a classification node"). An empty list has no leaves and is saved (the graph reset);
 - ids are unique: `Graph node _id must be unique: <id>`;
 - every parent exists: `Parent node not found for <id>`;
 - a node is not its own parent: `Вузол графа не може бути власним батьківським вузлом: <id>` ("A graph node cannot be its own parent");

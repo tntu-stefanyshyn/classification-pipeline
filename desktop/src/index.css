@@ -784,6 +784,14 @@ h1 {
   backdrop-filter: blur(12px);
 }
 
+.constructor-save-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .constructor-canvas {
   flex: 1;
   display: flex;

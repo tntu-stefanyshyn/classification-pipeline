@@ -73,9 +73,9 @@ test('GraphManager update helpers persist graph nodes, computation mode and norm
   const updateGraphResult = await manager.updateGraph(experimentId, [
     {
       _id: 'node-1',
-      stage: ClassificationStage.PREPROCESSING,
-      label: 'Normalize',
-      technology: 'Normalize',
+      stage: ClassificationStage.CLASSIFICATION,
+      label: 'SVM',
+      technology: 'SVM',
       type: 'technology',
     },
   ] as any);
@@ -103,9 +103,9 @@ test('GraphManager update helpers persist graph nodes, computation mode and norm
         nodes: [
           {
             _id: 'node-1',
-            stage: ClassificationStage.PREPROCESSING,
-            label: 'Normalize',
-            technology: 'Normalize',
+            stage: ClassificationStage.CLASSIFICATION,
+            label: 'SVM',
+            technology: 'SVM',
             type: 'technology',
           },
         ],
@@ -185,6 +185,7 @@ test('GraphManager.updateGraph rejects a child on an earlier stage than its pare
       manager.updateGraph('experiment-id', [
         graphNode('reduction', ClassificationStage.DIMENSIONALITY_REDUCTION),
         graphNode('preprocessing', ClassificationStage.PREPROCESSING, 'reduction'),
+        graphNode('classifier', ClassificationStage.CLASSIFICATION, 'preprocessing'),
       ] as any),
     /Етап дочірнього вузла не може бути раніший за етап батьківського вузла/
   );
@@ -235,6 +236,7 @@ test('GraphManager.updateGraph rejects a child of a classifier node', async () =
       manager.updateGraph('experiment-id', [
         graphNode('classifier', ClassificationStage.CLASSIFICATION),
         graphNode('preprocessing', ClassificationStage.PREPROCESSING, 'classifier'),
+        graphNode('second-classifier', ClassificationStage.CLASSIFICATION, 'preprocessing'),
       ] as any),
     /Після етапу класифікації не може бути дочірніх вузлів/
   );
@@ -246,6 +248,59 @@ test('GraphManager.updateGraph rejects a child of a classifier node', async () =
       ] as any),
     /Після етапу класифікації не може бути дочірніх вузлів: second-classifier/
   );
+});
+
+test('GraphManager.updateGraph rejects a leaf that is not a classification node', async (t) => {
+  const manager = new GraphManager();
+  let updateCount = 0;
+  stub(t, GraphStructureModel as unknown as Record<string, unknown>, 'updateOne', () => {
+    updateCount += 1;
+    return createExecResult();
+  });
+
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('normalize', ClassificationStage.PREPROCESSING),
+        graphNode('classifier', ClassificationStage.CLASSIFICATION, 'normalize'),
+        graphNode('extract', ClassificationStage.FEATURE_EXTRACTION, 'normalize'),
+      ] as any),
+    /Кожен листковий вузол графа має бути вузлом класифікації: extract$/
+  );
+  assert.equal(updateCount, 0);
+});
+
+test('GraphManager.updateGraph checks the leaves before the construction rules', async () => {
+  const manager = new GraphManager();
+
+  // The graph breaks the stage order too, but the missing classification is reported first.
+  await assert.rejects(
+    () =>
+      manager.updateGraph('experiment-id', [
+        graphNode('reduction', ClassificationStage.DIMENSIONALITY_REDUCTION),
+        graphNode('preprocessing', ClassificationStage.PREPROCESSING, 'reduction'),
+      ] as any),
+    /Кожен листковий вузол графа має бути вузлом класифікації: preprocessing/
+  );
+});
+
+test('GraphManager.updateGraph saves an empty graph (graph reset)', async (t) => {
+  const manager = new GraphManager();
+  const updateCalls: any[] = [];
+  stub(
+    t,
+    GraphStructureModel as unknown as Record<string, unknown>,
+    'updateOne',
+    (...args: any[]) => {
+      updateCalls.push(args);
+      return createExecResult();
+    }
+  );
+  stub(t, manager as unknown as Record<string, unknown>, 'getByExperimentId', async () => ({}));
+
+  await manager.updateGraph('experiment-id', []);
+
+  assert.deepEqual(updateCalls, [[{ experimentId: 'experiment-id' }, { $set: { nodes: [] } }]]);
 });
 
 test('GraphManager.updateGraphSettings normalizes metrics, queues and numeric limits', async (t) => {

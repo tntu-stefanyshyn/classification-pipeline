@@ -167,3 +167,51 @@ export const createUseStateStub = (seededValues: unknown[] = []) => {
 
   return { useState, values, calls, reset };
 };
+
+type ClassInstance<P, S> = React.Component<P, S> & {
+  componentDidMount?: () => void;
+  componentDidUpdate?: (prevProps: P, prevState: S) => void;
+  componentWillUnmount?: () => void;
+};
+
+/**
+ * Creates a class component without a renderer: setState applies at once (an updater function
+ * gets the current state and props), update() passes new props and calls componentDidUpdate,
+ * and unmount() calls componentWillUnmount.
+ */
+export const mountClassComponent = <P, S>(
+  ComponentClass: new (props: P) => React.Component<P, S>,
+  props: P
+) => {
+  const instance = new ComponentClass(props) as ClassInstance<P, S>;
+  const writable = instance as unknown as { state: S; props: P; updater: unknown };
+  const apply = (partial: unknown, callback?: () => void) => {
+    const next =
+      typeof partial === 'function'
+        ? (partial as (state: S, props: P) => Partial<S> | null)(writable.state, writable.props)
+        : (partial as Partial<S> | null);
+    if (next) writable.state = { ...writable.state, ...next };
+    callback?.();
+  };
+  writable.updater = {
+    isMounted: () => true,
+    enqueueSetState: (_instance: unknown, partial: unknown, callback?: () => void) =>
+      apply(partial, callback),
+    enqueueReplaceState: (_instance: unknown, state: S, callback?: () => void) => {
+      writable.state = state;
+      callback?.();
+    },
+    enqueueForceUpdate: (_instance: unknown, callback?: () => void) => callback?.(),
+  };
+  instance.componentDidMount?.();
+
+  const update = (nextProps: P) => {
+    const prevProps = writable.props;
+    const prevState = writable.state;
+    writable.props = nextProps;
+    instance.componentDidUpdate?.(prevProps, prevState);
+  };
+  const unmount = () => instance.componentWillUnmount?.();
+
+  return { instance, update, unmount };
+};

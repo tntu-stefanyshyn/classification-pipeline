@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - EEG paths run CSP, ASR, ICA and PCA in graph order instead of moving ASR before CSP. For CSP → ASR, CSP outputs component time series (`csp_space`), ASR is calibrated on the CSP-transformed clean training epoch, and the CSP node's average-power features (with its `log` setting) are computed from the ASR output. Incompatible orders, such as ICA or PCA before ASR, are rejected. The EEG execution record now lists the step order and each step's input and output shape. ASRpy calibration failures are reported as a clear error.
 - A graph node can have the same stage as its parent (for example preprocessing → preprocessing → classification); only a stage earlier than the parent's is rejected. When adding or editing a node, the graph constructor offers the stage of the node's direct parent and the later stages (adding a node used to start from the stage after the grandparent's).
 - Saving a graph explicitly rejects a node that is its own parent, cycles of parent links, child nodes of a classification node and duplicate node ids.
+- Saving a graph also rejects a leaf node that is not a classification node; this check runs before the construction rules. An empty graph is still saved.
+- The graph constructor edits a draft: adding, editing and deleting nodes and resetting the graph no longer write the graph at once. Each change is checked and refused with its reason when it is not allowed, and the new **Save graph** button writes the draft after the leaf check and the construction rules pass. **Discard changes** returns to the saved version.
 
 ### Added
 

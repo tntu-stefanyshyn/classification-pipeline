@@ -23,10 +23,12 @@ import {
   useUpdateExperimentMutation,
 } from './graphql';
 import { applyFlowNodePositionOverrides, buildFlowElements } from './utils/flow';
-import { collectDescendantIds, getGraphSignature } from './utils/graph';
+import { type RequiredSetting } from './utils/draft';
+import { toGraphNodeInput } from './utils/toGraphNodeInput';
+import { GraphDraftEditor, type GraphDraftApi } from './components/GraphDraftEditor';
 import { buildStageSelectionsFromNodes } from './utils/buildStageSelectionsFromNodes';
 import { normalizeGraphNodes } from './utils/normalizeGraphNodes';
-import { buildSettingsMap, settingsMapToInput, settingsRecordToList } from './utils/settings';
+import { buildSettingsMap, settingsRecordToList } from './utils/settings';
 import { getAllowedStages, isClassificationStage } from './utils/stage';
 import {
   buildTechnologyIndex,
@@ -42,11 +44,34 @@ import type {
   NodeDraft,
   NodeModalState,
   StageSelection,
+  TechnologyIndex,
 } from './ExperimentGraphConstructor.types';
 
+type ExperimentQueryResult = ReturnType<typeof useExperimentQuery>;
+type UpdateExperimentMutation = ReturnType<typeof useUpdateExperimentMutation>;
+
+type GraphConstructorViewProps = {
+  experimentId: string;
+  draft: GraphDraftApi;
+  experiment: NonNullable<ExperimentQueryResult['data']>['experiment'] | undefined;
+  loading: boolean;
+  error: ExperimentQueryResult['error'];
+  technologyIndex: TechnologyIndex;
+  technologiesLoading: boolean;
+  technologiesError: ReturnType<typeof useTechnologiesQuery>['error'];
+  techReady: boolean;
+  isExperimentLocked: boolean;
+  updateGraph: UpdateExperimentMutation[0];
+  graphUpdating: boolean;
+  graphUpdateError: UpdateExperimentMutation[1]['error'];
+};
+
+/**
+ * Loads the experiment and the technologies and writes the graph. The draft itself lives in
+ * GraphDraftEditor (a class component); the page is drawn by GraphConstructorView.
+ */
 const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ experimentId }) => {
   const { locale, messages } = useI18n();
-  const location = useLocation();
   const { data, loading, error } = useExperimentQuery({
     variables: { _id: experimentId },
     skip: !experimentId,
@@ -59,8 +84,6 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
   } = useTechnologiesQuery();
   const [updateGraph, { loading: graphUpdating, error: graphUpdateError }] =
     useUpdateExperimentMutation();
-  const [generateGraph, { loading: graphGenerating, error: graphGenerateError }] =
-    useGenerateExperimentGraphMutation();
 
   const experiment = data?.experiment;
   const technologies = technologiesData?.technologies ?? [];
@@ -86,17 +109,89 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     [locale, technologiesKey]
   );
   const techReady = !technologiesLoading && !technologiesError && technologies.length > 0;
-  const isGraphBusy = graphUpdating || graphGenerating;
   const isExperimentLocked =
     experiment?.status === ExperimentStatus.computing ||
     experiment?.status === ExperimentStatus.optimization ||
     experiment?.status === ExperimentStatus.completed;
+
+  const graph = experiment?.graph;
+  const serverNodes = useMemo(
+    () => (graph ? normalizeGraphNodes(graph.nodes ?? [], technologyIndex, locale) : []),
+    [graph, technologyIndex, locale]
+  );
+
+  // The only write of the graph nodes; GraphDraftEditor calls it after its checks have passed.
+  const persistNodes = async (nodes: FlatGraphNode[]) => {
+    if (!experiment) throw new Error(messages.graph.constructor.experimentNotFound);
+    const result = await updateGraph({
+      variables: {
+        input: {
+          _id: experiment._id,
+          graphNodes: nodes.map((node) => toGraphNodeInput(node, technologyIndex)),
+        },
+      },
+    });
+    const savedNodes = result.data?.updateExperiment.graph?.nodes;
+    return savedNodes ? normalizeGraphNodes(savedNodes, technologyIndex, locale) : nodes;
+  };
+
+  return (
+    <GraphDraftEditor
+      key={experimentId}
+      serverNodes={serverNodes}
+      locked={isExperimentLocked}
+      locale={locale}
+      messages={messages.graph.constructor}
+      persist={persistNodes}
+    >
+      {(draft) => (
+        <GraphConstructorView
+          experimentId={experimentId}
+          draft={draft}
+          experiment={experiment}
+          loading={loading}
+          error={error}
+          technologyIndex={technologyIndex}
+          technologiesLoading={technologiesLoading}
+          technologiesError={technologiesError}
+          techReady={techReady}
+          isExperimentLocked={isExperimentLocked}
+          updateGraph={updateGraph}
+          graphUpdating={graphUpdating}
+          graphUpdateError={graphUpdateError}
+        />
+      )}
+    </GraphDraftEditor>
+  );
+};
+
+const GraphConstructorView: FC<GraphConstructorViewProps> = ({
+  experimentId,
+  draft,
+  experiment,
+  loading,
+  error,
+  technologyIndex,
+  technologiesLoading,
+  technologiesError,
+  techReady,
+  isExperimentLocked,
+  updateGraph,
+  graphUpdating,
+  graphUpdateError,
+}) => {
+  const { locale, messages } = useI18n();
+  const location = useLocation();
+  const [generateGraph, { loading: graphGenerating, error: graphGenerateError }] =
+    useGenerateExperimentGraphMutation();
+
+  const isGraphBusy = graphUpdating || graphGenerating || draft.saving;
   const graphActionsDisabled = isGraphBusy || !techReady || isExperimentLocked;
   const graphInspectionDisabled = isGraphBusy || !techReady;
 
   const graph = experiment?.graph;
   const graphSettings = graph?.settings ?? null;
-  const [graphNodes, setGraphNodes] = useState<FlatGraphNode[]>([]);
+  const graphNodes = draft.nodes;
   const [collapsedNodeIds, setCollapsedNodeIds] = useState<Set<string>>(new Set());
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [modalState, setModalState] = useState<NodeModalState>(null);
@@ -108,21 +203,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
   const [nodePositionOverrides, setNodePositionOverrides] = useState<
     Record<string, { x: number; y: number }>
   >({});
-  const graphSignatureRef = useRef<string>('');
   const openedSettingsRef = useRef(false);
-
-  useEffect(() => {
-    if (!graph) {
-      setGraphNodes([]);
-      graphSignatureRef.current = '';
-      return;
-    }
-    const nextNodes = normalizeGraphNodes(graph.nodes ?? [], technologyIndex, locale);
-    const signature = getGraphSignature(nextNodes);
-    if (signature === graphSignatureRef.current) return;
-    graphSignatureRef.current = signature;
-    setGraphNodes(nextNodes);
-  }, [graph, locale, technologyIndex]);
 
   useEffect(() => {
     if (!selectedNodeId) return;
@@ -221,6 +302,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
       settings: buildSettingsMap(defaultTechnology.settings, undefined),
     });
     setSelectedNodeId(parentId);
+    draft.clearDraftError();
     setModalState({ type: 'add', parentId });
   };
 
@@ -243,11 +325,13 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
       settings: buildSettingsMap(resolvedTechnology?.settings, currentSettings),
     });
     setSelectedNodeId(nodeId);
+    draft.clearDraftError();
     setModalState({ type: 'edit', nodeId });
   };
 
   const openDeleteModal = (nodeId: string) => {
     setSelectedNodeId(nodeId);
+    draft.clearDraftError();
     setModalState({ type: 'delete', nodeId });
   };
 
@@ -279,6 +363,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
   const closeModal = () => {
     setModalState(null);
     setDraftNode(null);
+    draft.clearDraftError();
   };
 
   const openSettingsModal = () => {
@@ -308,12 +393,14 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     setResetModalOpen(false);
   };
 
+  // Takes a graph the backend has already saved (auto-fill) as the saved version and the draft.
   const applyGraphUpdate = (nodes?: GraphNodeData[], nextActiveId?: string | null) => {
     if (!nodes) return;
     const normalized = normalizeGraphNodes(nodes, technologyIndex, locale);
-    const signature = getGraphSignature(normalized);
-    graphSignatureRef.current = signature;
-    setGraphNodes(normalized);
+    draft.acceptSavedGraph(normalized, {
+      variant: 'success',
+      message: messages.graph.constructor.graphSaved,
+    });
     if (typeof nextActiveId === 'string' && normalized.some((node) => node._id === nextActiveId)) {
       setSelectedNodeId(nextActiveId);
       return;
@@ -321,46 +408,19 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     setSelectedNodeId(normalized[0]?._id ?? null);
   };
 
-  const toGraphNodeInput = (node: FlatGraphNode) => {
-    const stage = node.stage ?? DEFAULT_STAGE;
-    const resolvedTechnology = resolveTechnology(
-      technologyIndex,
-      stage,
-      node.technology,
-      node.label
-    );
-    const technologyName = resolvedTechnology?.name ?? node.technology ?? node.label ?? '';
-    const label =
-      getTechnologyStorageLabel(resolvedTechnology) || node.label || node.technology || '';
-    const settings = settingsMapToInput(resolvedTechnology, node.settings);
-    return {
-      _id: node._id,
-      label,
-      technology: technologyName,
-      stage,
-      type: node.type ?? DEFAULT_NODE_TYPE,
-      parentId: node.parentId ?? null,
-      settings,
-    };
-  };
+  const getRequiredSettings = (): RequiredSetting[] =>
+    (draftTechnology?.settings ?? [])
+      .filter((setting) => setting.required)
+      .map((setting) => ({
+        key: setting.key,
+        label: getLocalizedTechnologyLabel(setting.label, locale) || setting.label,
+      }));
 
-  const persistGraphNodes = async (nextNodes: FlatGraphNode[], nextActiveId?: string | null) => {
-    if (!experiment) return;
-    try {
-      const result = await updateGraph({
-        variables: {
-          input: {
-            _id: experiment._id,
-            graphNodes: nextNodes.map(toGraphNodeInput),
-          },
-        },
-      });
-      const updatedNodes = result.data?.updateExperiment.graph?.nodes;
-      applyGraphUpdate(updatedNodes, nextActiveId);
-    } catch (_err) {
-      // Error state is handled by graphUpdateError.
-    }
-  };
+  const draftNodeLabel = () =>
+    getTechnologyDisplayName(draftTechnology, locale) ||
+    getTechnologyStorageLabel(draftTechnology) ||
+    draftNode?.technologyName ||
+    '';
 
   const handleSaveSettings = async (settings: GraphStructureSettingsInput) => {
     if (!experiment || isExperimentLocked) return;
@@ -379,51 +439,57 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
     }
   };
 
-  const handleResetGraph = async () => {
+  // Resetting clears the draft; like every other change it is written by "Save graph".
+  const handleResetGraph = () => {
     if (!experiment) return;
-    await persistGraphNodes([]);
+    draft.resetDraft();
+    setSelectedNodeId(null);
     closeResetModal();
   };
 
-  const handleCreateNode = async () => {
-    if (!draftNode || modalState?.type !== 'add' || isExperimentLocked) return;
-    const newNode: FlatGraphNode = {
-      _id: createObjectId(),
-      label: getTechnologyStorageLabel(draftTechnology),
-      technology: draftNode.technologyName,
-      stage: draftNode.stage,
-      type: DEFAULT_NODE_TYPE,
-      settings: draftNode.settings,
+  const handleCreateNode = () => {
+    if (!draftNode || modalState?.type !== 'add') return;
+    const nodeId = createObjectId();
+    const result = draft.addNode({
       parentId: modalState.parentId,
-    };
-    await persistGraphNodes([...graphNodes, newNode], newNode._id);
+      node: {
+        _id: nodeId,
+        label: draftNodeLabel(),
+        technology: draftNode.technologyName,
+        stage: draftNode.stage,
+        type: DEFAULT_NODE_TYPE,
+        settings: draftNode.settings,
+      },
+      requiredSettings: getRequiredSettings(),
+    });
+    // A refused node keeps the dialog open with the reason (draft.draftError).
+    if (!result.ok) return;
+    setSelectedNodeId(nodeId);
     closeModal();
   };
 
-  const handleUpdateNode = async () => {
-    if (!draftNode || modalState?.type !== 'edit' || isExperimentLocked) return;
-    const nextNodes = graphNodes.map((node) =>
-      node._id === modalState.nodeId
-        ? {
-            ...node,
-            stage: draftNode.stage,
-            technology: draftNode.technologyName,
-            label: getTechnologyStorageLabel(draftTechnology),
-            settings: draftNode.settings,
-          }
-        : node
-    );
-    await persistGraphNodes(nextNodes, modalState.nodeId);
+  const handleUpdateNode = () => {
+    if (!draftNode || modalState?.type !== 'edit') return;
+    const result = draft.updateNode({
+      nodeId: modalState.nodeId,
+      changes: {
+        stage: draftNode.stage,
+        technology: draftNode.technologyName,
+        label: draftNodeLabel(),
+        settings: draftNode.settings,
+      },
+      requiredSettings: getRequiredSettings(),
+    });
+    if (!result.ok) return;
+    setSelectedNodeId(modalState.nodeId);
     closeModal();
   };
 
-  const handleDeleteNode = async () => {
-    if (modalState?.type !== 'delete' || isExperimentLocked) return;
-    const idsToRemove = collectDescendantIds(graphNodes, modalState.nodeId);
-    const nextNodes = graphNodes.filter((node) => !idsToRemove.has(node._id));
-    const targetNode = graphNodes.find((node) => node._id === modalState.nodeId) ?? null;
-    const nextActiveId = targetNode?.parentId ?? null;
-    await persistGraphNodes(nextNodes, nextActiveId);
+  const handleDeleteNode = () => {
+    if (modalState?.type !== 'delete') return;
+    const result = draft.removeNode(modalState.nodeId);
+    if (!result.ok) return;
+    setSelectedNodeId(result.nextActiveId);
     closeModal();
   };
 
@@ -567,6 +633,29 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
         >
           {messages.graph.constructor.resetGraph}
         </button>
+        <div className="constructor-save-group">
+          {draft.hasUnsavedChanges && (
+            <span className="muted small">{messages.graph.constructor.unsavedChanges}</span>
+          )}
+          <button
+            className="btn ghost"
+            type="button"
+            onClick={draft.discardChanges}
+            disabled={!draft.hasUnsavedChanges || isGraphBusy}
+          >
+            {messages.graph.constructor.discardChanges}
+          </button>
+          <button
+            className="btn primary"
+            type="button"
+            onClick={() => void draft.save()}
+            disabled={!draft.hasUnsavedChanges || graphActionsDisabled}
+          >
+            {draft.saving
+              ? messages.graph.constructor.savingGraph
+              : messages.graph.constructor.saveGraph}
+          </button>
+        </div>
       </header>
       <div className="constructor-canvas">
         {!experimentId && <p className="error">{messages.graph.constructor.missingExperimentId}</p>}
@@ -578,6 +667,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
           <p className="error">{messages.graph.constructor.experimentNotFound}</p>
         )}
 
+        {draft.feedback && <Alert variant={draft.feedback.variant}>{draft.feedback.message}</Alert>}
         {experiment && (
           <div className="constructor-chart">
             <ReactFlow
@@ -598,11 +688,6 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
             {technologiesError && (
               <p className="error small">
                 {messages.graph.constructor.technologiesError}: {technologiesError.message}
-              </p>
-            )}
-            {graphUpdateError && (
-              <p className="error small">
-                {messages.graph.constructor.updateError}: {graphUpdateError.message}
               </p>
             )}
             {graphGenerateError && (
@@ -631,10 +716,10 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
             onSubmit={(event) => {
               event.preventDefault();
               if (modalState?.type === 'edit') {
-                void handleUpdateNode();
+                handleUpdateNode();
                 return;
               }
-              void handleCreateNode();
+              handleCreateNode();
             }}
           >
             <div className="form-group">
@@ -764,6 +849,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
                 </div>
               </>
             )}
+            {draft.draftError && <Alert variant="error">{draft.draftError}</Alert>}
             <div className="graph-panel-actions">
               <button className="btn ghost" type="button" onClick={closeModal}>
                 {isExperimentLocked
@@ -793,6 +879,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
       >
         <div className="node-modal">
           <p>{messages.graph.constructor.deleteNodeConfirm}</p>
+          {draft.draftError && <Alert variant="error">{draft.draftError}</Alert>}
           <div className="graph-panel-actions">
             <button className="btn ghost" type="button" onClick={closeModal}>
               {messages.graph.constructor.cancel}
@@ -800,7 +887,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
             <button
               className="btn danger"
               type="button"
-              onClick={() => void handleDeleteNode()}
+              onClick={handleDeleteNode}
               disabled={isGraphBusy || isExperimentLocked}
             >
               {messages.graph.constructor.delete}
@@ -890,7 +977,7 @@ const ExperimentGraphConstructor: FC<ExperimentGraphConstructorProps> = ({ exper
             <button
               className="btn danger"
               type="button"
-              onClick={() => void handleResetGraph()}
+              onClick={handleResetGraph}
               disabled={isGraphBusy || isExperimentLocked}
             >
               {messages.graph.constructor.resetGraph}

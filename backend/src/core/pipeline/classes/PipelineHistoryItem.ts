@@ -1,22 +1,19 @@
-import { prop } from '@typegoose/typegoose';
 import { Field, ObjectType } from 'type-graphql';
 import { PipelineStatus } from '../enums';
 
+/** A status change of the pipeline, as the API returns it; stored on the pipeline's workflow. */
 @ObjectType({
-  description: 'One entry of the pipeline history: a status change or a progress message.',
+  description: 'One entry of the pipeline history: a status change of the pipeline.',
 })
 export class PipelineHistoryItem {
   @Field({ description: 'Text of the entry.' })
-  @prop({ required: false, trim: true })
   message?: string;
 
   @Field(() => PipelineStatus, {
-    description: 'Status of the pipeline when the entry was written.',
+    description: 'Status of the pipeline after the change.',
   })
-  @prop({ required: false, enum: PipelineStatus, type: () => String })
   status?: PipelineStatus;
 
   @Field({ description: 'When the entry was written.' })
-  @prop({ required: true })
   createdAt!: Date;
 }

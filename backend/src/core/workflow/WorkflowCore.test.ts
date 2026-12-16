@@ -20,6 +20,7 @@ test('core workflow classes and enums keep assigned values', async () => {
   workflow.type = WorkflowType.PIPELINE;
   workflow.instanceId = new Types.ObjectId();
   workflow.status = PipelineStatus.running;
+  workflow.progress = 0;
   workflow.history = [];
   workflow.createdAt = now;
 
@@ -82,31 +83,103 @@ test('WorkflowManager.getWorkflow rejects missing workflows', async (t) => {
   );
 });
 
-test('WorkflowManager.create seeds initial history and returns plain object', async (t) => {
+test('WorkflowManager.ensureWorkflow inserts the initial state only when missing', async (t) => {
   const manager = new WorkflowManager();
-  const createCalls: any[] = [];
-  const workflowId = new Types.ObjectId();
+  const calls: any[] = [];
+  const instanceId = new Types.ObjectId();
+  const stored = { _id: new Types.ObjectId(), status: PipelineStatus.idle };
 
-  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'create', async (payload: any) => {
-    createCalls.push(payload);
-    return {
-      toObject: ({ getters }: { getters: boolean }) => ({
-        getters,
-        _id: workflowId,
-        ...payload,
-      }),
-    };
-  });
+  stub(
+    t,
+    WorkflowModel as unknown as Record<string, unknown>,
+    'findOneAndUpdate',
+    (...args: any[]) => {
+      calls.push(args);
+      return { lean: async () => stored };
+    }
+  );
 
-  const result: any = await manager.create({
-    instanceId: workflowId,
-    status: ExperimentStatus.creating,
-    type: WorkflowType.EXPERIMENT,
-  });
+  for (const type of [WorkflowType.EXPERIMENT, WorkflowType.PIPELINE]) {
+    assert.equal(await manager.ensureWorkflow({ instanceId, type }), stored);
+  }
 
-  assert.equal(createCalls.length, 1);
-  assert.equal(createCalls[0].instanceId, workflowId);
-  assert.equal(createCalls[0].history.length, 1);
-  assert.equal(createCalls[0].history[0].previousStatus, ExperimentStatus.creating);
-  assert.equal(result.getters, true);
+  assert.deepEqual(
+    calls.map(([filter, update, options]) => ({ filter, update, options })),
+    [
+      {
+        filter: { instanceId, type: WorkflowType.EXPERIMENT },
+        update: {
+          $setOnInsert: { status: ExperimentStatus.creating, progress: 0, history: [] },
+        },
+        options: { upsert: true, returnDocument: 'after', setDefaultsOnInsert: false },
+      },
+      {
+        filter: { instanceId, type: WorkflowType.PIPELINE },
+        update: { $setOnInsert: { status: PipelineStatus.idle, progress: 0, history: [] } },
+        options: { upsert: true, returnDocument: 'after', setDefaultsOnInsert: false },
+      },
+    ]
+  );
+});
+
+test('WorkflowManager.ensureWorkflow returns the workflow a simultaneous call inserted', async (t) => {
+  const manager = new WorkflowManager();
+  const winner = { _id: new Types.ObjectId(), status: ExperimentStatus.creating };
+
+  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOneAndUpdate', () => ({
+    lean: async () => {
+      throw Object.assign(new Error('E11000 duplicate key'), { code: 11000 });
+    },
+  }));
+  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOne', () => ({
+    lean: async () => winner,
+  }));
+
+  assert.equal(
+    await manager.ensureWorkflow({
+      instanceId: new Types.ObjectId(),
+      type: WorkflowType.EXPERIMENT,
+    }),
+    winner
+  );
+});
+
+test('WorkflowManager.updateProgress replaces the progress and leaves the history', async (t) => {
+  const manager = new WorkflowManager();
+  const calls: any[] = [];
+  const instanceId = new Types.ObjectId();
+
+  stub(
+    t,
+    WorkflowModel as unknown as Record<string, unknown>,
+    'updateOne',
+    async (...args: any[]) => {
+      calls.push(args);
+      return { matchedCount: 1 };
+    }
+  );
+
+  assert.equal(
+    await manager.updateProgress({
+      type: WorkflowType.PIPELINE,
+      instanceId,
+      progress: 42.5,
+      expected: { executionId: 3, status: PipelineStatus.running },
+    }),
+    true
+  );
+  assert.deepEqual(calls, [
+    [
+      { executionId: 3, status: PipelineStatus.running, instanceId, type: WorkflowType.PIPELINE },
+      { $set: { progress: 42.5 } },
+    ],
+  ]);
+
+  for (const progress of [-1, 100.5, Number.NaN]) {
+    await assert.rejects(
+      () => manager.updateProgress({ type: WorkflowType.EXPERIMENT, instanceId, progress }),
+      /від 0 до 100/
+    );
+  }
+  assert.equal(calls.length, 1);
 });

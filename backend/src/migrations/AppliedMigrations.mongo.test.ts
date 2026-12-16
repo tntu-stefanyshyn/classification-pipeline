@@ -4,7 +4,12 @@ import mongoose from 'mongoose';
 
 import { PipelineStatus } from '../core/pipeline/enums';
 import { PipelineModel } from '../core/pipeline/models/PipelineModel';
-import { createWorkflowReadIndexes, WorkflowModel } from '../core/workflow/model/WorkflowModel';
+import {
+  createWorkflowReadIndexes,
+  ensureWorkflowUniqueIndex,
+  WorkflowModel,
+} from '../core/workflow/model/WorkflowModel';
+import { WorkflowType } from '../core/workflow/enums';
 import { ExperimentModel } from '../modules/experiments/models/ExperimentModel';
 import { UploadedFileModel } from '../modules/files/models/UploadedFileModel';
 import { sleep } from '../utils';
@@ -77,8 +82,20 @@ test('a failed migration is not recorded and runs again on the next start', { sk
 test('the real migrations run once on a database where they already ran', { skip }, async (t) => {
   await useDatabase(t);
   // Already migrated data and no registry: what every existing database looks like on upgrade.
-  await PipelineModel.collection.insertOne({
-    history: [{ message: 'done', status: PipelineStatus.idle }],
+  const { insertedId: pipelineId } = await PipelineModel.collection.insertOne({});
+  await WorkflowModel.collection.insertOne({
+    type: WorkflowType.PIPELINE,
+    instanceId: pipelineId,
+    status: PipelineStatus.completed,
+    progress: 100,
+    history: [
+      {
+        previousStatus: PipelineStatus.running,
+        nextStatus: PipelineStatus.completed,
+        message: 'done',
+        createdAt: new Date(),
+      },
+    ],
   });
 
   assert.equal(await runMigrations(), 0);
@@ -87,6 +104,7 @@ test('the real migrations run once on a database where they already ran', { skip
   assert.deepEqual(names, [
     'pipeline-history-missing-status-to-running',
     'pipeline-legacy-statuses-to-idle',
+    'workflow-single-source-of-status-progress-history',
   ]);
 });
 
@@ -234,6 +252,7 @@ test(
     await useDatabase(t);
     await Promise.all([
       createWorkflowReadIndexes(),
+      ensureWorkflowUniqueIndex(),
       UploadedFileModel.createIndexes(),
       ExperimentModel.createIndexes(),
     ]);
@@ -241,15 +260,19 @@ test(
       (await model.listIndexes()).map(({ key }) => JSON.stringify(key));
 
     const workflows = await keysOf(WorkflowModel);
-    assert.ok(workflows.includes('{"instanceId":1,"type":1}'));
     assert.ok(workflows.includes('{"type":1,"status":1}'));
+    // One workflow per experiment or pipeline, built after the migrations (see `src/index.ts`).
+    const unique = (await WorkflowModel.listIndexes()).find(
+      ({ key }) => JSON.stringify(key) === '{"instanceId":1,"type":1}'
+    );
+    assert.equal(unique?.unique, true);
     assert.ok((await keysOf(UploadedFileModel)).includes('{"uploadedById":1,"uploadedAt":-1}'));
     assert.ok((await keysOf(ExperimentModel)).includes('{"fileId":1}'));
-    // WorkflowModel.init() waits for every index declared on the class: only the unique ones may be
-    // (one running run per machine, one workflow per re-run).
+    // WorkflowModel.init() waits for every index declared on the class: only the one running run
+    // per machine is. The one-workflow index is not, so duplicates cannot stop the startup.
     assert.deepEqual(
       WorkflowModel.schema.indexes().map(([fields]) => Object.keys(fields)),
-      [['instanceId'], ['machineHostname']]
+      [['machineHostname']]
     );
   }
 );

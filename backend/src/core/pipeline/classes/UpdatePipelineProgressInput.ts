@@ -8,13 +8,15 @@ export class UpdatePipelineProgressInput {
 
   @Field(() => Float, {
     nullable: true,
-    description: 'Progress in percent (0 to 100). Leave it empty to send only a message.',
+    description:
+      'Progress in percent (0 to 100); replaces the current value. Leave it empty to send only a message.',
   })
   progress?: number;
 
   @Field({
     nullable: true,
-    description: 'Message for the pipeline history, for example the current step or an error.',
+    description:
+      'The current step or an error, stored as the `statusMessage` of the pipeline. It is not a status change, so it is not added to the history.',
   })
   message?: string;
 

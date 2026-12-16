@@ -340,15 +340,14 @@ export class ComputationManager {
       idle.map(async ({ pipelineId, workflow }) => {
         try {
           const input = { pipelineId, status: PipelineStatus.queued };
-          if (executions) {
-            await this.pipelineManager.changeStatus(input, undefined, {
-              executionId: workflow.executionId ?? null,
-              admissionId: workflow.admissionId ?? null,
-            });
-          } else {
-            await this.pipelineManager.changeStatus(input);
-          }
-          return pipelineId;
+          const changed = executions
+            ? await this.pipelineManager.changeStatus(input, undefined, {
+                executionId: workflow.executionId ?? null,
+                admissionId: workflow.admissionId ?? null,
+              })
+            : await this.pipelineManager.changeStatus(input);
+          // Queued by someone else meanwhile: not counted as queued by this call.
+          return changed ? pipelineId : null;
         } catch (error) {
           if (!isLostTransitionRace(error)) throw error;
           return null;
@@ -369,10 +368,8 @@ export class ComputationManager {
     const workflow = await WorkflowModel.findOne({
       instanceId: experimentId,
       type: WorkflowType.EXPERIMENT,
-    })
-      .sort({ createdAt: -1 })
-      .lean();
-    // An experiment without a workflow has nothing to reopen.
+    }).lean();
+    // An experiment without a workflow is in its initial status: nothing to reopen.
     if (workflow?.status !== ExperimentStatus.completed) return;
     const id = stringIdToObjectId(experimentId);
     const token = await this.acquireForRerun(id);
@@ -456,7 +453,12 @@ export class ComputationManager {
       experimentId: source.experimentId,
       rerunOf: latest._id,
     });
-    await this.pipelineManager.ensureRerunWorkflow(created._id);
+    // Created with the run; a reader that finds the run first creates the same one (see
+    // `WorkflowManager.getWorkflow`), so a stop in between leaves no run without its workflow.
+    await this.workflowManager.ensureWorkflow({
+      instanceId: created._id,
+      type: WorkflowType.PIPELINE,
+    });
     try {
       await this.reopenExperiment(source.experimentId);
     } catch (error) {
@@ -496,17 +498,15 @@ export class ComputationManager {
 
   /**
    * The status of a run. Only an admission holding the lock creates re-runs, so a run without a
-   * workflow here was left by one that died between its two writes: its idle workflow is created.
+   * workflow here was left by one that died between its two writes: `getWorkflow` creates its
+   * idle workflow.
    */
   private async runStatus(run: Pipeline): Promise<PipelineStatus> {
-    const workflow = await this.findRunWorkflow(run._id);
-    if (workflow) return workflow.status as PipelineStatus;
-    await this.pipelineManager.ensureRerunWorkflow(run._id);
-    return PipelineStatus.idle;
-  }
-
-  private findRunWorkflow(runId: Types.ObjectId) {
-    return WorkflowModel.findOne({ instanceId: runId, type: WorkflowType.PIPELINE }).lean();
+    const workflow = await this.workflowManager.getWorkflow({
+      instanceId: run._id,
+      type: WorkflowType.PIPELINE,
+    });
+    return workflow.status as PipelineStatus;
   }
   async stopRun(pipelineId: string): Promise<Pipeline> {
     const pipeline = await PipelineBaseService.getById(pipelineId);
@@ -600,11 +600,12 @@ export class ComputationManager {
         { $set: { executionId }, $unset: { computingResult: '', machineInfo: '' } }
       );
       try {
-        await this.pipelineManager.changeStatus(
+        const claimed = await this.pipelineManager.changeStatus(
           { pipelineId: pipeline._id, status: PipelineStatus.running },
           { executionId, ...(hostname ? { machineHostname: hostname } : {}) },
           { executionId: previousExecutionId ?? null }
         );
+        if (!claimed) continue;
       } catch (error) {
         // Duplicate key: a run is already `running` on this machine.
         if ((error as { code?: number }).code === 11000) return;
@@ -640,8 +641,8 @@ export class ComputationManager {
     message: string
   ): Promise<boolean> {
     try {
-      await this.pipelineManager.endExecution({ pipelineId, status, message }, execution);
-      return true;
+      // False when the execution already ended in `status`: this call moved nothing.
+      return await this.pipelineManager.endExecution({ pipelineId, status, message }, execution);
     } catch (error) {
       if (error instanceof WorkflowTransitionConflictError) return false;
       if (error instanceof Error && error.message === 'TRANSITION_NOT_FOUND') return false;
@@ -859,14 +860,13 @@ export class ComputationManager {
       }
       if (status === PipelineStatus.running) await this.stopExecutionJob(pipelineId, executionId);
       try {
-        await this.pipelineManager.changeStatus(
+        return await this.pipelineManager.changeStatus(
           { pipelineId, status: PipelineStatus.idle, message: 'Обчислення зупинено' },
           undefined,
           confirmed
             ? { executionId: executionId ?? null, admissionId: admissionId ?? null }
             : { executionId: executionId ?? null }
         );
-        return true;
       } catch (error) {
         if (!isLostTransitionRace(error)) throw error;
       }

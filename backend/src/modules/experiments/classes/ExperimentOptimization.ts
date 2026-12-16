@@ -6,8 +6,8 @@ import { OptimizationStatus } from './OptimizationStatus';
 
 @ObjectType({ description: 'State and result of the optimization of an experiment.' })
 export class ExperimentOptimization {
+  /** Not stored: the progress of the experiment's workflow (see `Experiments.optimization`). */
   @Field(() => Float, { nullable: true, description: 'Progress of the optimization in percent.' })
-  @prop({ min: 0, max: 100 })
   progress?: number;
 
   @Field(() => [OptimizationHistoryItem], {

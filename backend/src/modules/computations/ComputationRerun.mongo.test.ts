@@ -5,11 +5,11 @@ import mongoose, { Types } from 'mongoose';
 import { PipelineStatus } from '../../core/pipeline/enums';
 import { PipelineModel } from '../../core/pipeline/models/PipelineModel';
 import { WorkflowType } from '../../core/workflow/enums';
-import { WorkflowModel } from '../../core/workflow/model/WorkflowModel';
+import { ensureWorkflowUniqueIndex, WorkflowModel } from '../../core/workflow/model/WorkflowModel';
+import { WorkflowManager } from '../../core/workflow/services/WorkflowManager';
 import { ExperimentStatus } from '../experiments/classes/ExperimentStatus';
 import { ComputationQueue } from './classes/ComputationQueue';
 import { ComputationManager } from './services/ComputationManager';
-import { PipelineManager } from '../../core/pipeline/services/PipelineManager';
 import { ExperimentModel } from '../experiments/models/ExperimentModel';
 
 // Re-run admissions are serialized by the experiment lock, and the unique indexes back it up, so
@@ -17,11 +17,13 @@ import { ExperimentModel } from '../experiments/models/ExperimentModel';
 const uri = process.env.MONGODB_TEST_URI;
 const skip = uri ? false : 'MONGODB_TEST_URI is not set';
 
-// The backend awaits Model.init() at startup, so the index exists before the first request.
+// The backend awaits Model.init() and then builds the unique workflow index at startup, so the
+// indexes exist before the first request.
 const useDatabase = async (t: TestContext) => {
   await mongoose.connect(uri!, { dbName: `rerun-test-${process.pid}-${Date.now()}` });
   await PipelineModel.init();
   await WorkflowModel.init();
+  await ensureWorkflowUniqueIndex();
   t.after(async () => {
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
@@ -104,26 +106,33 @@ test(
   async (t) => {
     await useDatabase(t);
     const runId = new Types.ObjectId();
-    const manager = new PipelineManager();
+    const manager = new WorkflowManager();
 
-    await Promise.all(Array.from({ length: 10 }, () => manager.ensureRerunWorkflow(runId)));
+    const results = await Promise.all(
+      Array.from({ length: 10 }, () =>
+        manager.ensureWorkflow({ instanceId: runId, type: WorkflowType.PIPELINE })
+      )
+    );
 
     const workflows = await WorkflowModel.find({ instanceId: runId }).lean();
     assert.equal(workflows.length, 1);
     assert.equal(workflows[0].status, PipelineStatus.idle);
-    assert.equal(workflows[0].rerun, true);
+    assert.equal(workflows[0].progress, 0);
+    assert.deepEqual(workflows[0].history, []);
+    // Every creator got that same workflow back.
+    assert.ok(results.every((workflow) => String(workflow._id) === String(workflows[0]._id)));
   }
 );
 
 test('a slow creator does not hide a workflow that has moved on', { skip }, async (t) => {
   await useDatabase(t);
   const runId = new Types.ObjectId();
-  const manager = new PipelineManager();
-  await manager.ensureRerunWorkflow(runId);
+  const manager = new WorkflowManager();
+  await manager.ensureWorkflow({ instanceId: runId, type: WorkflowType.PIPELINE });
   // A recovery created the workflow and a worker has queued the run since.
   await WorkflowModel.updateOne({ instanceId: runId }, { $set: { status: PipelineStatus.queued } });
 
-  await manager.ensureRerunWorkflow(runId);
+  await manager.ensureWorkflow({ instanceId: runId, type: WorkflowType.PIPELINE });
 
   const workflows = await WorkflowModel.find({ instanceId: runId }).lean();
   assert.equal(workflows.length, 1);
@@ -131,7 +140,7 @@ test('a slow creator does not hide a workflow that has moved on', { skip }, asyn
 });
 
 test(
-  'the rerun unique index on workflows exists once the model is initialised',
+  'the unique { instanceId, type } index on workflows exists after startup',
   { skip },
   async (t) => {
     await useDatabase(t);
@@ -141,9 +150,9 @@ test(
     assert.ok(
       indexes.some(
         (index) =>
-          index.key.instanceId === 1 &&
+          JSON.stringify(index.key) === JSON.stringify({ instanceId: 1, type: 1 }) &&
           index.unique === true &&
-          JSON.stringify(index.partialFilterExpression) === JSON.stringify({ rerun: true })
+          !index.partialFilterExpression
       )
     );
   }

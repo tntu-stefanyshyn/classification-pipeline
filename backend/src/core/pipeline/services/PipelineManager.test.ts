@@ -7,6 +7,7 @@ import { PipelineStatus } from '../enums';
 import { PipelineModel } from '../models/PipelineModel';
 import { createExecResult, stub } from '../../../test/testUtils';
 import { PipelineManager } from './PipelineManager';
+import { WorkflowType } from '../../workflow/enums';
 import { config } from '../../../config/config';
 
 test('PipelineManager.generatePipelinesFromGraphStructure creates pipelines for every path and queue', async (t) => {
@@ -45,7 +46,7 @@ test('PipelineManager.generatePipelinesFromGraphStructure creates pipelines for 
     }
   );
   stub(t, manager as unknown as Record<string, unknown>, 'workflowManager', {
-    create: async (payload: any) => {
+    ensureWorkflow: async (payload: any) => {
       workflowCreates.push(payload);
       return payload;
     },
@@ -64,7 +65,11 @@ test('PipelineManager.generatePipelinesFromGraphStructure creates pipelines for 
     [2, 2]
   );
   assert.equal(workflowCreates.length, 4);
-  assert.ok(workflowCreates.every((entry) => entry.status === PipelineStatus.idle));
+  // One workflow per pipeline, in the pipeline's initial state (see WorkflowManager.ensureWorkflow).
+  assert.deepEqual(
+    workflowCreates.map((entry) => [String(entry.instanceId), entry.type]),
+    pipelines.map((pipeline) => [String(pipeline._id), WorkflowType.PIPELINE])
+  );
   assert.equal(autoQueueCalls.length, 2);
   assert.ok(autoQueueCalls.every((entry) => entry.status === PipelineStatus.queued));
 });
@@ -104,7 +109,7 @@ test('PipelineManager.generatePipelinesFromGraphStructure keeps cloud pipelines 
     }))
   );
   stub(t, manager as unknown as Record<string, unknown>, 'workflowManager', {
-    create: async (payload: any) => payload,
+    ensureWorkflow: async (payload: any) => payload,
   } as any);
   stub(t, manager as unknown as Record<string, unknown>, 'changeStatus', async (payload: any) => {
     autoQueueCalls.push(payload);
@@ -150,8 +155,10 @@ test('PipelineManager.changeStatus uses default log messages', async (t) => {
   } as any);
 
   assert.equal(workflowCalls[0].message, 'Перехід у чергу');
-  assert.equal(updateCalls[0][1].$push.history.message, 'Перехід у чергу');
-  assert.equal(updateCalls[0][1].$push.history.status, PipelineStatus.queued);
+  // Progress is reset in the same workflow update as the status; the pipeline has no history.
+  assert.equal(workflowCalls[0].fields.progress, 0);
+  assert.equal(typeof workflowCalls[0].fields.admissionId, 'string');
+  assert.equal(updateCalls.length, 0);
 });
 
 test('PipelineManager.changeStatus trims custom history messages', async (t) => {
@@ -177,7 +184,8 @@ test('PipelineManager.changeStatus trims custom history messages', async (t) => 
   } as any);
 
   assert.equal(workflowCalls[0].message, 'Stopped by user');
-  assert.equal(updateCalls[0][1].$push.history.message, 'Stopped by user');
+  assert.deepEqual(workflowCalls[0].fields, { progress: 0 });
+  assert.equal(updateCalls.length, 0);
 });
 
 test('PipelineManager.changeStatus executes running to completed side effects', async (t) => {
@@ -207,7 +215,7 @@ test('PipelineManager.changeStatus executes running to completed side effects', 
 
   assert.deepEqual(updateCalls[0], [
     { _id: pipelineId, executionId: 3 },
-    { $set: { progress: 100, statusMessage: 'Завершено' } },
+    { $set: { statusMessage: 'Завершено' } },
   ]);
 });
 
@@ -239,7 +247,6 @@ test('PipelineManager.changeStatus executes idle to queued side effects', async 
     { _id: pipelineId, executionId: null },
     {
       $set: {
-        progress: 0,
         statusMessage: 'В черзі',
         priority: 0,
       },
@@ -274,12 +281,7 @@ test('PipelineManager.changeStatus executes queued to running side effects', asy
 
   assert.deepEqual(updateCalls[0], [
     { _id: pipelineId, executionId: 3 },
-    {
-      $set: {
-        progress: 0,
-        statusMessage: 'Обчислення',
-      },
-    },
+    { $set: { statusMessage: 'Обчислення' } },
   ]);
 });
 
@@ -309,7 +311,7 @@ test('PipelineManager.changeStatus executes idle transition reset side effects',
 
   assert.deepEqual(updateCalls[0], [
     { _id: pipelineId, executionId: 3 },
-    { $unset: { machineInfo: '', progress: '', statusMessage: '' } },
+    { $unset: { machineInfo: '', statusMessage: '' } },
   ]);
 });
 
@@ -337,7 +339,7 @@ test('PipelineManager.changeStatus moves a queued run back to idle', async (t) =
 
   assert.deepEqual(updateCalls[0], [
     { _id: pipelineId, executionId: null },
-    { $unset: { machineInfo: '', cloudJobId: '', progress: '', statusMessage: '' } },
+    { $unset: { machineInfo: '', cloudJobId: '', statusMessage: '' } },
   ]);
 });
 

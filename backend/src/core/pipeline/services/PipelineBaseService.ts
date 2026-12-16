@@ -4,7 +4,6 @@ import { PipelineModel } from '../models/PipelineModel';
 import { UpdatePipelineProgressInput } from '../classes/UpdatePipelineProgressInput';
 import { UpdatePipelineOptimizationInput } from '../classes/UpdatePipelineOptimizationInput';
 import { PipelineStatus } from '../enums';
-import { PipelineHistoryItem } from '../classes/PipelineHistoryItem';
 import { ObjectIdOrString } from '../../../types/context';
 import { executionFilter } from '../executionFilter';
 import { WorkflowManager } from '../../workflow/services/WorkflowManager';
@@ -28,34 +27,35 @@ class PipelineBaseServiceClass {
     return pipeline;
   }
 
+  /**
+   * A worker's report on its running execution. The progress replaces the current value on the
+   * workflow and the message becomes the pipeline's `statusMessage`; neither is a status change, so
+   * the history is left alone. A report of an execution that is no longer current changes nothing.
+   */
   async updatePipelineProgress({
     pipelineId,
     progress,
     message,
-    status,
     executionId,
-  }: UpdatePipelineProgressInput & { status?: PipelineStatus }): Promise<Pipeline> {
-    const filter = { _id: pipelineId, ...executionFilter(executionId) };
-    // Workers send only a message, so the history entry takes the run's current status.
-    const historyStatus = status ?? (message ? await this.getRunStatus(pipelineId) : undefined);
+  }: UpdatePipelineProgressInput): Promise<Pipeline> {
+    const execution = executionFilter(executionId);
 
-    // Progress of an execution that is no longer current matches nothing.
-    await PipelineModel.updateOne(filter, {
-      $set: {
-        ...(typeof progress === 'number' ? { progress } : {}),
-      },
-      ...(message || historyStatus
-        ? {
-            $push: {
-              history: {
-                createdAt: new Date(),
-                message,
-                status: historyStatus,
-              } satisfies PipelineHistoryItem,
-            },
-          }
-        : {}),
-    }).lean();
+    if (typeof progress === 'number') {
+      await this.workflowManager.updateProgress({
+        type: WorkflowType.PIPELINE,
+        instanceId: pipelineId,
+        progress,
+        expected: { ...execution, status: PipelineStatus.running },
+      });
+    }
+
+    const statusMessage = message?.trim();
+    if (statusMessage) {
+      await PipelineModel.updateOne(
+        { _id: pipelineId, ...execution, stoppedExecutionId: { $ne: execution.executionId } },
+        { $set: { statusMessage } }
+      );
+    }
 
     return this.getById(pipelineId);
   }
@@ -72,14 +72,6 @@ class PipelineBaseServiceClass {
     ).lean();
 
     return this.getById(pipelineId);
-  }
-
-  private async getRunStatus(pipelineId: ObjectIdOrString): Promise<PipelineStatus> {
-    const workflow = await this.workflowManager.getWorkflow({
-      instanceId: pipelineId,
-      type: WorkflowType.PIPELINE,
-    });
-    return workflow.status as PipelineStatus;
   }
 }
 

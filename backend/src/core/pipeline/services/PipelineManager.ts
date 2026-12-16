@@ -6,19 +6,25 @@ import { PipelineStatus } from '../enums';
 import { Pipeline } from '../classes/Pipeline';
 import { WorkflowManager } from '../../workflow/services/WorkflowManager';
 import { WorkflowType } from '../../workflow/enums';
-import { WorkflowModel } from '../../workflow/model/WorkflowModel';
-import { DUPLICATE_KEY_ERROR } from '../../../modules/computations/constants';
 import { Transitions } from '../../workflow/services/WorkflowManager.types.';
 import { ChangePipelineStatusInput } from '../classes/ChangePipelineStatusInput';
 import { stringIdsToObjectIds, stringIdToObjectId } from '../../../utils';
 import { ComputationQueue } from '../../../modules/computations/classes/ComputationQueue';
 import { config } from '../../../config/config';
 
-const PIPELINE_STATUS_LOG_MESSAGES: Record<PipelineStatus, string> = {
+export const PIPELINE_STATUS_LOG_MESSAGES: Record<PipelineStatus, string> = {
   [PipelineStatus.idle]: 'Перехід у стан очікування',
   [PipelineStatus.queued]: 'Перехід у чергу',
   [PipelineStatus.running]: 'Початок обчислення',
   [PipelineStatus.completed]: 'Обчислення завершено',
+};
+
+/** Progress a pipeline has on entering a status; written in the same update as the status. */
+const PIPELINE_STATUS_PROGRESS: Record<PipelineStatus, number> = {
+  [PipelineStatus.idle]: 0,
+  [PipelineStatus.queued]: 0,
+  [PipelineStatus.running]: 0,
+  [PipelineStatus.completed]: 100,
 };
 
 export class PipelineManager {
@@ -52,9 +58,8 @@ export class PipelineManager {
 
     await Promise.all(
       pipelines.map((pipeline) =>
-        this.workflowManager.create({
+        this.workflowManager.ensureWorkflow({
           instanceId: pipeline._id,
-          status: PipelineStatus.idle,
           type: WorkflowType.PIPELINE,
         })
       )
@@ -95,7 +100,6 @@ export class PipelineManager {
           { _id: instanceId, executionId: executionId ?? null },
           {
             $set: {
-              progress: 0,
               statusMessage: 'В черзі',
               priority: 0,
             },
@@ -111,7 +115,7 @@ export class PipelineManager {
       sideEffect: async ({ instanceId, executionId }) => {
         await PipelineModel.updateOne(
           { _id: instanceId, executionId: executionId ?? null },
-          { $unset: { machineInfo: '', cloudJobId: '', progress: '', statusMessage: '' } }
+          { $unset: { machineInfo: '', cloudJobId: '', statusMessage: '' } }
         ).exec();
       },
     },
@@ -121,12 +125,7 @@ export class PipelineManager {
       sideEffect: async ({ instanceId, executionId }) => {
         await PipelineModel.updateOne(
           { _id: instanceId, executionId: executionId ?? null },
-          {
-            $set: {
-              progress: 0,
-              statusMessage: 'Обчислення',
-            },
-          }
+          { $set: { statusMessage: 'Обчислення' } }
         ).exec();
       },
     },
@@ -136,7 +135,7 @@ export class PipelineManager {
       sideEffect: async ({ instanceId, executionId }) => {
         await PipelineModel.updateOne(
           { _id: instanceId, executionId: executionId ?? null },
-          { $set: { progress: 100, statusMessage: 'Завершено' } }
+          { $set: { statusMessage: 'Завершено' } }
         ).exec();
       },
     },
@@ -148,49 +147,41 @@ export class PipelineManager {
       sideEffect: async ({ instanceId, executionId }) => {
         await PipelineModel.updateOne(
           { _id: instanceId, executionId: executionId ?? null },
-          { $unset: { machineInfo: '', progress: '', statusMessage: '' } }
+          { $unset: { machineInfo: '', statusMessage: '' } }
         ).exec();
       },
     },
   ];
 
+  /**
+   * Moves the pipeline to `status` on its workflow: status, progress and the history entry are one
+   * update. Returns false when the pipeline is already in `status`; nothing is written then.
+   */
   async changeStatus(
     { pipelineId, status, message }: ChangePipelineStatusInput,
     fields?: Record<string, unknown>,
     expected?: Record<string, unknown>,
     transitions = this.transitions
-  ) {
+  ): Promise<boolean> {
     const normalizedMessage = message?.trim() || PIPELINE_STATUS_LOG_MESSAGES[status];
 
-    await this.workflowManager.changeStatus({
+    return this.workflowManager.changeStatus({
       instanceId: pipelineId,
       status,
       transitions,
       type: WorkflowType.PIPELINE,
       message: normalizedMessage,
-      // Every move to `queued` is a new admission, with a new id; a worker's claim keeps it, so a
-      // confirmed bulk action can tell the request the user saw from one queued again since.
-      fields:
-        status === PipelineStatus.queued
-          ? { ...fields, admissionId: new Types.ObjectId().toHexString() }
-          : fields,
+      fields: {
+        ...fields,
+        progress: PIPELINE_STATUS_PROGRESS[status],
+        // Every move to `queued` is a new admission, with a new id; a worker's claim keeps it, so
+        // a confirmed bulk action can tell the request the user saw from one queued again since.
+        ...(status === PipelineStatus.queued
+          ? { admissionId: new Types.ObjectId().toHexString() }
+          : {}),
+      },
       expected,
     });
-
-    await PipelineModel.updateOne(
-      { _id: pipelineId },
-      {
-        $push: {
-          history: {
-            createdAt: new Date(),
-            message: normalizedMessage,
-            status,
-          },
-        },
-      }
-    ).exec();
-
-    return true;
   }
 
   /**
@@ -220,29 +211,4 @@ export class PipelineManager {
   private readonly executionTransitions = this.transitions.filter(
     (transition) => transition.from === PipelineStatus.running
   );
-
-  /**
-   * Atomic get-or-create of the idle workflow of a re-run. A re-run is created before its
-   * workflow, so this is shared by the admission that created it and by every reader that finds it
-   * without one (an admission that died in between). An existing workflow is left as it is,
-   * whatever its status, and the unique `rerun` index on workflows settles two creators.
-   */
-  async ensureRerunWorkflow(runId: Types.ObjectId) {
-    try {
-      await WorkflowModel.updateOne(
-        { instanceId: runId, type: WorkflowType.PIPELINE },
-        {
-          $setOnInsert: {
-            status: PipelineStatus.idle,
-            rerun: true,
-            history: [{ previousStatus: PipelineStatus.idle, createdAt: new Date() }],
-          },
-        },
-        { upsert: true }
-      );
-    } catch (error) {
-      // The other creator inserted it first, which is the workflow we wanted.
-      if ((error as { code?: number }).code !== DUPLICATE_KEY_ERROR) throw error;
-    }
-  }
 }

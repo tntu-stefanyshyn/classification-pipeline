@@ -72,12 +72,13 @@ export class ExperimentManager {
       }
     }
 
-    await this.graphManager.createDefaultGraph(experiment._id);
-    await this.workflowManager.create({
+    // The experiment's only workflow, in `creating` with progress 0 and no history. A reader that
+    // finds the experiment first creates the same one (see `WorkflowManager.getWorkflow`).
+    await this.workflowManager.ensureWorkflow({
       instanceId: experiment._id,
-      status: ExperimentStatus.creating,
       type: WorkflowType.EXPERIMENT,
     });
+    await this.graphManager.createDefaultGraph(experiment._id);
     return experiment.toObject({ getters: true });
   }
 
@@ -329,6 +330,7 @@ export class ExperimentManager {
       }
     );
   }
+  /** Setting the current status again changes nothing and adds no history entry. */
   async changeStatus({ experimentId, status }: ChangeExperimentStatusInput) {
     if (status === ExperimentStatus.computing) {
       await this.ensureExperimentFileReady(experimentId);
@@ -356,32 +358,39 @@ export class ExperimentManager {
     }
   }
 
+  /**
+   * The optimization container's report. The progress replaces the current value on the
+   * experiment's workflow, which keeps it; the message and the optimization status go to the
+   * optimization log. Neither changes the experiment's status, so its history is left alone.
+   */
   async updateExperimentProgress({
     experimentId,
     progress,
     message,
     status,
   }: UpdateExperimentProgressInput): Promise<Experiment> {
-    await ExperimentModel.updateOne(
-      { _id: experimentId },
-      {
-        $set: {
-          ...(typeof progress === 'number' ? { 'optimization.progress': progress } : {}),
-          ...(status ? { 'optimization.status': status } : {}),
-        },
-        ...(message || status
-          ? {
-              $push: {
-                'optimization.history': {
-                  createdAt: new Date(),
-                  ...(message ? { message } : {}),
-                  ...(status ? { status } : {}),
-                } satisfies OptimizationHistoryItem,
-              },
-            }
-          : {}),
-      }
-    ).lean();
+    if (typeof progress === 'number') {
+      await this.workflowManager.updateProgress({
+        type: WorkflowType.EXPERIMENT,
+        instanceId: experimentId,
+        progress,
+      });
+    }
+    if (message || status) {
+      await ExperimentModel.updateOne(
+        { _id: experimentId },
+        {
+          ...(status ? { $set: { 'optimization.status': status } } : {}),
+          $push: {
+            'optimization.history': {
+              createdAt: new Date(),
+              ...(message ? { message } : {}),
+              ...(status ? { status } : {}),
+            } satisfies OptimizationHistoryItem,
+          },
+        }
+      ).lean();
+    }
 
     return this.getById(experimentId);
   }

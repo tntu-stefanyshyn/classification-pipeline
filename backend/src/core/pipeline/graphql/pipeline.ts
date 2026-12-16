@@ -1,4 +1,4 @@
-import { Arg, Ctx, FieldResolver, ID, Mutation, Query, Resolver, Root } from 'type-graphql';
+import { Arg, Ctx, FieldResolver, Float, ID, Mutation, Query, Resolver, Root } from 'type-graphql';
 import { Pipeline, PipelineBaseService } from '../../../core/pipeline';
 import { GraphNode } from '../../../modules/experiments/classes/GraphNode';
 import { GraphStructureModel } from '../../../modules/experiments/models/GraphStructureModel';
@@ -10,10 +10,11 @@ import { ExperimentAccess } from '../../../modules/experiments/services/Experime
 import { ObjectIdOrString } from '../../../types/context';
 import type { GraphQLContext } from '../../../types/context';
 import { WorkflowType } from '../../workflow/enums';
-import { WorkflowModel } from '../../workflow/model/WorkflowModel';
+import { WorkflowManager } from '../../workflow/services/WorkflowManager';
+import { PipelineHistoryItem } from '../classes/PipelineHistoryItem';
 import { PipelineStatus } from '../enums';
 import { ChangePipelineStatusInput } from '../classes/ChangePipelineStatusInput';
-import { PipelineManager } from '../services/PipelineManager';
+import { PIPELINE_STATUS_LOG_MESSAGES, PipelineManager } from '../services/PipelineManager';
 import { ComputationManager } from '../../../modules/computations/services/ComputationManager';
 
 @Resolver(() => Pipeline)
@@ -22,6 +23,7 @@ export class PipelineResolver {
   private readonly computations = new ComputationManager();
   private readonly auth = new AuthFlow();
   private readonly access = new ExperimentAccess();
+  private readonly workflowManager = new WorkflowManager();
 
   // #region FieldResolver
   @FieldResolver(() => [GraphNode], { description: 'The graph nodes of the path, in order.' })
@@ -43,13 +45,27 @@ export class PipelineResolver {
   }
 
   @FieldResolver(() => PipelineStatus, { description: 'Current status of the pipeline.' })
-  async status(@Root() { _id, rerunOf }: Pipeline) {
-    const workflow = await this.findWorkflow(_id);
-    if (workflow) return workflow.status;
-    // A re-run whose admission stopped between creating it and its workflow: finish it here, so
-    // the run list keeps working and the run can be queued again from the desktop.
-    if (rerunOf) await this.pipelineManager.ensureRerunWorkflow(_id);
-    return PipelineStatus.idle;
+  async status(@Root() pipeline: Pipeline) {
+    return (await this.workflowOf(pipeline)).status as PipelineStatus;
+  }
+
+  @FieldResolver(() => Float, {
+    nullable: true,
+    description: 'Progress of the current run in percent (0 to 100).',
+  })
+  async progress(@Root() pipeline: Pipeline) {
+    return (await this.workflowOf(pipeline)).progress;
+  }
+
+  @FieldResolver(() => [PipelineHistoryItem], {
+    description: 'Status changes of the pipeline, oldest first.',
+  })
+  async history(@Root() pipeline: Pipeline): Promise<PipelineHistoryItem[]> {
+    return (await this.workflowOf(pipeline)).history.map((item) => ({
+      message: item.message || PIPELINE_STATUS_LOG_MESSAGES[item.nextStatus as PipelineStatus],
+      status: item.nextStatus as PipelineStatus,
+      createdAt: item.createdAt,
+    }));
   }
 
   @FieldResolver(() => ID, {
@@ -57,15 +73,23 @@ export class PipelineResolver {
     description:
       'Id of the current queue admission: new every time the pipeline is queued and kept when a worker takes it. A bulk action sends it back with the pipelines the user confirmed.',
   })
-  async admissionId(@Root() { _id }: Pipeline) {
-    return (await this.findWorkflow(_id))?.admissionId ?? null;
+  async admissionId(@Root() pipeline: Pipeline) {
+    return (await this.workflowOf(pipeline)).admissionId ?? null;
   }
 
-  // The newest workflow, as `WorkflowManager.getWorkflow` reads it.
-  private findWorkflow(pipelineId: Pipeline['_id'] | string) {
-    return WorkflowModel.findOne({ instanceId: pipelineId, type: WorkflowType.PIPELINE })
-      .sort({ createdAt: -1 })
-      .lean();
+  // The fields of one pipeline object share one read of its workflow. A pipeline without one (its
+  // creator stopped before writing it) gets it in its initial state.
+  private readonly workflows = new WeakMap<object, ReturnType<WorkflowManager['getWorkflow']>>();
+  private workflowOf(pipeline: Pipeline) {
+    let workflow = this.workflows.get(pipeline);
+    if (!workflow) {
+      workflow = this.workflowManager.getWorkflow({
+        instanceId: pipeline._id,
+        type: WorkflowType.PIPELINE,
+      });
+      this.workflows.set(pipeline, workflow);
+    }
+    return workflow;
   } // #endregion FieldResolver
 
   // #region Query
@@ -150,12 +174,19 @@ export class PipelineResolver {
     // Queueing an idle run may first have to reopen its experiment; see `prepareToQueue`.
     if (
       input.status === PipelineStatus.queued &&
-      (await this.findWorkflow(input.pipelineId))?.status === PipelineStatus.idle
+      (
+        await this.workflowManager.getWorkflow({
+          instanceId: input.pipelineId,
+          type: WorkflowType.PIPELINE,
+        })
+      ).status === PipelineStatus.idle
     ) {
       const { experimentId } = await PipelineBaseService.getById(input.pipelineId);
       await this.computations.prepareToQueue(experimentId);
     }
-    return this.pipelineManager.changeStatusFromApi(input);
+    // Already in that status: nothing changes and no history entry is added.
+    await this.pipelineManager.changeStatusFromApi(input);
+    return true;
   }
   // #endregion Mutation
 }

@@ -7,7 +7,7 @@ This page describes how the system behaves today where that behavior is not idea
 ### There is no `failed` pipeline status
 
 - **Components:** `PipelineStatus`, `ComputationManager.failRun`, the desktop UI.
-- **Behavior:** `PipelineStatus` has the values `idle`, `queued`, `running` and `completed`. A run that fails, is stopped, or is paused returns to `idle`. The reason is kept only as the status message and in the pipeline history.
+- **Behavior:** `PipelineStatus` has the values `idle`, `queued`, `running` and `completed`. A run that fails, is stopped, or is paused returns to `idle`. The reason is kept only as the status message and in the message of the workflow's history entry.
 - **Consequence:** the UI shows a failed run, a stopped run and a run that never started the same way, as `idle`. Optimization stays blocked until every pipeline is `completed`.
 
 ### A run whose worker disappears stays `running`

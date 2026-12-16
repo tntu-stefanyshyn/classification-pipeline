@@ -7,6 +7,7 @@ import { config } from '../../../config/config';
 import { PipelineBaseService } from '../../../core/pipeline';
 import { PipelineResolver } from '../../../core/pipeline/graphql/pipeline';
 import { PipelineManager } from '../../../core/pipeline/services/PipelineManager';
+import { PipelineStatus } from '../../../core/pipeline/enums';
 import { WorkflowModel } from '../../../core/workflow/model/WorkflowModel';
 import { UserModel } from '../../../core/user';
 import {
@@ -105,9 +106,10 @@ const stubBackend = (t: TestContext) => {
 
   const pipelineManager = PipelineManager.prototype as unknown as Record<string, unknown>;
   stub(t, pipelineManager, 'changeStatusFromApi', record('changeStatusFromApi', true));
-  // Queueing reads the run's workflow first (see prepareToQueue); none here, so nothing to prepare.
+  // Queueing reads the run's workflow first (see prepareToQueue); it is not idle here, so there is
+  // nothing to prepare.
   stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOne', () => ({
-    sort: () => ({ lean: async () => null }),
+    sort: () => ({ lean: async () => ({ status: PipelineStatus.queued }) }),
   }));
 
   const experiments = ExperimentManager.prototype as unknown as Record<string, unknown>;

@@ -196,7 +196,7 @@ test('ExperimentManager handles list, getById and create flows', async (t) => {
     },
   } as any);
   stub(t, manager as unknown as Record<string, unknown>, 'workflowManager', {
-    create: async (...args: any[]) => {
+    ensureWorkflow: async (...args: any[]) => {
       workflowCalls.push(args);
       return true;
     },
@@ -216,7 +216,8 @@ test('ExperimentManager handles list, getById and create flows', async (t) => {
   assert.ok(createCalls[0].fileId instanceof Types.ObjectId);
   assert.ok(createCalls[0].createdById instanceof Types.ObjectId);
   assert.deepEqual(graphCalls, [[experimentId]]);
-  assert.equal(workflowCalls[0][0].status, ExperimentStatus.creating);
+  // Its one workflow is created with it; ensureWorkflow gives it the initial status.
+  assert.deepEqual(workflowCalls, [[{ instanceId: experimentId, type: WorkflowType.EXPERIMENT }]]);
   assert.equal(created.getters, true);
 });
 
@@ -272,10 +273,15 @@ test('ExperimentManager handles update, generateGraph and optimization updates',
       graphCalls.push(['generateGraphFromSelections', ...args]);
     },
   } as any);
+  const progressCalls: any[] = [];
   stub(t, manager as unknown as Record<string, unknown>, 'workflowManager', {
     getWorkflow: async (...args: any[]) => {
       workflowCalls.push(args);
       return { status: ExperimentStatus.configuring };
+    },
+    updateProgress: async (input: any) => {
+      progressCalls.push(input);
+      return true;
     },
     changeStatus: async (payload: any) => {
       const transition = payload.transitions.find(
@@ -347,12 +353,21 @@ test('ExperimentManager handles update, generateGraph and optimization updates',
   );
   assert.deepEqual(graphCalls[4], ['generatePipelinesFromGraphStructure', experimentId]);
 
+  const writesBeforeProgress = updateCalls.length;
   await manager.updateExperimentProgress({
     experimentId,
     progress: 80,
     message: 'Optimizing',
     status: OptimizationStatus.optimizing,
   } as any);
+  // The progress goes to the workflow; the message and status to the optimization log.
+  assert.deepEqual(progressCalls, [
+    { type: WorkflowType.EXPERIMENT, instanceId: experimentId, progress: 80 },
+  ]);
+  const logWrite = updateCalls[writesBeforeProgress][1];
+  assert.equal(logWrite.$set['optimization.progress'], undefined);
+  assert.equal(logWrite.$set['optimization.status'], OptimizationStatus.optimizing);
+  assert.equal(logWrite.$push['optimization.history'].message, 'Optimizing');
   await manager.updateExperimentOptimizationResult({
     experimentId,
     bestPipelineId: new Types.ObjectId().toHexString(),

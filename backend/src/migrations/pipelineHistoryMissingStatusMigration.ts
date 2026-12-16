@@ -9,7 +9,8 @@ const migrationName = 'pipeline-history-missing-status-to-running';
 export const pipelineHistoryMissingStatusMigration: Migration = {
   name: migrationName,
   run: async () => {
-    const { modifiedCount } = await PipelineModel.updateMany(
+    // The raw collection: `history` has since moved to the workflows and is not in the schema.
+    const { modifiedCount } = await PipelineModel.collection.updateMany(
       { history: { $elemMatch: { status: null } } },
       { $set: { 'history.$[item].status': PipelineStatus.running } },
       { arrayFilters: [{ 'item.status': null }] }

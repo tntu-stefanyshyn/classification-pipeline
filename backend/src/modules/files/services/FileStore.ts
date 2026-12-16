@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { WorkflowType } from '../../../core/workflow/enums';
+import { INITIAL_WORKFLOW_STATUS, WorkflowType } from '../../../core/workflow/enums';
 import { WorkflowModel } from '../../../core/workflow/model/WorkflowModel';
 import { ExperimentStatus } from '../../experiments/classes/ExperimentStatus';
 import { ExperimentModel } from '../../experiments/models/ExperimentModel';
@@ -209,8 +209,9 @@ export class FileStore {
     );
 
     return experiments.map((experiment) => {
+      // An experiment whose workflow is not written yet is in its initial status.
       const status = (statusById.get(String(experiment._id)) ??
-        ExperimentStatus.creating) as ExperimentStatus;
+        INITIAL_WORKFLOW_STATUS[WorkflowType.EXPERIMENT]) as ExperimentStatus;
       return {
         _id: experiment._id,
         name: experiment.name,

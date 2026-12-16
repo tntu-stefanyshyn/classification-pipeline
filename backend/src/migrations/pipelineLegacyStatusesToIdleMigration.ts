@@ -54,7 +54,8 @@ export const pipelineLegacyStatusesToIdleMigration: Migration = {
     ).exec();
     updatedCount += workflowsNextHistoryUpdate.modifiedCount ?? 0;
 
-    const pipelineHistoryUpdate = await PipelineModel.updateMany(
+    // The raw collection: `history` has since moved to the workflows and is not in the schema.
+    const pipelineHistoryUpdate = await PipelineModel.collection.updateMany(
       { 'history.status': { $in: LEGACY_PIPELINE_STATUSES } },
       {
         $set: { 'history.$[item].status': PipelineStatus.idle },
@@ -62,7 +63,7 @@ export const pipelineLegacyStatusesToIdleMigration: Migration = {
       {
         arrayFilters: [{ 'item.status': { $in: LEGACY_PIPELINE_STATUSES } }],
       }
-    ).exec();
+    );
     updatedCount += pipelineHistoryUpdate.modifiedCount ?? 0;
 
     return updatedCount;

@@ -6,7 +6,7 @@ import { PipelineStatus } from '../../core/pipeline/enums';
 import { PipelineResolver } from '../../core/pipeline/graphql/pipeline';
 import { PipelineModel } from '../../core/pipeline/models/PipelineModel';
 import { WorkflowType } from '../../core/workflow/enums';
-import { WorkflowModel } from '../../core/workflow/model/WorkflowModel';
+import { ensureWorkflowUniqueIndex, WorkflowModel } from '../../core/workflow/model/WorkflowModel';
 import { ClassificationStage } from '../experiments/classes/ClassificationStage';
 import { ExperimentOperation } from '../experiments/enums';
 import { ExperimentStatus } from '../experiments/classes/ExperimentStatus';
@@ -26,6 +26,7 @@ const useDatabase = async (t: TestContext) => {
   await mongoose.connect(uri!, { dbName: `optimization-test-${process.pid}-${Date.now()}` });
   await PipelineModel.init();
   await WorkflowModel.init();
+  await ensureWorkflowUniqueIndex();
   t.after(async () => {
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
@@ -625,7 +626,10 @@ const strandedRerun = async (experimentId: Types.ObjectId, source: any) => {
     pathNodeIds: source.pathNodeIds,
     rerunOf: source._id,
   });
-  await createManager().pipelineManager.ensureRerunWorkflow(run._id);
+  await createManager().workflowManager.ensureWorkflow({
+    instanceId: run._id,
+    type: WorkflowType.PIPELINE,
+  });
   return run;
 };
 

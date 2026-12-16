@@ -302,7 +302,7 @@ const setup = (t: TestContext) => {
     createDefaultGraph: async () => undefined,
   } as any);
   stub(t, creator as unknown as Record<string, unknown>, 'workflowManager', {
-    create: async () => true,
+    ensureWorkflow: async () => true,
   } as any);
 
   const fileId = file._id.toHexString();

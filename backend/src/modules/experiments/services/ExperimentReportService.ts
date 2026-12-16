@@ -6,10 +6,13 @@ import { UploadedFileModel } from '../../files/models/UploadedFileModel';
 import { ExperimentModel } from '../models/ExperimentModel';
 import { buildGraphReportPdf } from '../utils/buildGraphReportPdf';
 import { GraphManager } from './GraphManager';
+import { WorkflowManager } from '../../../core/workflow/services/WorkflowManager';
+import { WorkflowType } from '../../../core/workflow/enums';
 
 /** Builds the PDF report of an experiment for its owner. */
 export class ExperimentReportService {
   private readonly graphManager = new GraphManager();
+  private readonly workflowManager = new WorkflowManager();
 
   constructor(private readonly render: typeof buildGraphReportPdf = buildGraphReportPdf) {}
 
@@ -26,6 +29,15 @@ export class ExperimentReportService {
     if (!experiment) return null;
 
     const graph = await this.graphManager.getByExperimentId(experimentId);
+    // The progress is kept by the experiment's workflow.
+    const progress = experiment.optimization
+      ? (
+          await this.workflowManager.getWorkflow({
+            instanceId: experiment._id,
+            type: WorkflowType.EXPERIMENT,
+          })
+        ).progress
+      : undefined;
     const pipelines = await PipelineModel.find({ experimentId }).lean();
     const sourceFile = experiment.fileId
       ? await UploadedFileModel.findById(experiment.fileId).lean()
@@ -79,7 +91,7 @@ export class ExperimentReportService {
         ? {
             bestPipelineId: experiment.optimization.bestPipelineId?.toString(),
             bestScore: experiment.optimization.bestScore ?? undefined,
-            progress: experiment.optimization.progress ?? undefined,
+            progress,
             status: experiment.optimization.status ?? undefined,
             history:
               (experiment.optimization.history as any[])?.map((item) => ({

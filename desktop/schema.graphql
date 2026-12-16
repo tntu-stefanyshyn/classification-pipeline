@@ -876,7 +876,7 @@ type Pipeline {
   """Id of the graph the path was taken from."""
   graphStructureId: ID!
 
-  """Status changes and progress messages of the pipeline, oldest first."""
+  """Status changes of the pipeline, oldest first."""
   history: [PipelineHistoryItem!]!
 
   """Machine that executes or executed the current run."""
@@ -893,9 +893,7 @@ type Pipeline {
   """The graph nodes of the path, in order."""
   pathNodes: [GraphNode!]!
 
-  """
-  Progress of the current run in percent (0 to 100); empty until a worker reports it.
-  """
+  """Progress of the current run in percent (0 to 100)."""
   progress: Float
 
   """Queue that serves the pipeline: `local` or `cloud`."""
@@ -905,7 +903,7 @@ type Pipeline {
   status: PipelineStatus!
 
   """
-  Last message of the current run, for example "В черзі" or the error that ended it.
+  Last message of the current run, for example "В черзі", the step a worker reported or the error that ended it.
   """
   statusMessage: String
 
@@ -913,9 +911,7 @@ type Pipeline {
   updatedAt: DateTimeISO!
 }
 
-"""
-One entry of the pipeline history: a status change or a progress message.
-"""
+"""One entry of the pipeline history: a status change of the pipeline."""
 type PipelineHistoryItem {
   """When the entry was written."""
   createdAt: DateTimeISO!
@@ -923,7 +919,7 @@ type PipelineHistoryItem {
   """Text of the entry."""
   message: String!
 
-  """Status of the pipeline when the entry was written."""
+  """Status of the pipeline after the change."""
   status: PipelineStatus!
 }
 
@@ -1331,14 +1327,16 @@ input UpdatePipelineProgressInput {
   executionId: ID!
 
   """
-  Message for the pipeline history, for example the current step or an error.
+  The current step or an error, stored as the `statusMessage` of the pipeline. It is not a status change, so it is not added to the history.
   """
   message: String
 
   """Id of the pipeline."""
   pipelineId: ID!
 
-  """Progress in percent (0 to 100). Leave it empty to send only a message."""
+  """
+  Progress in percent (0 to 100); replaces the current value. Leave it empty to send only a message.
+  """
   progress: Float
 }
 

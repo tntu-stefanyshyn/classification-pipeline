@@ -38,9 +38,12 @@ const insertPipeline = async (history: Record<string, unknown>[]) => {
   return _id;
 };
 
+// Raw read: the legacy `history` field is no longer in the schema (it moved to the workflow).
 const statusesOf = async (pipelineId: Types.ObjectId) => {
-  const pipeline = await PipelineModel.findById(pipelineId).lean();
-  return (pipeline?.history ?? []).map((item) => item.status ?? 'missing');
+  const pipeline = await PipelineModel.collection.findOne({ _id: pipelineId });
+  return ((pipeline?.history ?? []) as { status?: string }[]).map(
+    (item) => item.status ?? 'missing'
+  );
 };
 
 test('the migration gives entries without a status the running status', { skip }, async (t) => {
@@ -74,53 +77,74 @@ test('the migration gives entries without a status the running status', { skip }
   assert.equal(await pipelineHistoryMissingStatusMigration.run(), 0);
 });
 
-test('worker progress lines keep the pipeline history readable', { skip }, async (t) => {
-  await useDatabase(t);
-  const original = config.backend.serviceToken;
-  t.after(() => {
-    config.backend.serviceToken = original;
-  });
-  config.backend.serviceToken = 'svc-token';
+test(
+  'worker progress reports change progress and message, never the history',
+  { skip },
+  async (t) => {
+    await useDatabase(t);
+    const original = config.backend.serviceToken;
+    t.after(() => {
+      config.backend.serviceToken = original;
+    });
+    config.backend.serviceToken = 'svc-token';
 
-  const pipelineId = await insertPipeline([]);
-  const experimentId = (await PipelineModel.findById(pipelineId).lean())!.experimentId;
-  await WorkflowModel.create({
-    type: WorkflowType.PIPELINE,
-    instanceId: pipelineId,
-    status: PipelineStatus.running,
-  });
+    const pipelineId = await insertPipeline([]);
+    const experimentId = (await PipelineModel.findById(pipelineId).lean())!.experimentId;
+    const transition = {
+      previousStatus: PipelineStatus.queued,
+      nextStatus: PipelineStatus.running,
+      message: 'Початок обчислення',
+      createdAt: new Date(),
+    };
+    await WorkflowModel.create({
+      type: WorkflowType.PIPELINE,
+      instanceId: pipelineId,
+      status: PipelineStatus.running,
+      executionId: 1,
+      history: [transition],
+    });
 
-  const schema = buildGraphqlSchema([PipelineResolver]);
-  const context = createGraphqlContext({
-    req: { headers: { authorization: 'Bearer svc-token' } } as any,
-  });
+    const schema = buildGraphqlSchema([PipelineResolver]);
+    const context = createGraphqlContext({
+      req: { headers: { authorization: 'Bearer svc-token' } } as any,
+    });
 
-  // Exactly what aws-jobs sends: a message and progress, no status.
-  const update = await executeGraphql(
-    schema,
-    `mutation($input: UpdatePipelineProgressInput!) { updatePipelineProgress(input: $input) { _id } }`,
-    {
-      context,
-      variables: {
-        input: {
-          pipelineId: String(pipelineId),
-          executionId: '1',
-          progress: 3,
-          message: 'Зчитування файлу ЕЕГ',
-        },
-      },
+    // Exactly what aws-jobs sends: a message and progress, no status.
+    for (const [progress, message] of [
+      [3, 'Зчитування файлу ЕЕГ'],
+      [5, 'Файл ЕЕГ зчитано'],
+    ] as const) {
+      const update = await executeGraphql(
+        schema,
+        `mutation($input: UpdatePipelineProgressInput!) { updatePipelineProgress(input: $input) { _id } }`,
+        {
+          context,
+          variables: {
+            input: { pipelineId: String(pipelineId), executionId: '1', progress, message },
+          },
+        }
+      );
+      assert.equal(update.errors, undefined);
     }
-  );
-  assert.equal(update.errors, undefined);
 
-  const read = await executeGraphql(
-    schema,
-    `query($id: ID!) { pipelines(experimentId: $id) { history { message status } } }`,
-    { context, variables: { id: String(experimentId) } }
-  );
+    const read = await executeGraphql(
+      schema,
+      `query($id: ID!) { pipelines(experimentId: $id) { status progress statusMessage history { message status } } }`,
+      { context, variables: { id: String(experimentId) } }
+    );
 
-  assert.equal(read.errors, undefined);
-  assert.deepEqual(JSON.parse(JSON.stringify(read.data)), {
-    pipelines: [{ history: [{ message: 'Зчитування файлу ЕЕГ', status: PipelineStatus.running }] }],
-  });
-});
+    assert.equal(read.errors, undefined);
+    assert.deepEqual(JSON.parse(JSON.stringify(read.data)), {
+      pipelines: [
+        {
+          status: PipelineStatus.running,
+          progress: 5,
+          statusMessage: 'Файл ЕЕГ зчитано',
+          history: [{ message: 'Початок обчислення', status: PipelineStatus.running }],
+        },
+      ],
+    });
+    const workflow = await WorkflowModel.findOne({ instanceId: pipelineId }).lean();
+    assert.equal(workflow?.history.length, 1);
+  }
+);

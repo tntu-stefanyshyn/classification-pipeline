@@ -29,9 +29,9 @@ A **pipeline** (also called a run) is the computation of one graph path in one q
 | `queue`                  | ComputationQueue!        | `local` or `cloud`.                                                        |
 | `status`                 | PipelineStatus!          | `idle`, `queued`, `running` or `completed`.                                |
 | `pathNodeIds`            | [ID!]!                   | The nodes of the path, in order. `pathNodes` returns the nodes themselves. |
-| `progress`               | Float                    | Progress of the current run, 0 to 100.                                     |
-| `statusMessage`          | String                   | Last message, for example the error that ended a run.                      |
-| `history`                | [PipelineHistoryItem!]!  | Status changes and progress messages: `message`, `status`, `createdAt`.    |
+| `progress`               | Float                    | Progress of the current run, 0 to 100 (from the workflow).                 |
+| `statusMessage`          | String                   | Last message: the step a worker reported, or the error that ended a run.   |
+| `history`                | [PipelineHistoryItem!]!  | Status changes (from the workflow): `message`, new `status`, `createdAt`.  |
 | `machineInfo`            | PipelineMachineInfo      | The machine that runs or ran the pipeline.                                 |
 | `computingResult`        | ComputationResultPayload | The result of a completed run.                                             |
 | `optimizationScores`     | [Float!]                 | Scores from the optimization.                                              |
@@ -206,7 +206,7 @@ mutation Claim($queue: ComputationQueue!, $machineInfo: PipelineMachineInfoInput
 
 ### `updatePipelineProgress`
 
-`updatePipelineProgress(input: UpdatePipelineProgressInput!): Pipeline!` with `pipelineId`, `executionId`, and optional `progress` (0 to 100) and `message`. Both `pipelineId` and `executionId` are required in every report, also when reporting an error. The message is stored in the history with the run's current status.
+`updatePipelineProgress(input: UpdatePipelineProgressInput!): Pipeline!` with `pipelineId`, `executionId`, and optional `progress` (0 to 100) and `message`. Both `pipelineId` and `executionId` are required in every report, also when reporting an error. The progress replaces the current value and the message becomes `statusMessage`; neither is a status change, so the history does not change.
 
 ```json
 {

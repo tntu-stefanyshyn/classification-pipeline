@@ -13,6 +13,19 @@ export enum WorkflowType {
   PIPELINE = 'PIPELINE',
 }
 
+/**
+ * The status a workflow starts in: an experiment is created («Створено»), a pipeline is idle
+ * («Бездіяльність»). Each type has its own statuses and transitions; see `ExperimentManager` and
+ * `PipelineManager`.
+ */
+export const INITIAL_WORKFLOW_STATUS = {
+  [WorkflowType.EXPERIMENT]: ExperimentStatus.creating,
+  [WorkflowType.PIPELINE]: PipelineStatus.idle,
+} as const satisfies Record<WorkflowType, WorkflowStatus>;
+
+/** Progress of a new workflow, in percent. */
+export const INITIAL_WORKFLOW_PROGRESS = 0;
+
 registerEnumType(WorkflowType, {
   name: 'WorkflowType',
   description: 'Kind of entity that a workflow tracks.',

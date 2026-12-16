@@ -6,7 +6,7 @@ import { PipelineStatus } from '../../core/pipeline/enums';
 import { PipelineModel } from '../../core/pipeline/models/PipelineModel';
 import { PipelineManager } from '../../core/pipeline/services/PipelineManager';
 import { WorkflowType } from '../../core/workflow/enums';
-import { WorkflowModel } from '../../core/workflow/model/WorkflowModel';
+import { ensureWorkflowUniqueIndex, WorkflowModel } from '../../core/workflow/model/WorkflowModel';
 import { ComputationQueue } from './classes/ComputationQueue';
 import { ComputationManager } from './services/ComputationManager';
 import { createLeanResult, stub } from '../../test/testUtils';
@@ -28,6 +28,7 @@ const useDatabase = async (t: TestContext) => {
   await mongoose.connect(uri!, { dbName: `claim-test-${process.pid}-${Date.now()}` });
   // Mongoose builds indexes once per process; every test database needs its own.
   await WorkflowModel.createIndexes();
+  await ensureWorkflowUniqueIndex();
   t.after(async () => {
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
@@ -267,10 +268,14 @@ test('reports from an older execution leave the newer execution alone', { skip }
       executionId: String(executionId),
       progress: value,
     } as any);
-  const state = async () => ({
-    status: (await WorkflowModel.findOne({ instanceId: runId }).lean())?.status,
-    pipeline: await PipelineModel.findById(runId).lean(),
-  });
+  const state = async () => {
+    const workflow = await WorkflowModel.findOne({ instanceId: runId }).lean();
+    return {
+      status: workflow?.status,
+      progress: workflow?.progress,
+      pipeline: await PipelineModel.findById(runId).lean(),
+    };
+  };
 
   const old = await manager.claimNextRun(ComputationQueue.local, { hostname: 'host-a' } as any);
   assert.equal(old?.executionId, 1);
@@ -291,13 +296,13 @@ test('reports from an older execution leave the newer execution alone', { skip }
 
   let current = await state();
   assert.equal(current.status, PipelineStatus.running);
-  assert.equal(current.pipeline?.progress, 0);
+  assert.equal(current.progress, 0);
   assert.equal(current.pipeline?.computingResult, undefined);
   assert.equal(current.pipeline?.machineInfo?.hostname, 'host-b');
 
   // The new execution's own reports are applied.
   await progress(2, 40);
-  assert.equal((await state()).pipeline?.progress, 40);
+  assert.equal((await state()).progress, 40);
   assert.equal(
     await manager.completePipeline({
       pipelineId: runId!,
@@ -379,7 +384,7 @@ test('reports without a valid executionId are rejected', { skip }, async (t) => 
   assert.equal(await status(), PipelineStatus.running);
   const pipeline = await PipelineModel.findById(runId).lean();
   assert.equal(pipeline?.computingResult, undefined);
-  assert.equal(pipeline?.progress, 0);
+  assert.equal((await WorkflowModel.findOne({ instanceId: runId }).lean())?.progress, 0);
 });
 
 test(
@@ -477,7 +482,7 @@ test(
     assert.equal(current.workflow?.status, PipelineStatus.running);
     assert.equal(current.workflow?.executionId, 2);
     assert.equal(current.pipeline?.machineInfo?.hostname, 'host-b');
-    assert.equal(current.pipeline?.progress, 30);
+    assert.equal(current.workflow?.progress, 30);
 
     // The user's Stop (stopExperimentRun) still ends the running execution.
     await new ComputationManager().stopRun(runId!);
@@ -979,10 +984,10 @@ const runningCloudRun = async (t: TestContext, action: 'Stop' | 'Pause') => {
 };
 
 for (const action of ['Stop', 'Pause'] as const) {
-  // Both writes come after the workflow is already `idle`.
+  // The cleanup comes after the workflow is already `idle`. The history entry has no write of its
+  // own: it is part of the status update (see the next test).
   for (const [write, matches] of [
     ['cleanup', (update: any) => 'statusMessage' in (update.$unset ?? {})],
-    ['history', (update: any) => Boolean(update.$push?.history)],
   ] as const) {
     test(
       `${action} cancels the AWS job when the ${write} write after the status change fails`,
@@ -1019,12 +1024,21 @@ for (const action of ['Stop', 'Pause'] as const) {
       return Promise.reject(new Error('status write failed'));
     }) as any);
 
+    const historyOf = async () =>
+      (await WorkflowModel.findOne({ instanceId: runId }).lean())!.history.map(
+        (item) => item.nextStatus
+      );
+    const before = await historyOf();
+
     await assert.rejects(end, /status write failed/);
     assert.equal(await statusOf(runId), PipelineStatus.running);
+    // The status and its history entry are one write: neither happened.
+    assert.deepEqual(await historyOf(), before);
     assert.deepEqual(cancelled, ['job-1']);
 
     await end();
     assert.equal(await statusOf(runId), PipelineStatus.idle);
+    assert.deepEqual(await historyOf(), [...before, PipelineStatus.idle]);
     assert.ok(cancelled.every((jobId) => jobId === 'job-1'));
   });
 }

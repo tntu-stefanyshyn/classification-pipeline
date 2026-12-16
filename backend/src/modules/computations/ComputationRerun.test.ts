@@ -5,6 +5,7 @@ import { Types } from 'mongoose';
 import { PipelineModel } from '../../core/pipeline/models/PipelineModel';
 import { PipelineStatus } from '../../core/pipeline/enums';
 import { WorkflowModel } from '../../core/workflow/model/WorkflowModel';
+import { WorkflowType } from '../../core/workflow/enums';
 import { stub } from '../../test/testUtils';
 import { ExperimentStatus } from '../experiments/classes/ExperimentStatus';
 import { ExperimentModel } from '../experiments/models/ExperimentModel';
@@ -33,14 +34,28 @@ const setup = (t: TestContext, experimentStatus: ExperimentStatus, runs: RunSeed
   const created: unknown[] = [];
   const experimentChanges: unknown[] = [];
 
-  stub(t, manager, 'findRunWorkflow', async (runId: Types.ObjectId) => {
-    const run = docs.find((d) => String(d._id) === String(runId));
-    return run?.status ? { status: run.status } : null;
-  });
-  stub(t, manager.workflowManager, 'getWorkflow', async () => ({ status: experimentStatus }));
-  stub(t, manager.pipelineManager, 'ensureRerunWorkflow', async (runId: Types.ObjectId) => {
-    created.push(runId);
-  });
+  // `getWorkflow` gives a run without a workflow its idle one, as the real one does.
+  stub(
+    t,
+    manager.workflowManager,
+    'getWorkflow',
+    async ({ type, instanceId }: { type: WorkflowType; instanceId: Types.ObjectId }) => {
+      if (type === WorkflowType.EXPERIMENT) return { status: experimentStatus };
+      const run = docs.find((d) => String(d._id) === String(instanceId));
+      if (run?.status) return { status: run.status };
+      created.push(instanceId);
+      return { status: PipelineStatus.idle };
+    }
+  );
+  stub(
+    t,
+    manager.workflowManager,
+    'ensureWorkflow',
+    async ({ instanceId }: { instanceId: Types.ObjectId }) => {
+      created.push(instanceId);
+      return { status: PipelineStatus.idle };
+    }
+  );
   stub(t, manager.experimentManager, 'changeStatus', async (input: unknown) => {
     experimentChanges.push(input);
   });

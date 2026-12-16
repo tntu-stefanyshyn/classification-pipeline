@@ -340,8 +340,9 @@ const ComputationCard: FC = () => {
       header: messages.computationCard.columns.latestActivity,
       id: 'last-activity',
       cell: ({ row }: { row: { original: PipelinesQuery['pipelines'][number] } }) => {
+        // The worker's current step, else the last status change (the history has only those).
         const [latestResult] = row.original.history.toReversed() ?? [];
-        return <span>{latestResult?.message}</span>;
+        return <span>{row.original.statusMessage || latestResult?.message}</span>;
       },
     },
     {

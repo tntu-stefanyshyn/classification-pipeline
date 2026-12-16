@@ -10,6 +10,7 @@ import { ChangeExperimentStatusInput } from '../classes/ChangeExperimentStatusIn
 import { WorkflowManager } from '../../../core/workflow/services/WorkflowManager';
 import { WorkflowType } from '../../../core/workflow/enums';
 import { ExperimentStatus } from '../classes/ExperimentStatus';
+import { ExperimentOptimization } from '../classes/ExperimentOptimization';
 import { UpdateExperimentProgressInput } from '../classes/UpdateExperimentProgressInput';
 import { UpdateExperimentOptimizationResultInput } from '../classes/UpdateExperimentOptimizationResultInput';
 import { AuthFlow } from '../../auth/services/AuthFlow';
@@ -42,6 +43,20 @@ export class Experiments {
       type: WorkflowType.EXPERIMENT,
     });
     return workflow.status;
+  }
+
+  @FieldResolver(() => ExperimentOptimization, {
+    nullable: true,
+    description: 'State and result of the optimization.',
+  })
+  async optimization(@Root() { _id, optimization }: Experiment) {
+    if (!optimization) return null;
+    // The progress is kept by the experiment's workflow, the rest by the experiment.
+    const { progress } = await this.workflowManager.getWorkflow({
+      instanceId: _id,
+      type: WorkflowType.EXPERIMENT,
+    });
+    return { ...optimization, progress };
   }
   // #endregion FieldResolver
 

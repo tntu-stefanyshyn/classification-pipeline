@@ -13,12 +13,14 @@ import type { Migration } from './types';
 import { AppliedMigrationModel } from './models/AppliedMigrationModel';
 import { pipelineLegacyStatusesToIdleMigration } from './pipelineLegacyStatusesToIdleMigration';
 import { pipelineHistoryMissingStatusMigration } from './pipelineHistoryMissingStatusMigration';
+import { workflowSingleSourceMigration } from './workflowSingleSourceMigration';
 
 // A migration is recorded after it succeeds, so one that crashed halfway can run again: each must
 // change nothing on a second run.
 const migrations: Migration[] = [
   pipelineLegacyStatusesToIdleMigration,
   pipelineHistoryMissingStatusMigration,
+  workflowSingleSourceMigration,
 ];
 
 // One backend at a time runs migrations; the others wait here and then find every migration

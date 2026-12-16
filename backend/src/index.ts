@@ -4,7 +4,11 @@ import { ApolloServer } from 'apollo-server-express';
 import mongoose from 'mongoose';
 
 import { PipelineModel } from './core/pipeline/models/PipelineModel';
-import { createWorkflowReadIndexes, WorkflowModel } from './core/workflow/model/WorkflowModel';
+import {
+  createWorkflowReadIndexes,
+  ensureWorkflowUniqueIndex,
+  WorkflowModel,
+} from './core/workflow/model/WorkflowModel';
 import { createHttpApp } from './app';
 import { config } from './config/config';
 import { ConfigError } from './config/classes/ConfigError';
@@ -44,6 +48,8 @@ async function bootstrap() {
       console.error('Failed to create the workflow read indexes', error)
     );
     await runMigrations();
+    // One workflow per experiment or pipeline; built after the migrations that merge duplicates.
+    await ensureWorkflowUniqueIndex();
     await runSeeders();
     if (config.computations.cloudWorkerEnabled) {
       cloudWorker = new CloudComputationWorker();

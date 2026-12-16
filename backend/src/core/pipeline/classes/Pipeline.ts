@@ -5,7 +5,6 @@ import { Field, Float, ID, Int, ObjectType } from 'type-graphql';
 import { ComputationQueue } from '../../../modules/computations/classes/ComputationQueue';
 import { PipelineMachineInfo } from './PipelineMachineInfo';
 import { ComputationResultPayload } from '../../../modules/computations/classes/ComputationResultPayload';
-import { PipelineHistoryItem } from './PipelineHistoryItem';
 
 // A run can be re-run once: the second of two simultaneous re-runs hits this index instead of
 // creating a duplicate run of the same path.
@@ -37,27 +36,16 @@ export class Pipeline extends TimeStamps {
   @prop({ required: true, type: () => [Types.ObjectId] })
   pathNodeIds!: Types.ObjectId[];
 
-  @Field(() => Float, {
-    nullable: true,
-    description:
-      'Progress of the current run in percent (0 to 100); empty until a worker reports it.',
-  })
-  @prop({ min: 0, max: 100 })
-  progress?: number;
+  // `status`, `progress` and `history` are read from the pipeline's workflow, which is their only
+  // store; see the field resolvers of `PipelineResolver`.
 
   @Field({
     nullable: true,
     description:
-      'Last message of the current run, for example "В черзі" or the error that ended it.',
+      'Last message of the current run, for example "В черзі", the step a worker reported or the error that ended it.',
   })
   @prop({ trim: true })
   statusMessage?: string;
-
-  @Field(() => [PipelineHistoryItem], {
-    description: 'Status changes and progress messages of the pipeline, oldest first.',
-  })
-  @prop({ _id: false, type: () => [PipelineHistoryItem], default: [] })
-  history!: PipelineHistoryItem[];
 
   @Field(() => PipelineMachineInfo, {
     nullable: true,

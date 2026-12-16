@@ -31,9 +31,7 @@ test('core pipeline classes keep assigned values and exports remain available', 
   pipeline.graphStructureId = new Types.ObjectId();
   pipeline.queue = ComputationQueue.local;
   pipeline.pathNodeIds = [new Types.ObjectId()];
-  pipeline.progress = 25;
   pipeline.statusMessage = 'Running';
-  pipeline.history = [];
   pipeline.machineInfo = machineInfo;
   pipeline.optimizationScores = [0.92];
   pipeline.priority = 2;
@@ -127,14 +125,26 @@ test('PipelineBaseService.getById returns found pipelines and rejects missing on
   await assert.rejects(() => PipelineBaseService.getById('pipeline-2'), /Конвеєр не знайдено/);
 });
 
-test('PipelineBaseService.updatePipelineProgress updates progress and optional history', async (t) => {
-  const updateCalls: any[] = [];
-  const pipeline = { _id: new Types.ObjectId(), progress: 55 };
+test('PipelineBaseService.updatePipelineProgress replaces the workflow progress of the current execution', async (t) => {
+  const progressCalls: any[] = [];
+  const pipelineCalls: any[] = [];
+  const pipeline = { _id: new Types.ObjectId() };
 
-  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (...args: any[]) => {
-    updateCalls.push(args);
-    return createLeanResult({ acknowledged: true });
-  });
+  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (async (
+    ...args: any[]
+  ) => {
+    pipelineCalls.push(args);
+    return { matchedCount: 1 };
+  }) as any);
+  stub(
+    t,
+    (PipelineBaseService as any).workflowManager as Record<string, unknown>,
+    'updateProgress',
+    async (input: any) => {
+      progressCalls.push(input);
+      return true;
+    }
+  );
   stub(
     t,
     PipelineBaseService as unknown as Record<string, unknown>,
@@ -146,90 +156,65 @@ test('PipelineBaseService.updatePipelineProgress updates progress and optional h
     pipelineId: 'pipeline-1',
     executionId: '2',
     progress: 55,
-    message: 'Halfway',
-    status: PipelineStatus.running,
-  } as any);
+    message: '  Halfway  ',
+  });
 
   assert.equal(result, pipeline);
-  // Only the execution that sent the progress is updated.
-  assert.deepEqual(updateCalls[0][0], { _id: 'pipeline-1', executionId: 2 });
-  assert.equal(updateCalls[0][1].$set.progress, 55);
-  assert.equal(updateCalls[0][1].$push.history.message, 'Halfway');
-  assert.equal(updateCalls[0][1].$push.history.status, PipelineStatus.running);
+  // Only the running execution that sent it is updated, and only its progress.
+  assert.deepEqual(progressCalls, [
+    {
+      type: WorkflowType.PIPELINE,
+      instanceId: 'pipeline-1',
+      progress: 55,
+      expected: { executionId: 2, status: PipelineStatus.running },
+    },
+  ]);
+  // The message is the current step, not a status change: no history entry anywhere.
+  assert.deepEqual(pipelineCalls, [
+    [
+      { _id: 'pipeline-1', executionId: 2, stoppedExecutionId: { $ne: 2 } },
+      { $set: { statusMessage: 'Halfway' } },
+    ],
+  ]);
 });
 
-test('PipelineBaseService.updatePipelineProgress stores the run status with a message-only update', async (t) => {
-  const updateCalls: any[] = [];
-  const workflowQueries: any[] = [];
+test('PipelineBaseService.updatePipelineProgress writes only what the report carries', async (t) => {
+  const progressCalls: any[] = [];
+  const pipelineCalls: any[] = [];
 
-  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (...args: any[]) => {
-    updateCalls.push(args);
-    return createLeanResult({ acknowledged: true });
-  });
-  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOne', (query: any) => {
-    workflowQueries.push(query);
-    return { sort: () => createLeanResult({ status: PipelineStatus.running }) };
-  });
-  stub(t, PipelineBaseService as unknown as Record<string, unknown>, 'getById', async () => ({
-    _id: 'pipeline-1',
-  }));
+  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (async (
+    ...args: any[]
+  ) => {
+    pipelineCalls.push(args);
+    return { matchedCount: 1 };
+  }) as any);
+  stub(
+    t,
+    (PipelineBaseService as any).workflowManager as Record<string, unknown>,
+    'updateProgress',
+    async (input: any) => {
+      progressCalls.push(input);
+      return true;
+    }
+  );
+  stub(t, PipelineBaseService as unknown as Record<string, unknown>, 'getById', async () => ({}));
 
-  // aws-jobs sends only a message: UpdatePipelineProgressInput has no status field.
   await PipelineBaseService.updatePipelineProgress({
     pipelineId: 'pipeline-1',
     executionId: '3',
-    progress: 3,
     message: 'Зчитування файлу ЕЕГ',
   });
-
-  assert.deepEqual(workflowQueries, [{ instanceId: 'pipeline-1', type: WorkflowType.PIPELINE }]);
-  assert.equal(updateCalls[0][1].$push.history.message, 'Зчитування файлу ЕЕГ');
-  assert.equal(updateCalls[0][1].$push.history.status, PipelineStatus.running);
-});
-
-test('PipelineBaseService.updatePipelineProgress reads no status for a progress-only update', async (t) => {
-  const updateCalls: any[] = [];
-  let workflowReads = 0;
-
-  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (...args: any[]) => {
-    updateCalls.push(args);
-    return createLeanResult({ acknowledged: true });
-  });
-  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOne', () => {
-    workflowReads += 1;
-    return { sort: () => createLeanResult({ status: PipelineStatus.running }) };
-  });
-  stub(t, PipelineBaseService as unknown as Record<string, unknown>, 'getById', async () => ({
-    _id: 'pipeline-1',
-  }));
+  assert.equal(progressCalls.length, 0);
+  assert.equal(pipelineCalls.length, 1);
 
   await PipelineBaseService.updatePipelineProgress({
     pipelineId: 'pipeline-1',
     executionId: '3',
-    progress: 40,
+    progress: 0,
   });
-
-  assert.equal(workflowReads, 0);
-  assert.deepEqual(updateCalls[0][1], { $set: { progress: 40 } });
-});
-
-test('PipelineBaseService.updatePipelineProgress skips history when message and status are absent', async (t) => {
-  const updateCalls: any[] = [];
-
-  stub(t, PipelineModel as unknown as Record<string, unknown>, 'updateOne', (...args: any[]) => {
-    updateCalls.push(args);
-    return createLeanResult({ acknowledged: true });
-  });
-  stub(t, PipelineBaseService as unknown as Record<string, unknown>, 'getById', async () => ({
-    _id: 'pipeline-1',
-  }));
-
-  await PipelineBaseService.updatePipelineProgress({
-    pipelineId: 'pipeline-1',
-    executionId: '1',
-  } as any);
-
-  assert.deepEqual(updateCalls[0][1], { $set: {} });
+  assert.equal(progressCalls.length, 1);
+  assert.equal(progressCalls[0].progress, 0);
+  assert.equal(pipelineCalls.length, 1);
 });
 
 test('PipelineBaseService.updatePipelineProgress requires a valid executionId', async (t) => {
@@ -420,26 +405,43 @@ test('PipelineResolver delegates status, queries and mutations', async (t) => {
   assert.deepEqual(workflowCalls[0], [{ instanceId: pipeline._id, type: 'PIPELINE' }]);
 });
 
-test('PipelineResolver.status keeps the run list working for a re-run without a workflow', async (t) => {
+test('PipelineResolver reads status, progress and history from the workflow, once per pipeline', async (t) => {
   const resolver = new PipelineResolver();
-  const ensured: unknown[] = [];
-  stub(t, WorkflowModel as unknown as Record<string, unknown>, 'findOne', () => ({
-    sort: () => createLeanResult(null),
-  }));
-  stub(t, resolver as unknown as Record<string, unknown>, 'pipelineManager', {
-    ensureRerunWorkflow: async (runId: unknown) => {
-      ensured.push(runId);
-    },
-  } as any);
-  const rerun = { _id: new Types.ObjectId(), rerunOf: new Types.ObjectId() };
-  const other = { _id: new Types.ObjectId() };
+  const reads: unknown[] = [];
+  const createdAt = new Date();
+  stub(
+    t,
+    (resolver as any).workflowManager as Record<string, unknown>,
+    'getWorkflow',
+    async (query: any) => {
+      reads.push(query);
+      return {
+        status: PipelineStatus.running,
+        progress: 42,
+        admissionId: 'admission-1',
+        history: [
+          {
+            previousStatus: PipelineStatus.idle,
+            nextStatus: PipelineStatus.queued,
+            message: 'Q',
+            createdAt,
+          },
+          // An entry without a message gets the default text of its status.
+          { previousStatus: PipelineStatus.queued, nextStatus: PipelineStatus.running, createdAt },
+        ],
+      };
+    }
+  );
+  const pipeline = { _id: new Types.ObjectId() } as any;
 
-  // The interrupted re-run reads as idle and gets its workflow, so it can be queued again.
-  assert.equal(await resolver.status(rerun as any), PipelineStatus.idle);
-  assert.deepEqual(ensured, [rerun._id]);
-  // Any other run without a workflow reads as idle too, without writing anything.
-  assert.equal(await resolver.status(other as any), PipelineStatus.idle);
-  assert.equal(ensured.length, 1);
+  assert.equal(await resolver.status(pipeline), PipelineStatus.running);
+  assert.equal(await resolver.progress(pipeline), 42);
+  assert.equal(await resolver.admissionId(pipeline), 'admission-1');
+  assert.deepEqual(await resolver.history(pipeline), [
+    { message: 'Q', status: PipelineStatus.queued, createdAt },
+    { message: 'Початок обчислення', status: PipelineStatus.running, createdAt },
+  ]);
+  assert.deepEqual(reads, [{ instanceId: pipeline._id, type: WorkflowType.PIPELINE }]);
 });
 
 test('PipelineResolver.changePipelineStatus makes the experiment ready before queueing an idle run', async (t) => {

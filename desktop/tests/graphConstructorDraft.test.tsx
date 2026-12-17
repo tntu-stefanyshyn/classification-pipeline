@@ -334,3 +334,38 @@ test('the constructor changes only the draft and writes it after "Save graph" an
   assert.equal(page.graphIds(tree).length, 4);
   assert.equal(page.button(tree, m.saveGraph).props.disabled, true);
 });
+
+test('the constructor deletes a branch only after confirmation and refuses one that would leave the parent unfinished', (t) => {
+  const page = setupConstructor(t);
+  const { getMessages } = loadFreshModule<typeof import('../src/i18n')>(
+    path.resolve(__dirname, '../src/i18n')
+  );
+  const m = getMessages('uk').graph.constructor;
+
+  // svm is the only child of normalize: the confirmed delete is refused with the reason.
+  let tree = page.render();
+  page.flowNode(tree, 'svm').data.onDelete('svm');
+  tree = page.render();
+  assert.deepEqual(page.graphIds(tree), ['normalize', 'svm'], 'opening the dialog deletes nothing');
+  page.button(tree, m.delete).props.onClick();
+  tree = page.render();
+  assert.deepEqual(page.graphIds(tree), ['normalize', 'svm']);
+  assert.ok(
+    page
+      .alerts(tree)
+      .includes(`error: ${m.draftErrors.parentBecomesUnclassifiedLeaf('Normalize')}`),
+    'the dialog stays open with the reason'
+  );
+  assert.equal(page.button(tree, m.saveGraph).props.disabled, true, 'the draft is unchanged');
+  page.button(tree, m.cancel).props.onClick();
+
+  // Deleting the branch from the shared input removes the node with every descendant.
+  tree = page.render();
+  page.flowNode(tree, 'normalize').data.onDelete('normalize');
+  tree = page.render();
+  page.button(tree, m.delete).props.onClick();
+  tree = page.render();
+  assert.deepEqual(page.graphIds(tree), []);
+  assert.deepEqual(page.alerts(tree), [`info: ${m.nodesRemoved(2)}`]);
+  assert.equal(page.updateCalls.length, 0, 'deleting does not write the graph');
+});

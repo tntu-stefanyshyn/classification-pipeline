@@ -164,6 +164,70 @@ test('removeDraftNode removes the node with its whole branch and selects the par
   }
 });
 
+test('removeDraftNode removes a whole multi-level branch and keeps the other branches', () => {
+  // normalize → { ica → pca → { lda → svm, rf }, knn }, and a second root branch csp → lr
+  const draft = [
+    node('normalize', ClassificationStage.PREPROCESSING),
+    node('ica', ClassificationStage.PREPROCESSING, 'normalize'),
+    node('pca', ClassificationStage.FEATURE_EXTRACTION, 'ica'),
+    node('lda', ClassificationStage.DIMENSIONALITY_REDUCTION, 'pca'),
+    node('svm', ClassificationStage.CLASSIFICATION, 'lda'),
+    node('rf', ClassificationStage.CLASSIFICATION, 'pca'),
+    node('knn', ClassificationStage.CLASSIFICATION, 'normalize'),
+    node('csp', ClassificationStage.FEATURE_EXTRACTION),
+    node('lr', ClassificationStage.CLASSIFICATION, 'csp'),
+  ];
+  const snapshot = structuredClone(draft);
+
+  const result = removeDraftNode(draft, 'ica');
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.deepEqual([...result.removedIds].sort(), ['ica', 'lda', 'pca', 'rf', 'svm']);
+  assert.deepEqual(
+    result.nodes.map((item) => item._id),
+    ['normalize', 'knn', 'csp', 'lr']
+  );
+  assert.equal(result.nextActiveId, 'normalize');
+  assert.deepEqual(draft, snapshot, 'the given draft is not changed');
+  assert.equal(validateGraphForSave(result.nodes).ok, true, 'every remaining branch is complete');
+
+  // A branch that starts at the shared EEG input has no parent node to check.
+  const rootBranch = removeDraftNode(draft, 'csp');
+  assert.equal(rootBranch.ok, true);
+  if (rootBranch.ok) {
+    assert.deepEqual([...rootBranch.removedIds].sort(), ['csp', 'lr']);
+    assert.equal(rootBranch.nodes.length, 7);
+    assert.equal(rootBranch.nextActiveId, null);
+  }
+});
+
+test('removeDraftNode refuses a removal that would leave the parent a leaf without classification', () => {
+  // normalize → pca → svm, and normalize → knn
+  const draft = [
+    node('normalize', ClassificationStage.PREPROCESSING),
+    node('pca', ClassificationStage.FEATURE_EXTRACTION, 'normalize'),
+    node('svm', ClassificationStage.CLASSIFICATION, 'pca'),
+    node('knn', ClassificationStage.CLASSIFICATION, 'normalize'),
+  ];
+  const snapshot = structuredClone(draft);
+
+  // svm is the only child of pca: pca would become a leaf without classification.
+  const result = removeDraftNode(draft, 'svm', { locale: 'uk' });
+  assert.equal(result.ok, false);
+  if (!result.ok) {
+    assert.equal(result.error.code, 'parentBecomesUnclassifiedLeaf');
+    assert.deepEqual(result.error.nodeIds, ['pca']);
+    assert.ok(result.error.message.includes('pca'), 'the message names the parent');
+    assert.ok(result.error.message.includes('класифікації'));
+  }
+  assert.deepEqual(draft, snapshot, 'the draft is unchanged');
+
+  // With a sibling left the parent keeps a child, so the removal is allowed.
+  const sibling = removeDraftNode(draft, 'knn');
+  assert.equal(sibling.ok, true);
+  if (sibling.ok) assert.deepEqual(sibling.removedIds, ['knn']);
+});
+
 test('removeDraftNode refuses a node that is not in the draft', () => {
   const draft = baseGraph();
   const result = removeDraftNode(draft, 'missing');

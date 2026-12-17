@@ -24,6 +24,7 @@ export type DraftErrorCode =
   | 'classificationWithChildren'
   | 'stageAfterChildren'
   | 'leafWithoutClassification'
+  | 'parentBecomesUnclassifiedLeaf'
   | 'selfParent'
   | 'cycle';
 
@@ -195,7 +196,11 @@ export const updateDraftNode = (
 
 /**
  * Removes a node and its whole branch (every descendant): a child cannot stay without its
- * parent. nextActiveId is the parent of the removed node, the node to select afterwards.
+ * parent. Other branches stay. The removal is refused when the node's parent would be left
+ * without children while it is not a classification node, because that branch would then end
+ * without a classification. A node directly under the shared EEG input has no parent node and
+ * can always be removed. nextActiveId is the parent of the removed node, the node to select
+ * afterwards.
  */
 export const removeDraftNode = (
   nodes: FlatGraphNode[],
@@ -207,6 +212,19 @@ export const removeDraftNode = (
 
   const target = nodes.find((item) => item._id === nodeId);
   if (!target) return fail('nodeNotFound', messages.nodeNotFound, [nodeId]);
+
+  const parent = target.parentId ? nodes.find((item) => item._id === target.parentId) : undefined;
+  if (
+    parent &&
+    parent.stage !== ClassificationStage.CLASSIFICATION &&
+    !nodes.some((item) => item.parentId === parent._id && item._id !== target._id)
+  ) {
+    return fail(
+      'parentBecomesUnclassifiedLeaf',
+      messages.parentBecomesUnclassifiedLeaf(nodeName(parent, parent._id)),
+      [parent._id]
+    );
+  }
 
   const removed = collectDescendantIds(nodes, nodeId);
   return {

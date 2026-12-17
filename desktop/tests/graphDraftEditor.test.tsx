@@ -118,6 +118,26 @@ test('GraphDraftEditor refuses an inadmissible change, keeps the draft and gives
   assert.deepEqual(ids(), ['normalize', 'svm']);
 });
 
+test('GraphDraftEditor refuses a removal that would leave the parent without classification', () => {
+  const { draft, ids, persistCalls } = setup();
+
+  // svm is the only child of normalize.
+  const refused = draft().removeNode('svm');
+  assert.equal(refused.ok, false);
+  if (!refused.ok) assert.equal(refused.error.code, 'parentBecomesUnclassifiedLeaf');
+  assert.equal(draft().draftError, messages.draftErrors.parentBecomesUnclassifiedLeaf('normalize'));
+  assert.deepEqual(ids(), ['normalize', 'svm']);
+  assert.equal(draft().hasUnsavedChanges, false);
+  assert.equal(persistCalls.length, 0);
+
+  // Removing the whole branch from the parent is allowed.
+  const removed = draft().removeNode('normalize');
+  assert.equal(removed.ok, true);
+  assert.deepEqual(ids(), []);
+  assert.equal(draft().draftError, null);
+  assert.equal(persistCalls.length, 0);
+});
+
 test('GraphDraftEditor saves only after the leaf check and the construction rules pass', async () => {
   const { draft, persistCalls, pending } = setup();
 

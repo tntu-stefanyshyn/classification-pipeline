@@ -236,6 +236,8 @@ const en = {
         stageAfterChildren: "A node's stage cannot be later than the stage of its child nodes.",
         leafWithoutClassification: (nodes: string) =>
           `Every leaf node must be a classification node. Without classification: ${nodes}.`,
+        parentBecomesUnclassifiedLeaf: (node: string) =>
+          `The node cannot be deleted: its parent node "${node}" would become a leaf without classification. Add another branch that ends with a classification to it, or delete the branch from the parent node.`,
         selfParent: (node: string) => `A node cannot be its own parent: ${node}.`,
         cycle: (nodes: string) => `The graph cannot contain cycles: ${nodes}.`,
       },

@@ -63,6 +63,8 @@ export class ExperimentReportService {
               hyperOptimizationMinutesPerPipeline:
                 graph.settings.hyperOptimizationMinutesPerPipeline,
               predictDataPercent: graph.settings.predictDataPercent,
+              windowSamples: graph.settings.windowSamples,
+              windowGapSamples: graph.settings.windowGapSamples,
             }
           : undefined,
         computationMode: graph.computationMode ?? undefined,

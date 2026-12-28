@@ -110,6 +110,11 @@ The backend checks the nodes before it saves them and rejects the whole list on 
 | `folds`                               | Int!                     | Cross-validation folds, 1 to 20 (default 5).                        |
 | `hyperOptimizationMinutesPerPipeline` | Int                      | Optimization budget per pipeline, at least 1 (default 30).          |
 | `predictDataPercent`                  | Int                      | Share of the data used for prediction, 1 to 99 (default 20).        |
+| `windowSamples`                       | Int                      | Window length for CSV files without epochs, at least 2.             |
+| `windowGapSamples`                    | Int                      | Gap between training and test blocks, at least 1.                   |
+| `samplingRateHz`                      | Float                    | Sampling rate; required for ASR on windows.                         |
+
+The last three are optional and are removed when they are not sent. See [CSV files without epochs](../../../aws-jobs/README.md#csv-files-without-epochs).
 
 Errors include `Metric weight "<name>" must be between 0 and 1.`, `Сума ваг метрик має дорівнювати 1.` ("The metric weights must sum to 1."), `Потрібно обрати хоча б один тип обчислень.` ("Choose at least one computation type."), the fold and percentage limits, `Graph settings are required.` and `Graph metrics are required.` when the settings or their `metrics` are missing.
 

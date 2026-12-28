@@ -5,7 +5,7 @@ export const CLASSIFICATION_TECHNOLOGIES: Record<ClassificationStage, readonly s
   [ClassificationStage.DATA_ENHANCEMENT]: ['приглушення короткочасних артефактів'],
   [ClassificationStage.FEATURE_EXTRACTION]: ['ICA'],
   [ClassificationStage.DIMENSIONALITY_REDUCTION]: ['PCA'],
-  [ClassificationStage.CLASSIFICATION]: ['SVM', 'CNN'],
+  [ClassificationStage.CLASSIFICATION]: ['SVM', 'CNN', 'MLP'],
 };
 
 export const getDefaultTechnology = (stage: ClassificationStage): string => {

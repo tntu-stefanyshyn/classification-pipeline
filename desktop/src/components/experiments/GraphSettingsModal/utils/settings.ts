@@ -41,7 +41,13 @@ export const buildSettingsDraft = (
     settings.predictDataPercent <= 99
       ? settings.predictDataPercent
       : DEFAULT_PREDICT_DATA_PERCENT,
+  windowSamples: settings?.windowSamples ?? null,
+  windowGapSamples: settings?.windowGapSamples ?? null,
+  samplingRateHz: settings?.samplingRateHz ?? null,
 });
+
+export const parseOptionalNumber = (value: string): number | null =>
+  value.trim() === '' ? null : Number(value);
 
 export const normalizeMetricInput = (value: string, fallback: string): string => {
   const normalized = value.replace(',', '.');
@@ -112,6 +118,17 @@ export const validateGraphSettings = (
     errors.push(validation.predictPercent);
   }
 
+  const { windowSamples, windowGapSamples, samplingRateHz } = settingsDraft;
+  if (windowSamples != null && (!Number.isInteger(windowSamples) || windowSamples < 2)) {
+    errors.push(validation.windowSamples);
+  }
+  if (windowGapSamples != null && (!Number.isInteger(windowGapSamples) || windowGapSamples < 1)) {
+    errors.push(validation.windowGapSamples);
+  }
+  if (samplingRateHz != null && !(Number.isFinite(samplingRateHz) && samplingRateHz > 0)) {
+    errors.push(validation.samplingRateHz);
+  }
+
   const normalizedMetrics: Record<MetricKey, number> = {
     accuracy: parsedMetrics.accuracy / 100,
     f1: parsedMetrics.f1 / 100,
@@ -131,6 +148,9 @@ export const validateGraphSettings = (
             folds: settingsDraft.folds,
             hyperOptimizationMinutesPerPipeline: settingsDraft.hyperOptimizationMinutesPerPipeline,
             predictDataPercent: settingsDraft.predictDataPercent,
+            ...(windowSamples != null ? { windowSamples } : {}),
+            ...(windowGapSamples != null ? { windowGapSamples } : {}),
+            ...(samplingRateHz != null ? { samplingRateHz } : {}),
           }
         : null,
   };

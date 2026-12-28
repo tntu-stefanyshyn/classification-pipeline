@@ -72,7 +72,7 @@ class ComputeHandlerTests(unittest.TestCase):
             },
         )
 
-    def test_build_classifier_normalizes_svm_and_cnn_settings(self):
+    def test_build_classifier_normalizes_svm_and_mlp_settings(self):
         module = load_compute_handler()
 
         svm = module._build_classifier(
@@ -90,8 +90,8 @@ class ComputeHandlerTests(unittest.TestCase):
                 "class_weight": "balanced",
             },
         )
-        cnn = module._build_classifier(
-            "cnn",
+        mlp = module._build_classifier(
+            "MLP",
             {
                 "epochs": "20",
                 "batch_size": "16",
@@ -117,7 +117,7 @@ class ComputeHandlerTests(unittest.TestCase):
             },
         )
         self.assertEqual(
-            cnn.kwargs,
+            mlp.kwargs,
             {
                 "hidden_layer_sizes": (128, 64),
                 "max_iter": 20,
@@ -248,6 +248,7 @@ class ComputeHandlerTests(unittest.TestCase):
             "svc-token",
             preprocessing_nodes=path[:1],
             progress_offset=50.0,
+            classifier_identity={},
         )
         self.assertEqual(
             result,

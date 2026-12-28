@@ -120,6 +120,17 @@ type ComputationResultPayload {
   """
   channelNames: [String!]!
 
+  """
+  Class of the classifier that was actually trained. Empty for runs saved before it was recorded.
+  """
+  classifierClass: String
+
+  """Library that implements the classifier."""
+  classifierLibrary: String
+
+  """Version of the classifier library."""
+  classifierLibraryVersion: String
+
   """Number of cross-validation folds that were completed."""
   completedFoldCount: Int
 
@@ -184,6 +195,17 @@ input ComputationResultPayloadInput {
   The class labels found in the dataset, in the order used by the confusion matrices.
   """
   channelNames: [String!]!
+
+  """
+  Class of the classifier that was actually trained. Empty for runs saved before it was recorded.
+  """
+  classifierClass: String
+
+  """Library that implements the classifier."""
+  classifierLibrary: String
+
+  """Version of the classifier library."""
+  classifierLibraryVersion: String
 
   """Number of cross-validation folds that were completed."""
   completedFoldCount: Int
@@ -555,6 +577,21 @@ type GraphStructureSettings {
 
   """Queues the experiment may run in; at least one."""
   queues: [ComputationQueue!]!
+
+  """
+  Sampling rate in Hz of a CSV file without epochs. Required for paths with ASR on windows.
+  """
+  samplingRateHz: Float
+
+  """
+  Samples left out between the training and prediction blocks of a recording, at least 1. Defaults to the window length.
+  """
+  windowGapSamples: Int
+
+  """
+  Window length in samples for CSV files without epochs, at least 2. When set, every path classifies windows from blocks separated in time. When empty, only CNN paths do, with 500 samples.
+  """
+  windowSamples: Int
 }
 
 """Computation settings of a graph."""
@@ -573,6 +610,21 @@ input GraphStructureSettingsInput {
 
   """Queues the experiment may run in; at least one."""
   queues: [ComputationQueue!]!
+
+  """
+  Sampling rate in Hz of a CSV file without epochs. Required for paths with ASR on windows.
+  """
+  samplingRateHz: Float
+
+  """
+  Samples left out between the training and prediction blocks of a recording, at least 1. Defaults to the window length.
+  """
+  windowGapSamples: Int
+
+  """
+  Window length in samples for CSV files without epochs, at least 2. When set, every path classifies windows from blocks separated in time. When empty, only CNN paths do, with 500 samples.
+  """
+  windowSamples: Int
 }
 
 """Credentials for `login`."""

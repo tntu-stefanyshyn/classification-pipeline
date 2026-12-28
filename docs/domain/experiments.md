@@ -126,7 +126,7 @@ A run (pipeline) can be stopped or paused, queued again and claimed by a new exe
 - The metrics `accuracy`, `f1`, `rocAuc` and `ntps` are stored in the range 0..1.
 - The UI takes the weights as percentages (0-100); the sum must be 100% (1 in the data).
 - The computation types are a multi-select (local and cloud). A run cannot start without a selection.
-- Limits checked by the backend (`GraphManager.normalizeGraphSettings`): `folds` is an integer from 1 to 20 (default 5), `hyperOptimizationMinutesPerPipeline` is at least 1 (default 30), `predictDataPercent` is an integer from 1 to 99 (default 20), and the queues are unique with at least one selected.
+- Limits checked by the backend (`GraphManager.normalizeGraphSettings`): `folds` is an integer from 1 to 20 (default 5), `hyperOptimizationMinutesPerPipeline` is at least 1 (default 30), `predictDataPercent` is an integer from 1 to 99 (default 20), and the queues are unique with at least one selected. The optional `windowSamples` (at least 2), `windowGapSamples` (at least 1) and `samplingRateHz` (above 0) apply to CSV files without epochs.
 
 ## Running computations (`ExperimentDetailsPage`)
 

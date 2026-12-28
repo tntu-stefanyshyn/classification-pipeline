@@ -147,6 +147,7 @@ test('experiment classes, helpers and model metadata are available', () => {
   assert.equal(CLASSIFICATION_TECHNOLOGIES[ClassificationStage.CLASSIFICATION][0], 'SVM');
   assert.equal(getDefaultTechnology(ClassificationStage.CLASSIFICATION), 'SVM');
   assert.equal(isTechnologyAllowed(ClassificationStage.CLASSIFICATION, 'CNN'), true);
+  assert.equal(isTechnologyAllowed(ClassificationStage.CLASSIFICATION, 'MLP'), true);
   assert.equal(isTechnologyAllowed(ClassificationStage.CLASSIFICATION, 'KNN'), false);
   assert.ok(EXPERIMENT_STATUS_VALUES.includes(ExperimentStatus.completed));
   assert.equal(ExperimentModel.modelName, 'Experiment');

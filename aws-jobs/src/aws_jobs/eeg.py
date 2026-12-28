@@ -158,8 +158,27 @@ def csp_component_power(train, validation, log):
                                            "parameters": parameters}
 
 
-def apply_asr(epochs, calibration, channels, sampling_rate, settings):
+def clean_samples(signal, sampling_rate, settings):
+    """Mark samples of a channels x samples training signal that ASRpy considers clean."""
+    from asrpy.asr import ASR, clean_windows
+
+    defaults = ASR(sfreq=sampling_rate, win_len=float(settings.get("window_ms", "500")) / 1000)
+    _, mask = clean_windows(
+        signal, sfreq=sampling_rate, win_len=defaults.win_len, win_overlap=defaults.win_overlap,
+        max_bad_chans=defaults.max_bad_chans, min_clean_fraction=defaults.min_clean_fraction,
+        max_dropout_fraction=defaults.max_dropout_fraction,
+    )
+    return mask[0]
+
+
+def apply_asr(epochs, calibration, channels, sampling_rate, settings, clean_mask=None):
+    """Calibrate ASR on training data and reconstruct ``epochs``.
+
+    With ``clean_mask`` the marked calibration samples are used as they are. Otherwise
+    ASRpy selects clean windows of the calibration signal itself.
+    """
     from asrpy import ASR
+    from asrpy.asr import asr_calibrate
     from mne import create_info
     from mne.io import RawArray
 
@@ -173,6 +192,8 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
             f"ASR input has {epochs.shape[1]} channels/components, its calibration signal "
             f"has {calibration.shape[0]} and {len(channels)} names were given"
         )
+    if clean_mask is not None:
+        calibration = calibration[:, clean_mask]
     if len(set(channels)) != len(channels):
         raise ValueError("ASR channel/component names must be unique")
     cutoff = float(settings.get("cutoff", "20"))
@@ -184,7 +205,11 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
     if not np.isfinite(win_len) or round(sampling_rate * win_len) < 2:
         raise ValueError("ASR window_ms must span at least two samples")
     if calibration.shape[1] < max(5 * sampling_rate, 10 * win_len * sampling_rate):
-        raise ValueError("ASR requires a marked training epoch of at least 5 seconds and 10 windows")
+        raise ValueError(
+            "ASR requires a marked training epoch of at least 5 seconds and 10 windows"
+            if clean_mask is None else
+            "ASR found less than 5 seconds or 10 windows of clean signal in the training windows"
+        )
     if epochs.shape[-1] < max(win_len * sampling_rate, 0.25 * sampling_rate, 33):
         raise ValueError("EEG epoch is too short for the ASR processing window")
 
@@ -193,11 +218,25 @@ def apply_asr(epochs, calibration, channels, sampling_rate, settings):
     if np.linalg.matrix_rank(calibration) < len(channels):
         raise ValueError("ASR calibration channels/components must have full rank")
     try:
-        asr.fit(RawArray(calibration, info, verbose=False))
+        if clean_mask is None:
+            asr.fit(RawArray(calibration, info, verbose=False))
+        else:
+            # ASR.fit would repeat the selection. CSP components concentrate the power of
+            # single classes, so there it would reject almost the whole signal.
+            asr.M, asr.T = asr_calibrate(
+                calibration, sfreq=asr.sfreq, cutoff=asr.cutoff, blocksize=asr.blocksize,
+                win_len=asr.win_len, win_overlap=asr.win_overlap,
+                max_dropout_fraction=asr.max_dropout_fraction,
+                min_clean_fraction=asr.min_clean_fraction, ab=(asr.A, asr.B), method=asr.method,
+            )
+            asr._fitted = True
     except (IndexError, ValueError, np.linalg.LinAlgError) as exc:
         raise ValueError(
             "ASR calibration failed on the marked clean training epoch "
             f"({type(exc).__name__}: {exc}); mark a longer or cleaner asr_clean epoch"
+            if clean_mask is None else
+            "ASR calibration failed on the clean part of the training windows "
+            f"({type(exc).__name__}: {exc})"
         ) from exc
     if not np.isfinite(asr.M).all() or not np.isfinite(asr.T).all():
         raise ValueError("ASR calibration produced non-finite matrices")

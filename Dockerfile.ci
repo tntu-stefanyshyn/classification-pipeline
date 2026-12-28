@@ -18,7 +18,9 @@ ENV PATH="/opt/test-venv/bin:${PATH}" \
 
 WORKDIR /app
 COPY . .
-RUN python3 -m pip install --no-cache-dir -e './aws-jobs[dev]' \
+# CPU build of PyTorch first: the default PyPI wheel adds several GB of CUDA libraries.
+RUN python3 -m pip install --no-cache-dir torch==2.16.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu \
+    && python3 -m pip install --no-cache-dir -e './aws-jobs[dev]' \
     && npm ci --no-audit --no-fund
 
 # MongoDB starts whatever command the container runs, because CI replaces CMD.

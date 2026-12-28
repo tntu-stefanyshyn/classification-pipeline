@@ -579,6 +579,36 @@ test('Graph settings helpers and modal normalize, validate, and save settings', 
   ]);
 });
 
+test('Graph settings keep window settings only when they are filled in', () => {
+  const helpers = loadFreshModule<
+    typeof import('../src/components/experiments/GraphSettingsModal/utils/settings')
+  >(path.resolve(__dirname, '../src/components/experiments/GraphSettingsModal/utils/settings'));
+  const settings = {
+    metrics: { accuracy: 0.4, f1: 0.2, rocAuc: 0.2, ntps: 0.2 },
+    queues: ['local'],
+    folds: 2,
+    hyperOptimizationMinutesPerPipeline: 20,
+    predictDataPercent: 20,
+    windowSamples: 500,
+    samplingRateHz: 500,
+  } as any;
+  const draft = helpers.buildSettingsDraft(settings);
+  const { normalized } = helpers.validateGraphSettings(draft);
+
+  assert.equal(normalized?.windowSamples, 500);
+  assert.equal(normalized?.samplingRateHz, 500);
+  assert.equal('windowGapSamples' in normalized!, false);
+  assert.equal(helpers.parseOptionalNumber(' '), null);
+  assert.equal(helpers.parseOptionalNumber('250'), 250);
+  const invalid = helpers.validateGraphSettings({
+    ...draft,
+    windowSamples: 1,
+    windowGapSamples: 0,
+    samplingRateHz: 0,
+  });
+  assert.equal(invalid.errors.length, 3);
+});
+
 test('Graph settings modal becomes read-only when experiment is locked', (t) => {
   const helpers = loadFreshModule<
     typeof import('../src/components/experiments/GraphSettingsModal/utils/settings')

@@ -275,6 +275,37 @@ const TECHNOLOGY_SEEDS = [
       },
     ],
   },
+  {
+    name: 'MLP',
+    stage: ClassificationStage.CLASSIFICATION,
+    settings: [
+      {
+        key: 'epochs',
+        label: 'Number of epochs / Кількість епох',
+        type: TechnologySettingType.NUMBER,
+        defaultValue: '30',
+      },
+      {
+        key: 'batch_size',
+        label: 'Batch size / Розмір батчу',
+        type: TechnologySettingType.NUMBER,
+        defaultValue: '32',
+      },
+      {
+        key: 'learning_rate',
+        label: 'Learning rate / Швидкість навчання',
+        type: TechnologySettingType.NUMBER,
+        defaultValue: '0.001',
+      },
+      {
+        key: 'optimizer',
+        label: 'Optimizer / Оптимізатор',
+        type: TechnologySettingType.SELECT,
+        defaultValue: 'adam',
+        options: ['adam', 'sgd'],
+      },
+    ],
+  },
 ] satisfies Omit<Technology, '_id'>[];
 
 export const technologiesSeeder: Seeder = {

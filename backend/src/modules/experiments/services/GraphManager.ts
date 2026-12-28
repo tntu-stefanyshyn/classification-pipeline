@@ -362,13 +362,36 @@ export class GraphManager {
       throw new Error('Відсоток даних для предікту має бути цілим числом від 1 до 99.');
     }
 
+    const windowSamples = this.normalizeOptionalNumber(settings.windowSamples);
+    if (windowSamples !== undefined && (!Number.isInteger(windowSamples) || windowSamples < 2)) {
+      throw new Error('Довжина вікна має бути цілим числом відліків, не меншим за 2.');
+    }
+    const windowGapSamples = this.normalizeOptionalNumber(settings.windowGapSamples);
+    if (
+      windowGapSamples !== undefined &&
+      (!Number.isInteger(windowGapSamples) || windowGapSamples < 1)
+    ) {
+      throw new Error('Проміжок між блоками має бути цілим числом відліків, більшим за 0.');
+    }
+    const samplingRateHz = this.normalizeOptionalNumber(settings.samplingRateHz);
+    if (samplingRateHz !== undefined && !(Number.isFinite(samplingRateHz) && samplingRateHz > 0)) {
+      throw new Error('Частота дискретизації має бути числом, більшим за 0.');
+    }
+
     return {
       metrics: { accuracy, f1, rocAuc, ntps },
       queues: uniqueQueues,
       folds,
       hyperOptimizationMinutesPerPipeline,
       predictDataPercent,
+      ...(windowSamples !== undefined ? { windowSamples } : {}),
+      ...(windowGapSamples !== undefined ? { windowGapSamples } : {}),
+      ...(samplingRateHz !== undefined ? { samplingRateHz } : {}),
     };
+  }
+
+  private normalizeOptionalNumber(value: number | null | undefined): number | undefined {
+    return value === null || value === undefined ? undefined : Number(value);
   }
 
   /**

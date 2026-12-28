@@ -50,6 +50,9 @@ query Experiment($_id: ID!) {
         folds
         hyperOptimizationMinutesPerPipeline
         predictDataPercent
+        windowSamples
+        windowGapSamples
+        samplingRateHz
       }
       nodes {
         _id

@@ -20,6 +20,8 @@ type GraphReportInput = {
       folds?: number;
       hyperOptimizationMinutesPerPipeline?: number;
       predictDataPercent?: number;
+      windowSamples?: number;
+      windowGapSamples?: number;
     } | null;
     computationMode?: string | null;
   } | null;
@@ -44,6 +46,9 @@ type GraphReportInput = {
       confusionMatrix?: number[][];
       confusionMatrixes?: number[][][];
       channelNames?: string[];
+      classifierClass?: string;
+      classifierLibrary?: string;
+      classifierLibraryVersion?: string;
     } | null;
     optimizationScores?: number[] | null;
     machineInfo?: {
@@ -150,6 +155,18 @@ const formatPercent = (value: number | null | undefined, digits = 2) => {
     .replace(/(\.\d*[1-9])0+$/, '$1');
   return `${fixed}%`;
 };
+
+const formatClassifier = (result: {
+  classifierClass?: string;
+  classifierLibrary?: string;
+  classifierLibraryVersion?: string;
+}): string =>
+  [
+    result.classifierClass,
+    [result.classifierLibrary, result.classifierLibraryVersion].filter(Boolean).join(' '),
+  ]
+    .filter(Boolean)
+    .join(', ');
 
 const formatQueue = (queue?: string | null) => {
   if (!queue) return '—';
@@ -698,6 +715,11 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
                 <tr><th>Черга</th><td>${escapeHtml(formatQueue(pipeline.queue))}</td></tr>
                 <tr><th>${escapeHtml(scoreLabel)}</th><td>${formatNumber(scoreValue, 6)}</td></tr>
                 <tr><th>Кількість даних</th><td>${formatNumber(pipeline.sampleCount, 0)}</td></tr>
+                ${
+                  pipeline.computingResult?.classifierClass
+                    ? `<tr><th>Класифікатор</th><td>${escapeHtml(formatClassifier(pipeline.computingResult))}</td></tr>`
+                    : ''
+                }
                 <tr><th>Створено</th><td>${escapeHtml(formatDate(pipeline.createdAt))}</td></tr>
                 <tr><th>Оновлено</th><td>${escapeHtml(formatDate(pipeline.updatedAt))}</td></tr>
               </tbody>
@@ -916,6 +938,11 @@ export const buildGraphReportPdf = async (input: GraphReportInput): Promise<Buff
               ? `${settings.predictDataPercent}%`
               : '—'
           }</div></div>
+          ${
+            settings?.windowSamples
+              ? `<div><div class="label">Вікно / проміжок (відліки)</div><div class="value">${settings.windowSamples} / ${settings.windowGapSamples ?? settings.windowSamples}</div></div>`
+              : ''
+          }
           <div><div class="label">Обрані режими виконання</div><div class="value">${escapeHtml(
             selectedQueues.length > 0
               ? selectedQueues.map((queue) => formatQueue(queue)).join(', ')

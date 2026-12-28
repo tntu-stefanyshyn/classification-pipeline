@@ -11,7 +11,7 @@ export type InputControlProps = {
   autoComplete?: string;
   min?: number;
   max?: number;
-  step?: number;
+  step?: number | 'any';
   disabled?: boolean;
   required?: boolean;
   error?: string;

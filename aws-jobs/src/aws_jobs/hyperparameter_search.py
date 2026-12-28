@@ -139,11 +139,14 @@ def timed_search(evaluate, budget_seconds, seed=0, n_trials=None, *, timeout_fal
 
 
 def select_path(X, y, path, budget_seconds, seed=0, metrics=None,
-                fold_features=None, eeg_context=None, calibration_reference=None):
+                fold_features=None, eeg_context=None, calibration_reference=None,
+                inner_splits=None):
     """Select a complete path using only the supplied outer training partition.
 
     EEG callbacks receive indices relative to this partition and the candidate
     path; they must fit fresh transformations for those inner training epochs.
+    ``inner_splits`` replaces the shuffled inner folds with prepared ones, so that
+    neighbouring windows of a recording are not divided between them.
     """
     import numpy as np
     from sklearn.metrics import accuracy_score, f1_score
@@ -160,14 +163,17 @@ def select_path(X, y, path, budget_seconds, seed=0, metrics=None,
         counts = y.iloc[eligible].value_counts()
         if len(counts) != y.nunique() or counts.min() < 2:
             raise ValueError("ASR selection requires two non-reference training samples per class")
-    inner_folds = min(3, int(counts.min()))
-    splitter = StratifiedKFold(n_splits=inner_folds, shuffle=True, random_state=seed)
-    splits = []
-    for train, validation in splitter.split(eligible, y.iloc[eligible]):
-        train = eligible[train]
-        if calibration_reference is not None:
-            train = np.sort(np.append(train, calibration_reference[0]))
-        splits.append((train, eligible[validation]))
+    if inner_splits is not None:
+        splits, inner_folds = inner_splits, len(inner_splits)
+    else:
+        inner_folds = min(3, int(counts.min()))
+        splitter = StratifiedKFold(n_splits=inner_folds, shuffle=True, random_state=seed)
+        splits = []
+        for train, validation in splitter.split(eligible, y.iloc[eligible]):
+            train = eligible[train]
+            if calibration_reference is not None:
+                train = np.sort(np.append(train, calibration_reference[0]))
+            splits.append((train, eligible[validation]))
     training_count = min(len(train) for train, _ in splits)
     feature_count = X.shape[1] if fold_features is None else (
         len(eeg_context["channels"]) * eeg_context["samples_per_epoch"]

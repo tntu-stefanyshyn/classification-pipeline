@@ -39,7 +39,7 @@ A **pipeline** (also called a run) is the computation of one graph path in one q
 | `admissionId`            | ID                       | Id of the current queue admission: new on every queueing, kept by a claim. |
 | `createdAt`, `updatedAt` | Date!                    | Times.                                                                     |
 
-The result has one value per cross-validation fold: `accuracyScores`, `f1Scores`, `rocAucScores`, `optimizationIntermediateScores`, `confusionMatrixes`, `predictionSampleCounts`, plus `sampleCount`, `duration` (seconds), `channelNames` (the class labels), `predictionDataPercent`, `cvDuration` (seconds spent in final fold training/prediction, excluding search), `completedFoldCount` and `eegProcessing` (JSON text that describes the EEG processing).
+The result has one value per cross-validation fold: `accuracyScores`, `f1Scores`, `rocAucScores`, `optimizationIntermediateScores`, `confusionMatrixes`, `predictionSampleCounts`, plus `sampleCount`, `duration` (seconds), `channelNames` (the class labels), `predictionDataPercent`, `cvDuration` (seconds spent in final fold training/prediction, excluding search), `completedFoldCount` and `eegProcessing` (JSON text that describes the EEG processing). `classifierClass`, `classifierLibrary` and `classifierLibraryVersion` name the classifier that was trained; they are empty for runs saved before they were recorded.
 
 `hyperparameterSearch` is optional JSON text with the Optuna method, total search
 budget and a fold-aligned `folds` array. Each fold includes the selected complete

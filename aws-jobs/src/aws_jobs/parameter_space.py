@@ -6,12 +6,21 @@ dimensions and on preceding sampled stages, never on prediction data.
 
 from copy import deepcopy
 
+MAX_KERNEL_SIZE = 125
+
 
 def suggest_path(trial, path, feature_count, training_count, eeg_context=None):
     from .compute_handler import _eeg_algorithm, _settings_to_dict
 
     selected = deepcopy(path)
     width = feature_count
+    final = path[-1]
+    is_cnn = str(final.get("technology") or "").strip().lower() == "cnn"
+    row_count = training_count
+    if is_cnn:
+        # Before a CNN, ICA and PCA treat time samples as rows and channels as features.
+        width = len(eeg_context["channels"])
+        row_count = training_count * eeg_context["samples_per_epoch"]
     for index, node in enumerate(selected):
         stage = str(node.get("stage") or "").upper()
         technology = str(node.get("technology") or "").strip().lower()
@@ -40,23 +49,28 @@ def suggest_path(trial, path, feature_count, training_count, eeg_context=None):
             if reg == "numeric":
                 real("reg", 0.0, 1.0, suffix=".value")
             # Before ASR, log applies to the component power computed after ASR.
-            categorical("log", [True, False])
+            # A CNN reads the component time series, so log would have no effect.
+            if not is_cnn:
+                categorical("log", [True, False])
             categorical("cov_est", ["concat", "epoch"])
             categorical("norm_trace", [True, False])
         elif algorithm == "asr":
             rate = eeg_context["sampling_rate_hz"]
-            longest = min(1000.0, eeg_context["samples_per_epoch"] / rate * 100)
+            # A marked calibration epoch must hold ten ASR windows. Windowed runs calibrate
+            # on all training windows, so one ASR window only has to fit into one of them.
+            share = 1000 if eeg_context.get("windowing") else 100
+            longest = min(1000.0, eeg_context["samples_per_epoch"] / rate * share)
             real("window_ms", min(longest, max(100.0, 2000.0 / rate)), longest)
             real("cutoff", 1.0, 100.0, log=True)
         elif stage == "PREPROCESSING":
             categorical("log", [True, False])
         elif stage == "FEATURE_EXTRACTION":
             whitening = ["unit-variance", "arbitrary-variance"]
-            if width < training_count:
+            if width < row_count:
                 whitening.append("false")
-            whiten = categorical("whiten", whitening, suffix=f".{width < training_count}")
+            whiten = categorical("whiten", whitening, suffix=f".{width < row_count}")
             if whiten != "false":
-                width = integer("n_components", 1, max(1, min(width, training_count - 1)))
+                width = integer("n_components", 1, max(1, min(width, row_count - 1)))
             else:
                 settings.pop("n_components", None)
             categorical("algorithm", ["parallel", "deflation"])
@@ -64,7 +78,7 @@ def suggest_path(trial, path, feature_count, training_count, eeg_context=None):
             integer("max_iter", 100, 1000, log=True)
             real("tol", 1e-6, 1e-2, log=True)
         elif stage == "DIMENSIONALITY_REDUCTION":
-            limit = max(1, min(width, training_count - 1))
+            limit = max(1, min(width, row_count - 1))
             mode = trial.suggest_categorical(f"{prefix}.components_mode", ["count", "ratio"])
             if mode == "ratio":
                 real("n_components", 0.5, 0.999, suffix=".ratio")
@@ -97,6 +111,15 @@ def suggest_path(trial, path, feature_count, training_count, eeg_context=None):
             integer("max_iter", 500, 10000, log=True)
             categorical("class_weight", ["none", "balanced"])
         elif stage == "CLASSIFICATION" and technology == "cnn":
+            integer("filters", 4, 64, log=True)
+            # The kernel cannot be longer than the window (no padding).
+            integer("kernel_size", 1, min(MAX_KERNEL_SIZE, eeg_context["samples_per_epoch"]), log=True)
+            real("dropout", 0.0, 0.7)
+            integer("epochs", 10, 200, log=True)
+            integer("batch_size", min(8, training_count), min(256, training_count), log=True)
+            real("learning_rate", 1e-5, 0.1, log=True)
+            categorical("optimizer", ["adam", "sgd", "rmsprop"])
+        elif stage == "CLASSIFICATION" and technology == "mlp":
             integer("epochs", 20, 500, log=True)
             integer("batch_size", min(8, training_count), min(256, training_count), log=True)
             real("learning_rate", 1e-5, 0.1, log=True)

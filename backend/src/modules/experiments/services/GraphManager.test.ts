@@ -462,6 +462,32 @@ test('GraphManager.updateGraphSettings validates metrics, queues and limits', as
   );
 });
 
+test('GraphManager keeps window settings only when they are set and validates them', () => {
+  const manager = new GraphManager();
+  const normalize = (settings: any) =>
+    (manager as any).normalizeGraphSettings({
+      metrics: { accuracy: 0.25, f1: 0.25, rocAuc: 0.25, ntps: 0.25 },
+      queues: [ComputationQueue.local],
+      folds: 2,
+      ...settings,
+    });
+
+  const windowed = normalize({ windowSamples: 500, windowGapSamples: 250, samplingRateHz: 512.5 });
+  assert.equal(windowed.windowSamples, 500);
+  assert.equal(windowed.windowGapSamples, 250);
+  assert.equal(windowed.samplingRateHz, 512.5);
+
+  const plain = normalize({ windowSamples: null });
+  assert.equal('windowSamples' in plain, false);
+  assert.equal('windowGapSamples' in plain, false);
+  assert.equal('samplingRateHz' in plain, false);
+
+  assert.throws(() => normalize({ windowSamples: 1 }), /Довжина вікна/);
+  assert.throws(() => normalize({ windowSamples: 2.5 }), /Довжина вікна/);
+  assert.throws(() => normalize({ windowGapSamples: 0 }), /Проміжок між блоками/);
+  assert.throws(() => normalize({ samplingRateHz: Number.NaN }), /Частота дискретизації/);
+});
+
 test('GraphManager.generateGraphFromSelections builds the selected graph structure', async (t) => {
   const manager = new GraphManager();
   const experimentId = new Types.ObjectId().toHexString();

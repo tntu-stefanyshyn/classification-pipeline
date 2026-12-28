@@ -425,6 +425,11 @@ const en = {
     folds: 'Cross-validation folds',
     optimizationMinutes: 'Hyper-optimization time per pipeline (min)',
     predictPercent: 'Prediction data percentage (%)',
+    windowSamples: 'Window length (samples)',
+    windowGapSamples: 'Gap between train and test (samples)',
+    samplingRateHz: 'Sampling rate (Hz)',
+    windowHint:
+      'For CSV files without epochs. Set the window length to evaluate every pipeline on the same windows, split in time. When it is empty, only CNN uses windows (500 samples), and its results are not comparable with SVM and MLP.',
     executionModes: 'Execution modes',
     close: 'Close',
     cancel: 'Cancel',
@@ -442,6 +447,9 @@ const en = {
       optimizationMinutes:
         'Hyper-optimization time per pipeline must be an integer greater than 0.',
       predictPercent: 'Prediction data percentage must be an integer from 1 to 99.',
+      windowSamples: 'Window length must be an integer number of samples, at least 2.',
+      windowGapSamples: 'The gap must be an integer number of samples greater than 0.',
+      samplingRateHz: 'Sampling rate must be a number greater than 0.',
     },
   },
   computationCard: {

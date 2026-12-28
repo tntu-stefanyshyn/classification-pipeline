@@ -76,6 +76,17 @@ in the same part of a split.
   per epoch, plus the ASR channel or component names, calibration epoch ID and calibration space,
   and the worker source SHA-256.
 
+## Continuous recordings without epochs
+
+A CSV with only a class column and channel columns can also hold continuous recordings: each run of
+consecutive rows with one label is one recording, and its rows must be in time order. Paths that end
+with **CNN** always read such a file as windows (500 rows by default). Fill in **Window length** in the
+graph settings to evaluate every path, including CSP, ASR, SVM and MLP, on the same windows; do this
+whenever you compare CNN with other classifiers. ASR also needs the **Sampling rate**. The training
+and prediction windows come from different parts of a recording with a gap between them. Each
+recording must be long enough for at least two training windows and one prediction window per
+split; parameter selection needs more.
+
 ## Classification requirements
 
 A file that follows the table above can still fail when the classification starts. The computation

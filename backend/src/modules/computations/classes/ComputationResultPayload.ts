@@ -106,6 +106,22 @@ export class ComputationResultPayload {
   })
   @prop()
   hyperparameterSearch?: string;
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'Class of the classifier that was actually trained. Empty for runs saved before it was recorded.',
+  })
+  @prop()
+  classifierClass?: string;
+
+  @Field(() => String, { nullable: true, description: 'Library that implements the classifier.' })
+  @prop()
+  classifierLibrary?: string;
+
+  @Field(() => String, { nullable: true, description: 'Version of the classifier library.' })
+  @prop()
+  classifierLibraryVersion?: string;
 }
 
 @InputType({
@@ -190,4 +206,17 @@ export class ComputationResultPayloadInput {
       'JSON text with the Optuna method, search budget and fold-aligned selected path settings, classifier parameters, inner scores and trial counts. Empty for runs without search.',
   })
   hyperparameterSearch?: string;
+
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'Class of the classifier that was actually trained. Empty for runs saved before it was recorded.',
+  })
+  classifierClass?: string;
+
+  @Field(() => String, { nullable: true, description: 'Library that implements the classifier.' })
+  classifierLibrary?: string;
+
+  @Field(() => String, { nullable: true, description: 'Version of the classifier library.' })
+  classifierLibraryVersion?: string;
 }

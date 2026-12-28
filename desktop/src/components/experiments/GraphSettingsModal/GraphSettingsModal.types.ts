@@ -12,6 +12,10 @@ export type GraphSettingsDraft = {
   folds: number;
   hyperOptimizationMinutesPerPipeline: number;
   predictDataPercent: number;
+  /** Empty (null) means that the setting is not used. */
+  windowSamples: number | null;
+  windowGapSamples: number | null;
+  samplingRateHz: number | null;
 };
 
 export type GraphSettingsValidation = {

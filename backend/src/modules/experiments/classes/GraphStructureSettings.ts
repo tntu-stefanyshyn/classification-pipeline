@@ -1,5 +1,5 @@
 import { prop } from '@typegoose/typegoose';
-import { Field, InputType, Int, ObjectType } from 'type-graphql';
+import { Field, Float, InputType, Int, ObjectType } from 'type-graphql';
 import { ComputationQueue } from '../../computations/classes/ComputationQueue';
 import { GraphMetricWeights } from './GraphMetricWeights';
 
@@ -33,4 +33,28 @@ export class GraphStructureSettings {
   })
   @prop({ type: () => Number, default: 20 })
   predictDataPercent?: number;
+
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'Window length in samples for CSV files without epochs, at least 2. When set, every path classifies windows from blocks separated in time. When empty, only CNN paths do, with 500 samples.',
+  })
+  @prop({ type: () => Number })
+  windowSamples?: number;
+
+  @Field(() => Int, {
+    nullable: true,
+    description:
+      'Samples left out between the training and prediction blocks of a recording, at least 1. Defaults to the window length.',
+  })
+  @prop({ type: () => Number })
+  windowGapSamples?: number;
+
+  @Field(() => Float, {
+    nullable: true,
+    description:
+      'Sampling rate in Hz of a CSV file without epochs. Required for paths with ASR on windows.',
+  })
+  @prop({ type: () => Number })
+  samplingRateHz?: number;
 }

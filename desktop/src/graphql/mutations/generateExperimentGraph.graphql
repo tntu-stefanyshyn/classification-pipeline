@@ -21,6 +21,9 @@ mutation GenerateExperimentGraph($input: GenerateExperimentGraphInput!) {
         folds
         hyperOptimizationMinutesPerPipeline
         predictDataPercent
+        windowSamples
+        windowGapSamples
+        samplingRateHz
       }
       nodes {
         _id

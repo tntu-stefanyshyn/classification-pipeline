@@ -28,7 +28,8 @@ so code changes require rebuilding the images.
 ## Local development
 
 1. Create a virtual environment in the `aws-jobs` directory, for example `python -m venv .venv && source .venv/bin/activate`.
-2. Install the dependencies: `pip install -e .[dev]`.
+2. Install the dependencies: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
+   (the CPU build), then `pip install -e .[dev]`.
 3. Run the tests from the repository root: `npm run test:aws-jobs`.
 4. Use `aws_jobs.classification_job.TabularClassifier` to train a model.
 
@@ -148,11 +149,71 @@ the seed, suggested parameters, complete selected path under
 termination reason and the actual classifier parameters used for refitting.
 `cvDuration` excludes search time, while `duration` includes it.
 
-The existing `CNN` technology currently uses `MLPClassifier`. Its effective
-settings (`epochs`, `batch_size`, `learning_rate`, `optimizer`) are searched;
-`dropout`, `filters` and `kernel_size` are not implemented by that classifier.
-`rmsprop` is also not supported by MLP, so automatic trials use Adam or SGD.
-Implementing an actual CNN is separate work.
+For windowed runs (see below) the inner folds are contiguous blocks of every recording, and
+training windows closer than the gap to a validation window are left out of that inner fold.
+
+For `CNN`, the search covers `filters`, `kernel_size` (never longer than the window, at most
+125), `dropout`, `epochs`, `batch_size`, `learning_rate` and `optimizer` (`adam`, `sgd`,
+`rmsprop`). For `MLP`, it covers `epochs`, `batch_size`, `learning_rate` and `optimizer`
+(`adam`, `sgd`).
+
+## CNN and MLP
+
+`CNN` is a one-dimensional convolutional network in PyTorch, trained on the CPU
+(`aws_jobs.cnn.TemporalConvClassifier`). It takes windows of shape `(N, C, T)`:
+
+1. standardization of every channel with the training mean and deviation;
+2. `Conv1d` along time with `filters` kernels of `C × kernel_size`, stride 1, no padding, then
+   ReLU, so every feature map has `T − kernel_size + 1` samples;
+3. averages of each map over up to 8 consecutive time segments, then `dropout`;
+4. a fully connected layer with softmax, trained with cross-entropy.
+
+It follows the scikit-learn interface, can be pickled for Dask and Optuna, and trains on one
+thread, so the same `random_state` gives the same result on the same platform and versions.
+
+`MLP` is scikit-learn's `MLPClassifier(hidden_layer_sizes=(128, 64))`.
+
+Every new result stores `classifierClass`, `classifierLibrary` and `classifierLibraryVersion` of
+the trained object; the PDF report shows them. Saved results without these fields are not
+recomputed.
+
+### Steps before a CNN keep the time axis
+
+| Step     | Before SVM and MLP                                 | Before CNN                                |
+| -------- | -------------------------------------------------- | ----------------------------------------- |
+| CSP      | Average power (`csp_space` only when ASR follows)  | Component time series (`csp_space`)       |
+| ASR      | Reconstructed signal, or component power after CSP | Reconstructed signal or component series  |
+| ICA, PCA | Fitted on one flattened row per epoch              | Fitted on channels; every sample is a row |
+
+The CSP `log` setting has no effect before a CNN.
+
+### CSV files without epochs
+
+`windows.py` treats each run of consecutive rows with one class label as a recording. For every
+fold it first cuts the recording into a test block (**Prediction data percentage**) and training
+blocks with a gap between them, and only then cuts non-overlapping windows inside the blocks.
+The test block moves from the start to the end of the recordings over the folds. All
+transformations are fitted on training windows only.
+
+| Graph setting      | Default                    | Meaning                                            |
+| ------------------ | -------------------------- | -------------------------------------------------- |
+| `windowSamples`    | empty; 500 for `CNN` paths | Window length. When set, **all** paths use windows |
+| `windowGapSamples` | the window length          | Samples left out between training and test blocks  |
+| `samplingRateHz`   | empty                      | Required for ASR on windows                        |
+
+Without `windowSamples`, SVM and MLP paths keep classifying random rows, while CNN paths
+classify windows. Such results are **not comparable**; set `windowSamples` to rank them together.
+In windowed runs `sampleCount` is the number of windows in one fold (the mean over the folds), so
+NTPS is the time per window.
+
+ASR is calibrated without marked epochs: ASRpy selects the clean samples of the training windows in
+the recorded channels, and the same samples (after CSP, if it precedes ASR) calibrate ASR. The
+execution record stores their share as `clean_fraction`.
+
+Limits: rows must be in time order, which the file itself cannot prove; two neighbouring
+recordings of one class are read as one. If a class has only one recording, its test block still
+comes from that recording, so the metrics do not show how the model works on a new recording or
+person.
 
 ## Optimization: selecting the best pipeline configuration
 

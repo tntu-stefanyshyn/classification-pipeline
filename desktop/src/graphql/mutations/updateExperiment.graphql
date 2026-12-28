@@ -22,6 +22,9 @@ mutation UpdateExperiment($input: UpdateExperimentInput!) {
         folds
         hyperOptimizationMinutesPerPipeline
         predictDataPercent
+        windowSamples
+        windowGapSamples
+        samplingRateHz
       }
       nodes {
         _id

@@ -4,7 +4,12 @@ import { Alert } from '../../ui/Alert';
 import { CheckboxField } from '../../inputs/CheckboxField';
 import { MetricWeightsSlider } from '../../inputs/MetricWeightsSlider';
 import { metricKeys, queueOptions } from './constants/labels';
-import { buildSettingsDraft, normalizeMetricInput, validateGraphSettings } from './utils/settings';
+import {
+  buildSettingsDraft,
+  normalizeMetricInput,
+  parseOptionalNumber,
+  validateGraphSettings,
+} from './utils/settings';
 import type {
   GraphSettingsDraft,
   GraphSettingsModalProps,
@@ -169,7 +174,23 @@ const GraphSettingsModal: FC<GraphSettingsModalProps> = ({
                 }}
                 value={settingsDraft.predictDataPercent.toString()}
               />
+              {(['windowSamples', 'windowGapSamples', 'samplingRateHz'] as const).map((key) => (
+                <InputControl
+                  key={key}
+                  type="number"
+                  label={messages.graphSettings[key]}
+                  min={key === 'windowSamples' ? 2 : 1}
+                  step={key === 'samplingRateHz' ? 'any' : 1}
+                  disabled={inputsDisabled}
+                  onChange={(e) => {
+                    const nextValue = parseOptionalNumber(e.target.value);
+                    setSettingsDraft((prev) => prev && { ...prev, [key]: nextValue });
+                  }}
+                  value={settingsDraft[key]?.toString() ?? ''}
+                />
+              ))}
             </div>
+            <p className="muted small">{messages.graphSettings.windowHint}</p>
 
             <p className="graph-settings-label muted small">
               {messages.graphSettings.executionModes}

@@ -48,6 +48,25 @@ STAGE_LABELS_UA: Dict[str, str] = {
 
 MAX_FOLDS = 20
 
+CNN_TECHNOLOGY = "cnn"
+
+
+def _use_package_imports() -> None:
+    """Make ``aws_jobs`` importable when the container runs this file as a script.
+
+    Objects sent to Dask workers and search processes must carry canonical names.
+    """
+    source_root = str(Path(__file__).resolve().parents[1])
+    if source_root not in sys.path:
+        sys.path.insert(0, source_root)
+
+
+def _is_cnn(node) -> bool:
+    return (
+        str(node.get("stage") or "").upper() == "CLASSIFICATION"
+        and str(node.get("technology") or "").strip().lower() == CNN_TECHNOLOGY
+    )
+
 # The claimed execution this process reports for (payload "executionId"); the backend ignores
 # reports from an execution that is no longer the run's current one.
 _execution_id: Optional[str] = None
@@ -122,6 +141,9 @@ def _fetch_path_from_backend(
             settings {
               folds
               predictDataPercent
+              windowSamples
+              windowGapSamples
+              samplingRateHz
               hyperOptimizationMinutesPerPipeline
               metrics {
                 accuracy
@@ -458,7 +480,28 @@ def _build_classifier(technology: str, settings: Dict[str, str]):
 
         return SVC(**classifier_kwargs)
 
-    if normalized == "cnn":
+    if normalized == CNN_TECHNOLOGY:
+        _use_package_imports()
+        from aws_jobs.cnn import TemporalConvClassifier
+
+        classifier_kwargs: Dict[str, Any] = {}
+        for key, parser in (("filters", _to_int), ("kernel_size", _to_int),
+                            ("dropout", _to_float), ("epochs", _to_int),
+                            ("batch_size", _to_int), ("learning_rate", _to_float),
+                            ("random_state", _to_int)):
+            raw = _get_setting(settings, key)
+            if raw is None:
+                continue
+            value = parser(raw)
+            if value is None:
+                raise ValueError(f"CNN {key} must be a number")
+            classifier_kwargs[key] = value
+        optimizer = _get_setting(settings, "optimizer")
+        if optimizer is not None:
+            classifier_kwargs["optimizer"] = optimizer.lower()
+        return TemporalConvClassifier(**classifier_kwargs)
+
+    if normalized == "mlp":
         classifier_kwargs: Dict[str, Any] = {"hidden_layer_sizes": (128, 64)}
         epochs = _to_int(_get_setting(settings, "epochs"))
         if epochs is not None and epochs > 0:
@@ -489,6 +532,17 @@ def _build_classifier(technology: str, settings: Dict[str, str]):
         if value is not None:
             classifier_kwargs[parameter] = value
     return LogisticRegression(**classifier_kwargs)
+
+
+def _classifier_identity(classifier: Any) -> Dict[str, Optional[str]]:
+    """Name the class that was actually trained and the library that implements it."""
+    kind = type(classifier)
+    library = {"sklearn": "scikit-learn", "aws_jobs": "torch"}.get(kind.__module__.split(".")[0])
+    return {
+        "classifierClass": f"{kind.__module__}.{kind.__qualname__}",
+        "classifierLibrary": library,
+        "classifierLibraryVersion": version(library) if library else None,
+    }
 
 
 def _compute_roc_auc(model: Any, X_val: pd.DataFrame, y_val: pd.Series) -> float:
@@ -586,9 +640,7 @@ def _compute_fold(
     if search_options is not None:
         # Container script execution and independently started Dask workers must
         # import the same canonical package when serializing the objective.
-        source_root = str(Path(__file__).resolve().parents[1])
-        if source_root not in sys.path:
-            sys.path.insert(0, source_root)
+        _use_package_imports()
         from aws_jobs.hyperparameter_search import select_path
 
         path = search_options.get("path") or list(preprocessing_nodes or []) + [{
@@ -601,7 +653,10 @@ def _compute_fold(
                                  labels, candidate_path)
 
         calibration_reference = None
-        if fold_features is not None and any(_eeg_algorithm(node) == "asr" for node in path):
+        inner_splits = getattr(fold_features, "inner_splits", None)
+        if fold_features is not None and inner_splits is None and any(
+            _eeg_algorithm(node) == "asr" for node in path
+        ):
             marked = getattr(fold_features, "calibration_indices", [])
             positions = np.flatnonzero(np.isin(train_idx, marked))
             if not len(positions):
@@ -616,6 +671,7 @@ def _compute_fold(
             fold_features=inner_features if fold_features is not None else None,
             eeg_context=search_options.get("eeg_context"),
             calibration_reference=calibration_reference,
+            inner_splits=inner_splits(train_idx) if inner_splits is not None else None,
         )
         selected_path = search["configuration"]["path"]
         settings = _settings_to_dict(selected_path[-1].get("settings") or [])
@@ -643,6 +699,7 @@ def _compute_fold(
         metadata["steps"].append({
             "algorithm": type(classifier).__name__,
             "parameters": classifier.get_params(),
+            **_classifier_identity(classifier),
         })
     y_pred = model.predict(X_val)
     accuracy = float(accuracy_score(y_val, y_pred))
@@ -659,6 +716,7 @@ def _compute_fold(
         "duration": time.perf_counter() - started_at,
         "metadata": metadata,
         "search": search,
+        "classifier": _classifier_identity(classifier),
     }
 
 
@@ -678,6 +736,8 @@ def _run_classifier(
     progress_offset: float = 0,
     search_path: Optional[List[Dict[str, Any]]] = None,
     search_metadata: Optional[Dict[str, Any]] = None,
+    classifier_identity: Optional[Dict[str, Any]] = None,
+    window_splits: Optional[List[Tuple[Any, Any]]] = None,
 ):
     random_state = _to_int(_get_setting(settings, "random_state"))
     search_minutes = graphStructureSettings.get("hyperOptimizationMinutesPerPipeline")
@@ -707,12 +767,18 @@ def _run_classifier(
         splitter_kwargs["random_state"] = random_state
 
     labels = np.unique(y)
-    try:
-        splitter = StratifiedShuffleSplit(**splitter_kwargs)
-        splits = list(splitter.split(X, y))
-    except Exception:
-        splitter = ShuffleSplit(**splitter_kwargs)
-        splits = list(splitter.split(X))
+    if window_splits is not None:
+        # Neighbouring samples would leak through a random split of windows.
+        splits = window_splits
+        splitter_name, test_size = "BlockedTimeSplit", splitter_kwargs.get("test_size")
+    else:
+        try:
+            splitter = StratifiedShuffleSplit(**splitter_kwargs)
+            splits = list(splitter.split(X, y))
+        except Exception:
+            splitter = ShuffleSplit(**splitter_kwargs)
+            splits = list(splitter.split(X))
+        splitter_name, test_size = type(splitter).__name__, getattr(splitter, "test_size", None)
     folds = len(splits)
     search_options = None
     if search_minutes is not None:
@@ -726,9 +792,9 @@ def _run_classifier(
 
     if eeg_metadata is not None:
         eeg_metadata["splitter"] = {
-            "algorithm": type(splitter).__name__,
+            "algorithm": splitter_name,
             "n_splits": folds,
-            "test_size": splitter.test_size,
+            "test_size": test_size,
             "random_state": random_state,
         }
 
@@ -759,6 +825,8 @@ def _run_classifier(
                 )
 
     results.sort(key=lambda result: result["index"])
+    if classifier_identity is not None and results:
+        classifier_identity.update(results[0]["classifier"])
     if eeg_metadata is not None:
         eeg_metadata["folds"] = [result["metadata"] for result in results]
     if search_metadata is not None and search_options is not None:
@@ -809,11 +877,15 @@ def _eeg_steps(path):
     CSP and ASR need epochs x channels x samples input, ICA and PCA flatten
     their input into one feature row per epoch. CSP keeps the time axis only
     when ASR follows it directly; otherwise it extracts average power.
+
+    Before a CNN every step keeps the time axis: CSP returns component time series,
+    and ICA and PCA mix channels instead of flattening the epoch.
     """
-    steps = []
+    steps, keep_time = [], False
     for node in path:
         stage = str(node.get("stage") or "").upper()
         if stage == "CLASSIFICATION":
+            keep_time = _is_cnn(node)
             break
         algorithm = _eeg_algorithm(node)
         technology = str(node.get("technology") or "").strip().lower()
@@ -834,16 +906,22 @@ def _eeg_steps(path):
         if algorithm in {"csp", "asr"} and not time_series:
             raise ValueError(
                 f"Incompatible EEG pipeline order: {name} (step {position}) requires "
-                f"epochs x channels x samples, but {producer} before it produces one "
-                "feature vector per epoch. Steps run in graph order and are not reordered."
+                f"epochs x channels x samples, but {producer} before it "
+                + ("mixes the channels. " if keep_time else "produces one feature vector per epoch. ")
+                + "Steps run in graph order and are not reordered."
             )
         if algorithm == "csp":
             following = steps[position][0] if position < len(steps) else None
-            options["transform_into"] = "csp_space" if following == "asr" else "average_power"
+            options["transform_into"] = (
+                "csp_space" if keep_time or following == "asr" else "average_power"
+            )
             time_series = options["transform_into"] == "csp_space"
         elif algorithm == "asr" and position > 1 and steps[position - 2][0] == "csp":
-            time_series = False  # CSP component power follows ASR.
+            if not keep_time:
+                time_series = False  # CSP component power follows ASR.
+                options["component_power"] = True
         elif algorithm in {"ica", "pca"}:
+            options["keep_time"] = keep_time
             time_series = False
         producer = f"{name} (step {position})" + (
             " with average_power output" if algorithm == "csp" and not time_series else
@@ -855,31 +933,52 @@ def _eeg_steps(path):
 def _eeg_order(steps):
     """Executed operations; CSP before ASR emits its component power after ASR."""
     order = []
-    for index, (algorithm, _, _) in enumerate(steps):
+    for algorithm, _, options in steps:
         order.append(algorithm)
-        if algorithm == "asr" and index and steps[index - 1][2].get("transform_into") == "csp_space":
+        if options.get("component_power"):
             order.append("csp_power")
     return order
 
 
-def _prepare_eeg_run(df, path):
-    # Script entry in the container must serialize canonical package names so
-    # independently started remote workers can import the EEG classes/functions.
-    if __package__:
-        from .eeg import Epochs, apply_asr, apply_csp, csp_component_power
-    else:
-        source_root = str(Path(__file__).resolve().parents[1])
-        if source_root not in sys.path:
-            sys.path.insert(0, source_root)
-        from aws_jobs.eeg import Epochs, apply_asr, apply_csp, csp_component_power
+def _has_epochs(df) -> bool:
+    return {"epoch_id", "sample"}.issubset(df.columns)
 
-    epochs = Epochs.from_dataframe(df)
+
+def _load_windows(df, graph_settings):
+    """Cut a CSV of continuous recordings into windows after a blocked split."""
+    from aws_jobs.windows import DEFAULT_WINDOW_SAMPLES, WindowedRecordings
+
+    X, y = _prepare_features(df)
+    window = _to_int(graph_settings.get("windowSamples")) or DEFAULT_WINDOW_SAMPLES
+    folds = _to_int(graph_settings.get("folds")) or 1
+    percent = _to_float(graph_settings.get("predictDataPercent"), 20.0)
+    return WindowedRecordings(
+        X, y, window, _to_int(graph_settings.get("windowGapSamples")) or window,
+        min(folds, MAX_FOLDS), percent / 100.0, _to_float(graph_settings.get("samplingRateHz")),
+    )
+
+
+def _prepare_eeg_run(df, path, graph_settings=None):
+    _use_package_imports()
+    from aws_jobs.eeg import (
+        Epochs, apply_asr, apply_csp, clean_samples, csp_component_power,
+    )
+
+    graph_settings = graph_settings or {}
+    # A CNN always needs a time axis; other paths use windows only when asked to.
+    windowed = not _has_epochs(df) and (
+        _is_cnn(path[-1]) or _to_int(graph_settings.get("windowSamples")) is not None
+    )
+    epochs = _load_windows(df, graph_settings) if windowed else Epochs.from_dataframe(df)
     steps = _eeg_steps(path)
-    if any(algorithm == "asr" for algorithm, _, _ in steps) and not epochs.calibration.any():
+    uses_asr = any(algorithm == "asr" for algorithm, _, _ in steps)
+    if uses_asr and windowed and epochs.sampling_rate is None:
+        raise ValueError("ASR on windows requires samplingRateHz in the graph settings")
+    if uses_asr and not windowed and not epochs.calibration.any():
         raise ValueError("ASR requires training epochs marked asr_clean=1")
 
     code_hash = hashlib.sha256()
-    for name in ("compute_handler.py", "eeg.py"):
+    for name in ("compute_handler.py", "eeg.py", "windows.py", "cnn.py"):
         code_hash.update(Path(__file__).with_name(name).read_bytes())
     metadata = {
         "code_sha256": code_hash.hexdigest(),
@@ -889,9 +988,12 @@ def _prepare_eeg_run(df, path):
         "order": _eeg_order(steps),
         "dependencies": {
             name: version(name) for name in ("numpy", "scipy", "scikit-learn")
+            + (("torch",) if _is_cnn(path[-1]) else ())
         },
         "folds": [],
     }
+    if windowed:
+        metadata["windowing"] = epochs.describe()
 
     def fold_features(train_idx, val_idx, labels, selected_path=None):
         train_idx, val_idx = np.asarray(train_idx), np.asarray(val_idx)
@@ -902,8 +1004,14 @@ def _prepare_eeg_run(df, path):
             "order": _eeg_order(fold_steps), "steps": [],
         }
         channels, space = list(epochs.channels), "channels"
-        reference = None
-        if any(algorithm == "asr" for algorithm, _, _ in fold_steps):
+        reference, clean_mask = None, None
+        asr_settings = next((item for name, item, _ in fold_steps if name == "asr"), None)
+        if windowed and asr_settings is not None:
+            # Clean samples are chosen in the recorded channels, before CSP or any other step.
+            clean_mask = clean_samples(
+                np.concatenate(train, axis=1), epochs.sampling_rate, asr_settings,
+            )
+        elif asr_settings is not None:
             candidates = train_idx[epochs.calibration[train_idx]]
             if not len(candidates):
                 raise ValueError("ASR split has no training epoch marked asr_clean=1")
@@ -916,15 +1024,20 @@ def _prepare_eeg_run(df, path):
             input_shape = list(train.shape[1:])
             if algorithm == "asr":
                 cleaned, info = apply_asr(
-                    np.concatenate((train, validation)), train[reference_position],
+                    np.concatenate((train, validation)),
+                    np.concatenate(train, axis=1) if windowed else train[reference_position],
                     channels, epochs.sampling_rate, settings,
+                    **({"clean_mask": clean_mask} if windowed else {}),
                 )
                 train, validation = cleaned[:len(train)], cleaned[len(train):]
                 info["calibration"] = {
+                    "source": "clean_samples_of_training_windows",
+                    "clean_fraction": float(clean_mask.mean()), "space": space,
+                } if windowed else {
                     "source": "marked_training_epoch", "epoch_id": epochs.ids[reference],
                     "space": space,
                 }
-                if space == "csp_space":
+                if options.get("component_power"):
                     # Output of the CSP node: component power, computed from the
                     # ASR-reconstructed components. Recorded as its own entry.
                     info.update(step=algorithm, input_shape=input_shape,
@@ -940,10 +1053,22 @@ def _prepare_eeg_run(df, path):
                 if options["transform_into"] == "csp_space":
                     channels, space = info["output_channels"], "csp_space"
                     power_log = info["power_log"]
+                    if _is_cnn((selected_path or path)[-1]):
+                        del info["power_log"]  # A CNN reads the components, not their power.
             else:
                 transformer = _build_ica(settings) if algorithm == "ica" else _build_pca(settings)
-                train = transformer.fit_transform(train.reshape(len(train), -1))
-                validation = transformer.transform(validation.reshape(len(validation), -1))
+                if options["keep_time"]:
+                    # Rows are time samples, columns are channels.
+                    samples = train.shape[2]
+                    transformer.fit(train.transpose(0, 2, 1).reshape(-1, train.shape[1]))
+                    train, validation = (
+                        transformer.transform(part.transpose(0, 2, 1).reshape(-1, part.shape[1]))
+                        .reshape(len(part), samples, -1).transpose(0, 2, 1)
+                        for part in (train, validation)
+                    )
+                else:
+                    train = transformer.fit_transform(train.reshape(len(train), -1))
+                    validation = transformer.transform(validation.reshape(len(validation), -1))
                 info = {
                     "algorithm": type(transformer).__name__,
                     "parameters": transformer.get_params(),
@@ -951,9 +1076,15 @@ def _prepare_eeg_run(df, path):
             info.update(step=algorithm, input_shape=input_shape, output_shape=list(train.shape[1:]))
             fold["steps"].append(info)
 
+        if _is_cnn((selected_path or path)[-1]):
+            return train, validation, fold
         return train.reshape(len(train), -1), validation.reshape(len(validation), -1), fold
 
-    fold_features.calibration_indices = np.flatnonzero(epochs.calibration)
+    if windowed:
+        fold_features.splits = epochs.splits
+        fold_features.inner_splits = epochs.inner_splits
+    else:
+        fold_features.calibration_indices = np.flatnonzero(epochs.calibration)
     return epochs.labels, fold_features, metadata
 
 
@@ -985,10 +1116,18 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
     df = _load_dataframe(payload, backend_url or None, token)
     _emit(backend_url, pipelineId, message="Файл ЕЕГ зчитано", progress=5, token=token)
 
-    eeg_run = any(_eeg_algorithm(node) for node in path)
-    classifier_options = {}
+    # CNN and window settings need the time axis even without CSP or ASR.
+    eeg_run = (
+        any(_eeg_algorithm(node) or _is_cnn(node) for node in path)
+        or _to_int(graphStructureSettings.get("windowSamples")) is not None
+    )
+    classifier_identity: Dict[str, Any] = {}
+    classifier_options: Dict[str, Any] = {"classifier_identity": classifier_identity}
+    window_splits = None
     if eeg_run:
-        y, fold_features, eeg_metadata = _prepare_eeg_run(df, path)
+        y, fold_features, eeg_metadata = _prepare_eeg_run(df, path, graphStructureSettings)
+        window_splits = getattr(fold_features, "splits", None)
+        classifier_options["window_splits"] = window_splits
         X = y  # The splitter needs only one row per epoch.
         classifier_options.update(fold_features=fold_features, eeg_metadata=eeg_metadata)
     else:
@@ -1078,7 +1217,11 @@ def run_compute(payload: Dict[str, Any]) -> Dict[str, Any]:
         report["eegProcessing"] = json.dumps(eeg_metadata, ensure_ascii=False, allow_nan=False)
     if search_metadata:
         report["hyperparameterSearch"] = json.dumps(search_metadata, ensure_ascii=False, allow_nan=False)
-    report["sampleCount"] = len(y)
+    report.update(classifier_identity)
+    # Windows are cut separately in every fold, so count those of one fold.
+    report["sampleCount"] = len(y) if window_splits is None else round(
+        sum(len(train) + len(test) for train, test in window_splits) / len(window_splits)
+    )
     report["duration"] = duration
 
     _emit(backend_url, pipelineId, message="Обчислення завершено", progress=100, token=token)

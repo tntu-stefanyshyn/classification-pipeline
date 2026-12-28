@@ -154,7 +154,7 @@ class ParameterSearchTests(unittest.TestCase):
             {"stage": "DATA_ENHANCEMENT", "technology": "ASR"},
             {"stage": "FEATURE_EXTRACTION", "technology": "ICA"},
             {"stage": "DIMENSIONALITY_REDUCTION", "technology": "PCA"},
-            {"stage": "CLASSIFICATION", "technology": "CNN"},
+            {"stage": "CLASSIFICATION", "technology": "MLP"},
         ]
         trial = optuna.create_study().ask()
         selected = parameter_space.suggest_path(

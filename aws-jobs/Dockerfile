@@ -21,7 +21,9 @@ RUN apt-get update \
 
 COPY requirements.txt /app/requirements.txt
 
+# CPU build of PyTorch first: the default PyPI wheel adds several GB of CUDA libraries.
 RUN python -m pip install --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir torch==2.16.0+cpu --extra-index-url https://download.pytorch.org/whl/cpu \
     && pip install --no-cache-dir -r /app/requirements.txt
 
 COPY src/ /app/src/

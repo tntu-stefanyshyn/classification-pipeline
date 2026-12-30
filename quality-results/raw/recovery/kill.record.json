@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "recovery",
+  "startedAt": "2026-12-30T05:50:05.473Z",
+  "parameters": {
+    "attempts": 5,
+    "method": "kill",
+    "interruptAfterSeconds": 10,
+    "retryTimeoutMs": 900000,
+    "folds": 2,
+    "searchMinutes": 1
+  },
+  "attempts": [
+    {
+      "method": "kill",
+      "attempt": 1,
+      "pipelineId": "6b349b8d679a451619b1109e",
+      "state": {
+        "status": "idle",
+        "message": "Docker exited with code 137",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 36.2,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.149393796920776,
+          "sampleCount": 120,
+          "cvDuration": 0.018992260000004535,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b8d679a451619b1109d.c\": 5.790532367538709, \"0:6b349b8d679a451619b1109d.kernel\": \"poly\", \"0:6b349b8d679a451619b1109d.gamma\": \"auto\", \"0:6b349b8d679a451619b1109d.degree\": 3, \"0:6b349b8d679a451619b1109d.coef0\": 0.21230295541444763, \"0:6b349b8d679a451619b1109d.shrinking\": true, \"0:6b349b8d679a451619b1109d.tol\": 0.00013674561074552365, \"0:6b349b8d679a451619b1109d.max_iter\": 2028, \"0:6b349b8d679a451619b1109d.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 664, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b8d679a451619b1109d\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022376240000085, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b8d679a451619b1109d.c\": 0.010625094963538684, \"0:6b349b8d679a451619b1109d.kernel\": \"linear\", \"0:6b349b8d679a451619b1109d.shrinking\": true, \"0:6b349b8d679a451619b1109d.tol\": 3.8881864731536684e-05, \"0:6b349b8d679a451619b1109d.max_iter\": 1508, \"0:6b349b8d679a451619b1109d.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 709, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b8d679a451619b1109d\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.021939862999943, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:50:05.496Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:50:06.103Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Docker exited with code 137",
+            "createdAt": "2026-12-30T05:50:17.508Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:50:18.471Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:50:20.513Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:50:51.481Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "kill",
+      "attempt": 2,
+      "pipelineId": "6b349bbc679a451619b110a4",
+      "state": {
+        "status": "idle",
+        "message": "Docker exited with code 137",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 36.3,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.084736347198486,
+          "sampleCount": 120,
+          "cvDuration": 0.02045309899995118,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349bbc679a451619b110a3.c\": 5.790532367538709, \"0:6b349bbc679a451619b110a3.kernel\": \"poly\", \"0:6b349bbc679a451619b110a3.gamma\": \"auto\", \"0:6b349bbc679a451619b110a3.degree\": 3, \"0:6b349bbc679a451619b110a3.coef0\": 0.21230295541444763, \"0:6b349bbc679a451619b110a3.shrinking\": true, \"0:6b349bbc679a451619b110a3.tol\": 0.00013674561074552365, \"0:6b349bbc679a451619b110a3.max_iter\": 2028, \"0:6b349bbc679a451619b110a3.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 670, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349bbc679a451619b110a3\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022167105000108, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349bbc679a451619b110a3.c\": 0.010625094963538684, \"0:6b349bbc679a451619b110a3.kernel\": \"linear\", \"0:6b349bbc679a451619b110a3.shrinking\": true, \"0:6b349bbc679a451619b110a3.tol\": 3.8881864731536684e-05, \"0:6b349bbc679a451619b110a3.max_iter\": 1508, \"0:6b349bbc679a451619b110a3.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 716, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349bbc679a451619b110a3\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022415990000127, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:50:52.237Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:50:54.881Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Docker exited with code 137",
+            "createdAt": "2026-12-30T05:51:05.770Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:51:04.248Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:51:06.295Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:51:37.181Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "kill",
+      "attempt": 3,
+      "pipelineId": "6b349bea679a451619b110aa",
+      "state": {
+        "status": "idle",
+        "message": "Docker exited with code 137",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 36.2,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.099435091018677,
+          "sampleCount": 120,
+          "cvDuration": 0.019135718000370616,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349bea679a451619b110a9.c\": 5.790532367538709, \"0:6b349bea679a451619b110a9.kernel\": \"poly\", \"0:6b349bea679a451619b110a9.gamma\": \"auto\", \"0:6b349bea679a451619b110a9.degree\": 3, \"0:6b349bea679a451619b110a9.coef0\": 0.21230295541444763, \"0:6b349bea679a451619b110a9.shrinking\": true, \"0:6b349bea679a451619b110a9.tol\": 0.00013674561074552365, \"0:6b349bea679a451619b110a9.max_iter\": 2028, \"0:6b349bea679a451619b110a9.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 666, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349bea679a451619b110a9\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02013094200015, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349bea679a451619b110a9.c\": 0.010625094963538684, \"0:6b349bea679a451619b110a9.kernel\": \"linear\", \"0:6b349bea679a451619b110a9.shrinking\": true, \"0:6b349bea679a451619b110a9.tol\": 3.8881864731536684e-05, \"0:6b349bea679a451619b110a9.max_iter\": 1508, \"0:6b349bea679a451619b110a9.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 717, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349bea679a451619b110a9\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.023276602000124, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:51:38.085Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:51:40.571Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Docker exited with code 137",
+            "createdAt": "2026-12-30T05:51:51.594Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:51:52.579Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:51:54.598Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:52:25.536Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "kill",
+      "attempt": 4,
+      "pipelineId": "6b349c1a679a451619b110b0",
+      "state": {
+        "status": "idle",
+        "message": "Docker exited with code 137",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 36.3,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.136210680007935,
+          "sampleCount": 120,
+          "cvDuration": 0.01981656199995996,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349c1a679a451619b110af.c\": 5.790532367538709, \"0:6b349c1a679a451619b110af.kernel\": \"poly\", \"0:6b349c1a679a451619b110af.gamma\": \"auto\", \"0:6b349c1a679a451619b110af.degree\": 3, \"0:6b349c1a679a451619b110af.coef0\": 0.21230295541444763, \"0:6b349c1a679a451619b110af.shrinking\": true, \"0:6b349c1a679a451619b110af.tol\": 0.00013674561074552365, \"0:6b349c1a679a451619b110af.max_iter\": 2028, \"0:6b349c1a679a451619b110af.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 670, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349c1a679a451619b110af\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.021473213000036, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349c1a679a451619b110af.c\": 0.010625094963538684, \"0:6b349c1a679a451619b110af.kernel\": \"linear\", \"0:6b349c1a679a451619b110af.shrinking\": true, \"0:6b349c1a679a451619b110af.tol\": 3.8881864731536684e-05, \"0:6b349c1a679a451619b110af.max_iter\": 1508, \"0:6b349c1a679a451619b110af.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 711, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349c1a679a451619b110af\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02180743000008, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:52:26.339Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:52:28.909Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Docker exited with code 137",
+            "createdAt": "2026-12-30T05:52:37.338Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:52:38.312Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:52:40.342Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:53:11.212Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "kill",
+      "attempt": 5,
+      "pipelineId": "6b349c48679a451619b110b6",
+      "state": {
+        "status": "idle",
+        "message": "Docker exited with code 137",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 36.2,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.15481472015381,
+          "sampleCount": 120,
+          "cvDuration": 0.021227066999699673,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349c48679a451619b110b5.c\": 5.790532367538709, \"0:6b349c48679a451619b110b5.kernel\": \"poly\", \"0:6b349c48679a451619b110b5.gamma\": \"auto\", \"0:6b349c48679a451619b110b5.degree\": 3, \"0:6b349c48679a451619b110b5.coef0\": 0.21230295541444763, \"0:6b349c48679a451619b110b5.shrinking\": true, \"0:6b349c48679a451619b110b5.tol\": 0.00013674561074552365, \"0:6b349c48679a451619b110b5.max_iter\": 2028, \"0:6b349c48679a451619b110b5.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 668, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349c48679a451619b110b5\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022613182999976, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349c48679a451619b110b5.c\": 0.010625094963538684, \"0:6b349c48679a451619b110b5.kernel\": \"linear\", \"0:6b349c48679a451619b110b5.shrinking\": true, \"0:6b349c48679a451619b110b5.tol\": 3.8881864731536684e-05, \"0:6b349c48679a451619b110b5.max_iter\": 1508, \"0:6b349c48679a451619b110b5.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 713, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349c48679a451619b110b5\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02235728200003, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:53:12.156Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:53:14.578Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Docker exited with code 137",
+            "createdAt": "2026-12-30T05:53:25.643Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:53:26.617Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:53:28.647Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:53:59.643Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_interrupted_state",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "після переривання: idle, причина в історії, без результату",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_retry_allowed",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "сервер прийняв повторний запуск",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_retry_completed",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "повторний запуск завершено",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_single_result",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "один результат; запізнілий звіт перерваного виконання відхилено",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_retry",
+      "metric": "completed_share",
+      "value": 100,
+      "unit": "%",
+      "sample_count": 5,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "kill_retry",
+      "metric": "time_to_completion",
+      "value": 36.2,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 2,
+      "operation": "kill_retry",
+      "metric": "time_to_completion",
+      "value": 36.3,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 3,
+      "operation": "kill_retry",
+      "metric": "time_to_completion",
+      "value": 36.2,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 4,
+      "operation": "kill_retry",
+      "metric": "time_to_completion",
+      "value": 36.3,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 5,
+      "operation": "kill_retry",
+      "metric": "time_to_completion",
+      "value": 36.2,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/kill.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "kill_retry",
+      "metric": "time_to_completion_median",
+      "value": 36.2,
+      "unit": "s",
+      "sample_count": 5,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/recovery/kill.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:54:00.370Z"
+}

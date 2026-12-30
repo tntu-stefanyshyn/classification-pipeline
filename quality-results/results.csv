@@ -1,0 +1,315 @@
+scenario,platform,concurrent_sessions,run,operation,metric,value,unit,sample_count,status,notes,evidence_file
+client,windows,,,install,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client,macos,,,package_build,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client,macos,,,install,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client,macos,,,launch,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client,macos,,,connect_server,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client,macos,,,open_experiment,criterion_met,1,bool,,pass,підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає,raw/author/report.record.json
+client_docker,linux-x64,,1,launch,criterion_met,1,bool,1,pass,клієнт запущено з теки збірки,raw/client-docker/run.record.json
+client_docker,linux-x64,,1,sign_in,criterion_met,1,bool,1,pass,вхід на тестовий сервер,raw/client-docker/run.record.json
+client_docker,linux-x64,,1,start,criterion_met,1,bool,1,pass,обчислення запущено кнопкою «Перейти до обчислень»,raw/client-docker/run.record.json
+client_docker,linux-x64,,1,complete,criterion_met,1,bool,1,pass,клієнт показав стан «Завершено»,raw/client-docker/run.record.json
+client_docker,linux-x64,,1,show_result,criterion_met,1,bool,1,pass,"вікно результатів показує метрики, збережені на сервері",raw/client-docker/run.record.json
+client_docker,linux-x64,,1,complete,time_to_completion,40,s,1,measured,від натискання кнопки до стану «Завершено» у вікні клієнта,raw/client-docker/run.record.json
+client,linux-x64,,1,package_build,criterion_met,1,bool,1,pass,пакет зібрано,raw/client/linux.record.json
+client,linux-x64,,1,package_build,duration,47.6,s,1,measured,,raw/client/linux.record.json
+client,linux-x64,,1,install,criterion_met,1,bool,1,pass,пакет встановлено,raw/client/linux.record.json
+client,linux-x64,,1,install,duration,26.7,s,1,measured,,raw/client/linux.record.json
+client,linux-x64,,1,launch,criterion_met,1,bool,1,pass,вікно клієнта відкрилося; --no-sandbox,raw/client/linux.record.json
+client,linux-x64,,1,launch,duration,0.6,s,1,measured,,raw/client/linux.record.json
+client,linux-x64,,1,connect_server,criterion_met,1,bool,1,pass,вхід на тестовий сервер через форму,raw/client/linux.record.json
+client,linux-x64,,1,connect_server,duration,0.3,s,1,measured,,raw/client/linux.record.json
+client,linux-x64,,1,open_experiment,criterion_met,1,bool,1,pass,тестовий експеримент і його рейтинг показано,raw/client/linux.record.json
+client,linux-x64,,1,open_experiment,duration,0.5,s,1,measured,,raw/client/linux.record.json
+client,windows-x64,,1,package_build,criterion_met,1,bool,1,pass,пакет зібрано,raw/client/windows.record.json
+client,windows-x64,,1,package_build,duration,58.1,s,1,measured,,raw/client/windows.record.json
+client,windows-x64,,1,launch,criterion_met,1,bool,1,pass,"вікно клієнта відкрилося; запущено з теки збірки, без встановлення",raw/client/windows.record.json
+client,windows-x64,,1,launch,duration,0.6,s,1,measured,,raw/client/windows.record.json
+client,windows-x64,,1,connect_server,criterion_met,1,bool,1,pass,вхід на тестовий сервер через форму,raw/client/windows.record.json
+client,windows-x64,,1,connect_server,duration,0.3,s,1,measured,,raw/client/windows.record.json
+client,windows-x64,,1,open_experiment,criterion_met,1,bool,1,pass,тестовий експеримент і його рейтинг показано,raw/client/windows.record.json
+client,windows-x64,,1,open_experiment,duration,0.5,s,1,measured,,raw/client/windows.record.json
+api_load,linux-x64,1,1,open_experiment,requests,97,count,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,open_experiment,response_time_p50,8.13,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,open_experiment,response_time_p95,13.35,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,open_experiment,error_rate,0,%,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,open_experiment,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,computation_status,requests,97,count,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,computation_status,response_time_p50,41.56,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,computation_status,response_time_p95,60.71,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,computation_status,error_rate,0,%,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,computation_status,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,view_ranking,requests,97,count,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,view_ranking,response_time_p50,32.79,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,view_ranking,response_time_p95,47.51,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,view_ranking,error_rate,0,%,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,view_ranking,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,all,requests,291,count,291,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,all,response_time_p50,32.51,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,all,response_time_p95,57.79,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,all,error_rate,0,%,291,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,1,all,request_rate,0.97,requests/s,291,measured,,raw/load/sessions-001-run-1.csv
+api_load,linux-x64,1,2,open_experiment,requests,97,count,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,open_experiment,response_time_p50,8.19,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,open_experiment,response_time_p95,13.13,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,open_experiment,error_rate,0,%,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,open_experiment,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,computation_status,requests,97,count,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,computation_status,response_time_p50,41.58,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,computation_status,response_time_p95,60.62,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,computation_status,error_rate,0,%,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,computation_status,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,view_ranking,requests,97,count,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,view_ranking,response_time_p50,32.28,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,view_ranking,response_time_p95,47.25,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,view_ranking,error_rate,0,%,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,view_ranking,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,all,requests,291,count,291,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,all,response_time_p50,32.28,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,all,response_time_p95,56.83,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,all,error_rate,0,%,291,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,2,all,request_rate,0.97,requests/s,291,measured,,raw/load/sessions-001-run-2.csv
+api_load,linux-x64,1,3,open_experiment,requests,97,count,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,open_experiment,response_time_p50,7.2,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,open_experiment,response_time_p95,13.08,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,open_experiment,error_rate,0,%,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,open_experiment,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,computation_status,requests,97,count,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,computation_status,response_time_p50,40.18,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,computation_status,response_time_p95,58.9,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,computation_status,error_rate,0,%,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,computation_status,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,view_ranking,requests,97,count,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,view_ranking,response_time_p50,32.49,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,view_ranking,response_time_p95,46.5,ms,97,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,view_ranking,error_rate,0,%,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,view_ranking,request_rate,0.323,requests/s,97,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,all,requests,291,count,291,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,all,response_time_p50,32.19,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,all,response_time_p95,56.6,ms,291,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,all,error_rate,0,%,291,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,1,3,all,request_rate,0.97,requests/s,291,measured,,raw/load/sessions-001-run-3.csv
+api_load,linux-x64,50,1,open_experiment,requests,4914,count,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,open_experiment,response_time_p50,3.82,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,open_experiment,response_time_p95,12.17,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,open_experiment,error_rate,0,%,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,open_experiment,request_rate,16.38,requests/s,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,computation_status,requests,4914,count,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,computation_status,response_time_p50,22.98,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,computation_status,response_time_p95,25.61,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,computation_status,error_rate,0,%,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,computation_status,request_rate,16.38,requests/s,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,view_ranking,requests,4914,count,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,view_ranking,response_time_p50,22.51,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,view_ranking,response_time_p95,25.07,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,view_ranking,error_rate,0,%,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,view_ranking,request_rate,16.38,requests/s,4914,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,all,requests,14742,count,14742,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,all,response_time_p50,22.03,ms,14742,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,all,response_time_p95,24.88,ms,14742,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,all,error_rate,0,%,14742,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,1,all,request_rate,49.14,requests/s,14742,measured,,raw/load/sessions-050-run-1.csv
+api_load,linux-x64,50,2,open_experiment,requests,4915,count,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,open_experiment,response_time_p50,3.75,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,open_experiment,response_time_p95,13.28,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,open_experiment,error_rate,0,%,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,open_experiment,request_rate,16.383,requests/s,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,computation_status,requests,4915,count,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,computation_status,response_time_p50,22.99,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,computation_status,response_time_p95,25.72,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,computation_status,error_rate,0,%,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,computation_status,request_rate,16.383,requests/s,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,view_ranking,requests,4915,count,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,view_ranking,response_time_p50,22.49,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,view_ranking,response_time_p95,25.08,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,view_ranking,error_rate,0,%,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,view_ranking,request_rate,16.383,requests/s,4915,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,all,requests,14745,count,14745,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,all,response_time_p50,21.97,ms,14745,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,all,response_time_p95,24.93,ms,14745,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,all,error_rate,0,%,14745,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,2,all,request_rate,49.15,requests/s,14745,measured,,raw/load/sessions-050-run-2.csv
+api_load,linux-x64,50,3,open_experiment,requests,4914,count,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,open_experiment,response_time_p50,3.77,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,open_experiment,response_time_p95,12.64,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,open_experiment,error_rate,0,%,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,open_experiment,request_rate,16.38,requests/s,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,computation_status,requests,4914,count,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,computation_status,response_time_p50,23.46,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,computation_status,response_time_p95,26.41,ms,4914,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,computation_status,error_rate,0,%,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,computation_status,request_rate,16.38,requests/s,4914,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,view_ranking,requests,4915,count,4915,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,view_ranking,response_time_p50,22.89,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,view_ranking,response_time_p95,25.96,ms,4915,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,view_ranking,error_rate,0,%,4915,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,view_ranking,request_rate,16.383,requests/s,4915,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,all,requests,14743,count,14743,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,all,response_time_p50,22.36,ms,14743,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,all,response_time_p95,25.68,ms,14743,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,all,error_rate,0,%,14743,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,50,3,all,request_rate,49.143,requests/s,14743,measured,,raw/load/sessions-050-run-3.csv
+api_load,linux-x64,100,1,open_experiment,requests,4694,count,4694,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,open_experiment,response_time_p50,597.8,ms,4694,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,open_experiment,response_time_p95,914.28,ms,4694,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,open_experiment,error_rate,0,%,4694,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,open_experiment,request_rate,15.647,requests/s,4694,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,computation_status,requests,4707,count,4707,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,computation_status,response_time_p50,1315.69,ms,4707,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,computation_status,response_time_p95,1531.35,ms,4707,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,computation_status,error_rate,0,%,4707,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,computation_status,request_rate,15.69,requests/s,4707,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,view_ranking,requests,4689,count,4689,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,view_ranking,response_time_p50,1455.39,ms,4689,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,view_ranking,response_time_p95,1584.74,ms,4689,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,view_ranking,error_rate,0,%,4689,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,view_ranking,request_rate,15.63,requests/s,4689,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,all,requests,14090,count,14090,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,all,response_time_p50,1309.11,ms,14090,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,all,response_time_p95,1549.21,ms,14090,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,all,error_rate,0,%,14090,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,1,all,request_rate,46.967,requests/s,14090,measured,,raw/load/sessions-100-run-1.csv
+api_load,linux-x64,100,2,open_experiment,requests,4444,count,4444,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,open_experiment,response_time_p50,816.12,ms,4444,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,open_experiment,response_time_p95,1252.29,ms,4444,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,open_experiment,error_rate,0,%,4444,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,open_experiment,request_rate,14.813,requests/s,4444,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,computation_status,requests,4450,count,4450,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,computation_status,response_time_p50,1388.06,ms,4450,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,computation_status,response_time_p95,1711.22,ms,4450,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,computation_status,error_rate,0,%,4450,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,computation_status,request_rate,14.833,requests/s,4450,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,view_ranking,requests,4447,count,4447,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,view_ranking,response_time_p50,1555.65,ms,4447,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,view_ranking,response_time_p95,1664.39,ms,4447,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,view_ranking,error_rate,0,%,4447,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,view_ranking,request_rate,14.823,requests/s,4447,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,all,requests,13341,count,13341,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,all,response_time_p50,1374.11,ms,13341,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,all,response_time_p95,1644.53,ms,13341,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,all,error_rate,0,%,13341,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,2,all,request_rate,44.47,requests/s,13341,measured,,raw/load/sessions-100-run-2.csv
+api_load,linux-x64,100,3,open_experiment,requests,4639,count,4639,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,open_experiment,response_time_p50,646.77,ms,4639,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,open_experiment,response_time_p95,921.33,ms,4639,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,open_experiment,error_rate,0,%,4639,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,open_experiment,request_rate,15.463,requests/s,4639,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,computation_status,requests,4638,count,4638,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,computation_status,response_time_p50,1329.67,ms,4638,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,computation_status,response_time_p95,1528.34,ms,4638,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,computation_status,error_rate,0,%,4638,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,computation_status,request_rate,15.46,requests/s,4638,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,view_ranking,requests,4635,count,4635,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,view_ranking,response_time_p50,1480.21,ms,4635,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,view_ranking,response_time_p95,1574.51,ms,4635,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,view_ranking,error_rate,0,%,4635,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,view_ranking,request_rate,15.45,requests/s,4635,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,all,requests,13912,count,13912,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,all,response_time_p50,1323.02,ms,13912,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,all,response_time_p95,1550.32,ms,13912,measured,перцентилі (найближчий ранг) — лише за успішними відповідями стабільної фази,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,all,error_rate,0,%,13912,measured,,raw/load/sessions-100-run-3.csv
+api_load,linux-x64,100,3,all,request_rate,46.373,requests/s,13912,measured,,raw/load/sessions-100-run-3.csv
+queue,linux-x64,,1,claim,tasks_added,128,count,128,measured,,raw/queue/claims.record.json
+queue,linux-x64,,1,claim,tasks_claimed_once,128,count,128,measured,,raw/queue/claims.record.json
+queue,linux-x64,,1,claim,tasks_duplicated,0,count,128,measured,,raw/queue/claims.record.json
+queue,linux-x64,,1,claim,tasks_lost,0,count,128,measured,,raw/queue/claims.record.json
+queue,linux-x64,,1,claim,workers,8,count,128,measured,,raw/queue/claims.record.json
+queue,linux-x64,,1,claim,criterion_met,1,bool,128,pass,кожне завдання видано рівно один раз,raw/queue/claims.record.json
+queue,linux-x64,,1,save_result,criterion_met,1,bool,128,pass,завершених завдань зі збереженим результатом: 128,raw/queue/claims.record.json
+recovery,linux-x64,,,kill_interrupted_state,criterion_met,1,bool,5,pass,"після переривання: idle, причина в історії, без результату",raw/recovery/kill.record.json
+recovery,linux-x64,,,kill_retry_allowed,criterion_met,1,bool,5,pass,сервер прийняв повторний запуск,raw/recovery/kill.record.json
+recovery,linux-x64,,,kill_retry_completed,criterion_met,1,bool,5,pass,повторний запуск завершено,raw/recovery/kill.record.json
+recovery,linux-x64,,,kill_single_result,criterion_met,1,bool,5,pass,один результат; запізнілий звіт перерваного виконання відхилено,raw/recovery/kill.record.json
+recovery,linux-x64,,,kill_retry,completed_share,100,%,5,measured,,raw/recovery/kill.record.json
+recovery,linux-x64,,1,kill_retry,time_to_completion,36.2,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/kill.record.json
+recovery,linux-x64,,2,kill_retry,time_to_completion,36.3,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/kill.record.json
+recovery,linux-x64,,3,kill_retry,time_to_completion,36.2,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/kill.record.json
+recovery,linux-x64,,4,kill_retry,time_to_completion,36.3,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/kill.record.json
+recovery,linux-x64,,5,kill_retry,time_to_completion,36.2,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/kill.record.json
+recovery,linux-x64,,,kill_retry,time_to_completion_median,36.2,s,5,measured,,raw/recovery/kill.record.json
+recovery,linux-x64,,,stop_interrupted_state,criterion_met,1,bool,5,pass,"після переривання: idle, причина в історії, без результату",raw/recovery/stop.record.json
+recovery,linux-x64,,,stop_retry_allowed,criterion_met,1,bool,5,pass,сервер прийняв повторний запуск,raw/recovery/stop.record.json
+recovery,linux-x64,,,stop_retry_completed,criterion_met,1,bool,5,pass,повторний запуск завершено,raw/recovery/stop.record.json
+recovery,linux-x64,,,stop_single_result,criterion_met,1,bool,5,pass,один результат; запізнілий звіт перерваного виконання відхилено,raw/recovery/stop.record.json
+recovery,linux-x64,,,stop_retry,completed_share,100,%,5,measured,,raw/recovery/stop.record.json
+recovery,linux-x64,,1,stop_retry,time_to_completion,60.4,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/stop.record.json
+recovery,linux-x64,,2,stop_retry,time_to_completion,60.4,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/stop.record.json
+recovery,linux-x64,,3,stop_retry,time_to_completion,60.4,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/stop.record.json
+recovery,linux-x64,,4,stop_retry,time_to_completion,60.4,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/stop.record.json
+recovery,linux-x64,,5,stop_retry,time_to_completion,59.4,s,1,measured,від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв),raw/recovery/stop.record.json
+recovery,linux-x64,,,stop_retry,time_to_completion_median,60.4,s,5,measured,,raw/recovery/stop.record.json
+regression,linux-x64,,1,backend_tests,tests_total,379,count,379,measured,,raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,tests_passed,379,count,379,measured,,raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,tests_failed,0,count,379,measured,,raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,tests_skipped,0,count,379,measured,,raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,criterion_met,1,bool,379,pass,код завершення 0,raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,line_coverage,92.54,%,379,measured,"усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %; файлів: 133/141",raw/regression/backend.log
+regression,linux-x64,,1,backend_tests,line_coverage_loaded_files,96.86,%,379,measured,"лише файли, завантажені тестами",raw/regression/backend.log
+regression,linux-x64,,1,compute_tests,tests_total,92,count,92,measured,,raw/regression/compute.log
+regression,linux-x64,,1,compute_tests,tests_passed,92,count,92,measured,,raw/regression/compute.log
+regression,linux-x64,,1,compute_tests,tests_failed,0,count,92,measured,,raw/regression/compute.log
+regression,linux-x64,,1,compute_tests,tests_skipped,0,count,92,measured,,raw/regression/compute.log
+regression,linux-x64,,1,compute_tests,criterion_met,1,bool,92,pass,код завершення 0,raw/regression/compute.log
+regression,linux-x64,,1,compute_tests,line_coverage,91.41,%,92,measured,"модулі aws_jobs, завантажені тестами (Python trace --missing); самі тести не враховано; файлів: 10",raw/regression/compute.log
+regression,linux-x64,,1,desktop_tests,tests_total,181,count,181,measured,,raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,tests_passed,181,count,181,measured,,raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,tests_failed,0,count,181,measured,,raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,tests_skipped,0,count,181,measured,,raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,criterion_met,1,bool,181,pass,код завершення 0,raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,line_coverage,74.78,%,181,measured,"усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %; файлів: 151/249",raw/regression/desktop.log
+regression,linux-x64,,1,desktop_tests,line_coverage_loaded_files,89.84,%,181,measured,"лише файли, завантажені тестами",raw/regression/desktop.log
+optimization_enumeration,linux-x64,,1,full_enumeration,problems_checked,8,count,8,measured,"повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",raw/regression/enumeration.record.json
+optimization_enumeration,linux-x64,,1,full_enumeration,problems_matched,8,count,8,measured,"повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",raw/regression/enumeration.record.json
+optimization_enumeration,linux-x64,,1,full_enumeration,criterion_met,1,bool,8,pass,"повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",raw/regression/enumeration.record.json
+optimization_enumeration,linux-x64,,1,all_configurations,problems_checked,200,count,200,measured,"перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",raw/regression/enumeration.record.json
+optimization_enumeration,linux-x64,,1,all_configurations,problems_matched,200,count,200,measured,"перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",raw/regression/enumeration.record.json
+optimization_enumeration,linux-x64,,1,all_configurations,criterion_met,1,bool,200,pass,"перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",raw/regression/enumeration.record.json
+test_groups,linux-x64,,1,functional,tests_total,645,count,645,measured,"усі тести чотирьох наборів, крім тестів доступу",raw/regression/groups.record.json
+test_groups,linux-x64,,1,functional,tests_passed,645,count,645,measured,"усі тести чотирьох наборів, крім тестів доступу",raw/regression/groups.record.json
+test_groups,linux-x64,,1,functional,tests_failed,0,count,645,measured,"усі тести чотирьох наборів, крім тестів доступу",raw/regression/groups.record.json
+test_groups,linux-x64,,1,functional,tests_skipped,0,count,645,measured,"усі тести чотирьох наборів, крім тестів доступу",raw/regression/groups.record.json
+test_groups,linux-x64,,1,functional,criterion_met,1,bool,645,pass,"усі тести чотирьох наборів, крім тестів доступу",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control,tests_total,42,count,42,measured,"усі тести доступу, кожен один раз",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control,tests_passed,42,count,42,measured,"усі тести доступу, кожен один раз",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control,tests_failed,0,count,42,measured,"усі тести доступу, кожен один раз",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control,tests_skipped,0,count,42,measured,"усі тести доступу, кожен один раз",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control,criterion_met,1,bool,42,pass,"усі тести доступу, кожен один раз",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_owner,tests_total,25,count,25,measured,права власника: власник і служба виконують дозволені їм операції,raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_owner,tests_passed,25,count,25,measured,права власника: власник і служба виконують дозволені їм операції,raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_owner,tests_failed,0,count,25,measured,права власника: власник і служба виконують дозволені їм операції,raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_owner,tests_skipped,0,count,25,measured,права власника: власник і служба виконують дозволені їм операції,raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_owner,criterion_met,1,bool,25,pass,права власника: власник і служба виконують дозволені їм операції,raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_denied,tests_total,38,count,38,measured,"відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_denied,tests_passed,38,count,38,measured,"відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_denied,tests_failed,0,count,38,measured,"відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_denied,tests_skipped,0,count,38,measured,"відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",raw/regression/groups.record.json
+test_groups,linux-x64,,1,access_control_denied,criterion_met,1,bool,38,pass,"відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",raw/regression/groups.record.json
+test_groups,linux-x64,,1,queue,tests_total,6,count,6,measured,видача завдань черги,raw/regression/groups.record.json
+test_groups,linux-x64,,1,queue,tests_passed,6,count,6,measured,видача завдань черги,raw/regression/groups.record.json
+test_groups,linux-x64,,1,queue,tests_failed,0,count,6,measured,видача завдань черги,raw/regression/groups.record.json
+test_groups,linux-x64,,1,queue,tests_skipped,0,count,6,measured,видача завдань черги,raw/regression/groups.record.json
+test_groups,linux-x64,,1,queue,criterion_met,1,bool,6,pass,видача завдань черги,raw/regression/groups.record.json
+test_groups,linux-x64,,1,rerun,tests_total,7,count,7,measured,переривання й повторне виконання,raw/regression/groups.record.json
+test_groups,linux-x64,,1,rerun,tests_passed,7,count,7,measured,переривання й повторне виконання,raw/regression/groups.record.json
+test_groups,linux-x64,,1,rerun,tests_failed,0,count,7,measured,переривання й повторне виконання,raw/regression/groups.record.json
+test_groups,linux-x64,,1,rerun,tests_skipped,0,count,7,measured,переривання й повторне виконання,raw/regression/groups.record.json
+test_groups,linux-x64,,1,rerun,criterion_met,1,bool,7,pass,переривання й повторне виконання,raw/regression/groups.record.json
+test_groups,linux-x64,,1,result_saving,tests_total,6,count,6,measured,збереження одного результату,raw/regression/groups.record.json
+test_groups,linux-x64,,1,result_saving,tests_passed,6,count,6,measured,збереження одного результату,raw/regression/groups.record.json
+test_groups,linux-x64,,1,result_saving,tests_failed,0,count,6,measured,збереження одного результату,raw/regression/groups.record.json
+test_groups,linux-x64,,1,result_saving,tests_skipped,0,count,6,measured,збереження одного результату,raw/regression/groups.record.json
+test_groups,linux-x64,,1,result_saving,criterion_met,1,bool,6,pass,збереження одного результату,raw/regression/groups.record.json
+regression,linux-x64,,1,optimization_tests,tests_total,35,count,35,measured,,raw/regression/optimization.log
+regression,linux-x64,,1,optimization_tests,tests_passed,35,count,35,measured,,raw/regression/optimization.log
+regression,linux-x64,,1,optimization_tests,tests_failed,0,count,35,measured,,raw/regression/optimization.log
+regression,linux-x64,,1,optimization_tests,tests_skipped,0,count,35,measured,,raw/regression/optimization.log
+regression,linux-x64,,1,optimization_tests,criterion_met,1,bool,35,pass,код завершення 0,raw/regression/optimization.log
+regression,linux-x64,,1,optimization_tests,line_coverage,92.02,%,35,measured,"модулі aws_jobs, завантажені тестами (Python trace --missing); самі тести не враховано; файлів: 6",raw/regression/optimization.log
+usability,,,,create_experiment,independent_share,,%,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,create_experiment,completion_time_median,,s,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,configure_pipeline,independent_share,,%,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,configure_pipeline,completion_time_median,,s,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,find_best,independent_share,,%,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,find_best,completion_time_median,,s,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,all,independent_share,,%,0,not_run,немає спостережень,raw/usability/observations.csv
+usability,,,,all,completion_time_median,,s,0,not_run,немає спостережень,raw/usability/observations.csv

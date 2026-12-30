@@ -12,3 +12,5 @@ aws-jobs/.pytest_cache
 aws-jobs/.ruff_cache
 backend/schema.gql
 desktop/schema.graphql
+# Generated reports and logs
+quality-results/

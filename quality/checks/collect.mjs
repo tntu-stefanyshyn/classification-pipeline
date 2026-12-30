@@ -1,7 +1,12 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describeCommit, describeComponents, describeMachine } from '../lib/environment.mjs';
+import {
+  describeCommit,
+  describeComponents,
+  describeMachine,
+  tryRun,
+} from '../lib/environment.mjs';
 import { accountsFile, log, readInstanceEnv, readOptions, root } from '../lib/options.mjs';
 import { COLUMNS, readRecords, toCsv, toRow } from '../lib/records.mjs';
 import { addSecret, redact } from '../lib/redact.mjs';
@@ -266,6 +271,8 @@ const describeEnvironment = (records, options) => {
   return {
     trial: options.trial,
     generatedAt: new Date().toISOString(),
+    // The person who made the report, as git knows them; the e-mail stays out.
+    runBy: tryRun('git', ['config', 'user.name'], { cwd: root }),
     ...describeCommit(),
     commitsOfRecords: [...new Set(records.map(({ record }) => record.commit))],
     components: describeComponents(),
@@ -363,6 +370,21 @@ export const collect = (argv) => {
           .map(([name, version]) => `${name} ${version}`)
           .join(', ')}`,
       ].join('\n'),
+      '## Хто і коли запускав',
+      `Запустив: ${environment.runBy ?? 'невідомо'}. Час указано в UTC.`,
+      table(
+        ['Перевірка', 'Завершено', 'Машина', 'Доказ'],
+        environment.scenarios
+          .toSorted((a, b) => a.finishedAt.localeCompare(b.finishedAt))
+          .map(({ scenario, finishedAt, platform, os, evidence, parameters }) => [
+            parameters?.concurrentSessions
+              ? `${scenario}, ${parameters.concurrentSessions} сеансів, повтор ${parameters.run}`
+              : scenario,
+            finishedAt.slice(0, 16).replace('T', ' '),
+            platform === os ? platform : `${platform}, ${os}`,
+            evidence,
+          ])
+      ),
       '## Усі тести програми',
       renderTests(records, options.resultsDir) || 'Ще не виконано.',
       '',

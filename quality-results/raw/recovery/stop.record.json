@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "recovery",
+  "startedAt": "2026-12-30T05:44:27.342Z",
+  "parameters": {
+    "attempts": 5,
+    "method": "stop",
+    "interruptAfterSeconds": 10,
+    "retryTimeoutMs": 900000,
+    "folds": 2,
+    "searchMinutes": 1
+  },
+  "attempts": [
+    {
+      "method": "stop",
+      "attempt": 1,
+      "pipelineId": "6b349a3b679a451619b11080",
+      "state": {
+        "status": "idle",
+        "message": "Зупинено користувачем",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 60.4,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.16283941268921,
+          "sampleCount": 120,
+          "cvDuration": 0.019460699000092063,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349a3b679a451619b1107f.c\": 5.790532367538709, \"0:6b349a3b679a451619b1107f.kernel\": \"poly\", \"0:6b349a3b679a451619b1107f.gamma\": \"auto\", \"0:6b349a3b679a451619b1107f.degree\": 3, \"0:6b349a3b679a451619b1107f.coef0\": 0.21230295541444763, \"0:6b349a3b679a451619b1107f.shrinking\": true, \"0:6b349a3b679a451619b1107f.tol\": 0.00013674561074552365, \"0:6b349a3b679a451619b1107f.max_iter\": 2028, \"0:6b349a3b679a451619b1107f.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 664, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349a3b679a451619b1107f\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022290739000027, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349a3b679a451619b1107f.c\": 0.010625094963538684, \"0:6b349a3b679a451619b1107f.kernel\": \"linear\", \"0:6b349a3b679a451619b1107f.shrinking\": true, \"0:6b349a3b679a451619b1107f.tol\": 3.8881864731536684e-05, \"0:6b349a3b679a451619b1107f.max_iter\": 1508, \"0:6b349a3b679a451619b1107f.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 704, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349a3b679a451619b1107f\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.022701401000177, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:44:27.366Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:44:27.913Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Зупинено користувачем",
+            "createdAt": "2026-12-30T05:44:38.405Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:44:38.419Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:45:02.361Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:45:33.376Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "stop",
+      "attempt": 2,
+      "pipelineId": "6b349a7d679a451619b11086",
+      "state": {
+        "status": "idle",
+        "message": "Зупинено користувачем",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 60.4,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.08002257347107,
+          "sampleCount": 120,
+          "cvDuration": 0.019421470999986923,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349a7d679a451619b11085.c\": 5.790532367538709, \"0:6b349a7d679a451619b11085.kernel\": \"poly\", \"0:6b349a7d679a451619b11085.gamma\": \"auto\", \"0:6b349a7d679a451619b11085.degree\": 3, \"0:6b349a7d679a451619b11085.coef0\": 0.21230295541444763, \"0:6b349a7d679a451619b11085.shrinking\": true, \"0:6b349a7d679a451619b11085.tol\": 0.00013674561074552365, \"0:6b349a7d679a451619b11085.max_iter\": 2028, \"0:6b349a7d679a451619b11085.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 669, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349a7d679a451619b11085\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02178935200004, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349a7d679a451619b11085.c\": 0.010625094963538684, \"0:6b349a7d679a451619b11085.kernel\": \"linear\", \"0:6b349a7d679a451619b11085.shrinking\": true, \"0:6b349a7d679a451619b11085.tol\": 3.8881864731536684e-05, \"0:6b349a7d679a451619b11085.max_iter\": 1508, \"0:6b349a7d679a451619b11085.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 710, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349a7d679a451619b11085\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.020966735000002, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:45:33.922Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:45:36.746Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Зупинено користувачем",
+            "createdAt": "2026-12-30T05:45:44.473Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:45:44.484Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:46:08.493Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:46:39.437Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "stop",
+      "attempt": 3,
+      "pipelineId": "6b349abf679a451619b1108c",
+      "state": {
+        "status": "idle",
+        "message": "Зупинено користувачем",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 60.4,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.085464239120483,
+          "sampleCount": 120,
+          "cvDuration": 0.018320431000120152,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349abf679a451619b1108b.c\": 5.790532367538709, \"0:6b349abf679a451619b1108b.kernel\": \"poly\", \"0:6b349abf679a451619b1108b.gamma\": \"auto\", \"0:6b349abf679a451619b1108b.degree\": 3, \"0:6b349abf679a451619b1108b.coef0\": 0.21230295541444763, \"0:6b349abf679a451619b1108b.shrinking\": true, \"0:6b349abf679a451619b1108b.tol\": 0.00013674561074552365, \"0:6b349abf679a451619b1108b.max_iter\": 2028, \"0:6b349abf679a451619b1108b.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 665, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349abf679a451619b1108b\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02185845500003, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349abf679a451619b1108b.c\": 0.010625094963538684, \"0:6b349abf679a451619b1108b.kernel\": \"linear\", \"0:6b349abf679a451619b1108b.shrinking\": true, \"0:6b349abf679a451619b1108b.tol\": 3.8881864731536684e-05, \"0:6b349abf679a451619b1108b.max_iter\": 1508, \"0:6b349abf679a451619b1108b.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 707, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349abf679a451619b1108b\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.021141483000065, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:46:39.963Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:46:42.841Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Зупинено користувачем",
+            "createdAt": "2026-12-30T05:46:53.001Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:46:53.012Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:47:17.190Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:47:47.981Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "stop",
+      "attempt": 4,
+      "pipelineId": "6b349b04679a451619b11092",
+      "state": {
+        "status": "idle",
+        "message": "Зупинено користувачем",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 60.4,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.087931156158447,
+          "sampleCount": 120,
+          "cvDuration": 0.017806292000159374,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b04679a451619b11091.c\": 5.790532367538709, \"0:6b349b04679a451619b11091.kernel\": \"poly\", \"0:6b349b04679a451619b11091.gamma\": \"auto\", \"0:6b349b04679a451619b11091.degree\": 3, \"0:6b349b04679a451619b11091.coef0\": 0.21230295541444763, \"0:6b349b04679a451619b11091.shrinking\": true, \"0:6b349b04679a451619b11091.tol\": 0.00013674561074552365, \"0:6b349b04679a451619b11091.max_iter\": 2028, \"0:6b349b04679a451619b11091.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 665, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b04679a451619b11091\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.020242847999953, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b04679a451619b11091.c\": 0.010625094963538684, \"0:6b349b04679a451619b11091.kernel\": \"linear\", \"0:6b349b04679a451619b11091.shrinking\": true, \"0:6b349b04679a451619b11091.tol\": 3.8881864731536684e-05, \"0:6b349b04679a451619b11091.max_iter\": 1508, \"0:6b349b04679a451619b11091.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 711, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b04679a451619b11091\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.023616115000095, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:47:48.464Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:47:51.405Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Зупинено користувачем",
+            "createdAt": "2026-12-30T05:48:01.535Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:48:01.544Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:48:25.790Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:48:56.634Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    },
+    {
+      "method": "stop",
+      "attempt": 5,
+      "pipelineId": "6b349b49679a451619b11098",
+      "state": {
+        "status": "idle",
+        "message": "Зупинено користувачем",
+        "hasResult": false
+      },
+      "interruptedState": true,
+      "retryAllowed": true,
+      "completed": true,
+      "retrySeconds": 59.4,
+      "single": true,
+      "details": {
+        "runs": 1,
+        "completions": 1,
+        "staleReportAccepted": false,
+        "firstExecutionId": "1",
+        "lastExecutionId": "2",
+        "result": {
+          "accuracyScores": [
+            0.9583333333333334,
+            0.9583333333333334
+          ],
+          "f1Scores": [
+            0.9582608695652174,
+            0.9582608695652174
+          ],
+          "rocAucScores": [
+            1,
+            1
+          ],
+          "duration": 29.096034049987793,
+          "sampleCount": 120,
+          "cvDuration": 0.018551568000248153,
+          "completedFoldCount": 2,
+          "hyperparameterSearch": "{\"method\": \"optuna.TPESampler\", \"budgetSeconds\": 60.0, \"folds\": [{\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b48679a451619b11097.c\": 5.790532367538709, \"0:6b349b48679a451619b11097.kernel\": \"poly\", \"0:6b349b48679a451619b11097.gamma\": \"auto\", \"0:6b349b48679a451619b11097.degree\": 3, \"0:6b349b48679a451619b11097.coef0\": 0.21230295541444763, \"0:6b349b48679a451619b11097.shrinking\": true, \"0:6b349b48679a451619b11097.tol\": 0.00013674561074552365, \"0:6b349b48679a451619b11097.max_iter\": 2028, \"0:6b349b48679a451619b11097.class_weight\": \"none\"}, \"bestScore\": 0.9921841058433801, \"completedTrials\": 666, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b48679a451619b11097\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"5.790532367538709\"}, {\"key\": \"kernel\", \"value\": \"poly\"}, {\"key\": \"gamma\", \"value\": \"auto\"}, {\"key\": \"degree\", \"value\": \"3\"}, {\"key\": \"coef0\", \"value\": \"0.21230295541444763\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"0.00013674561074552365\"}, {\"key\": \"max_iter\", \"value\": \"2028\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.02327632599986, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 5.790532367538709, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.21230295541444763, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"auto\", \"kernel\": \"poly\", \"max_iter\": 2028, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 0.00013674561074552365, \"verbose\": false}}, {\"method\": \"optuna.TPESampler\", \"seed\": 0, \"parameters\": {\"0:6b349b48679a451619b11097.c\": 0.010625094963538684, \"0:6b349b48679a451619b11097.kernel\": \"linear\", \"0:6b349b48679a451619b11097.shrinking\": true, \"0:6b349b48679a451619b11097.tol\": 3.8881864731536684e-05, \"0:6b349b48679a451619b11097.max_iter\": 1508, \"0:6b349b48679a451619b11097.class_weight\": \"none\"}, \"bestScore\": 0.9835001561312046, \"completedTrials\": 706, \"failedTrials\": 0, \"terminationReason\": \"timeout\", \"configuration\": {\"path\": [{\"_id\": \"6b349b48679a451619b11097\", \"stage\": \"CLASSIFICATION\", \"technology\": \"SVM\", \"settings\": [{\"key\": \"random_state\", \"value\": \"0\"}, {\"key\": \"c\", \"value\": \"0.010625094963538684\"}, {\"key\": \"kernel\", \"value\": \"linear\"}, {\"key\": \"shrinking\", \"value\": \"true\"}, {\"key\": \"tol\", \"value\": \"3.8881864731536684e-05\"}, {\"key\": \"max_iter\", \"value\": \"1508\"}, {\"key\": \"class_weight\", \"value\": \"none\"}]}], \"innerFolds\": 3, \"scoringWeights\": {\"accuracy\": 0.33333333333333337, \"f1\": 0.33333333333333337, \"rocAuc\": 0.33333333333333337}}, \"durationSeconds\": 30.020444331000135, \"budgetSeconds\": 30.0, \"classifierParameters\": {\"C\": 0.010625094963538684, \"break_ties\": false, \"cache_size\": 200, \"class_weight\": null, \"coef0\": 0.0, \"decision_function_shape\": \"ovr\", \"degree\": 3, \"gamma\": \"scale\", \"kernel\": \"linear\", \"max_iter\": 1508, \"probability\": true, \"random_state\": 0, \"shrinking\": true, \"tol\": 3.8881864731536684e-05, \"verbose\": false}}]}",
+          "__typename": "ComputationResultPayload"
+        },
+        "history": [
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:48:57.004Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:49:00.085Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Зупинено користувачем",
+            "createdAt": "2026-12-30T05:49:08.563Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Перехід у чергу",
+            "createdAt": "2026-12-30T05:49:08.573Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Початок обчислення",
+            "createdAt": "2026-12-30T05:49:34.341Z",
+            "__typename": "PipelineHistoryItem"
+          },
+          {
+            "message": "Завершено",
+            "createdAt": "2026-12-30T05:50:05.216Z",
+            "__typename": "PipelineHistoryItem"
+          }
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_interrupted_state",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "після переривання: idle, причина в історії, без результату",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_retry_allowed",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "сервер прийняв повторний запуск",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_retry_completed",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "повторний запуск завершено",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_single_result",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 5,
+      "status": "pass",
+      "notes": "один результат; запізнілий звіт перерваного виконання відхилено",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_retry",
+      "metric": "completed_share",
+      "value": 100,
+      "unit": "%",
+      "sample_count": 5,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "stop_retry",
+      "metric": "time_to_completion",
+      "value": 60.4,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 2,
+      "operation": "stop_retry",
+      "metric": "time_to_completion",
+      "value": 60.4,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 3,
+      "operation": "stop_retry",
+      "metric": "time_to_completion",
+      "value": 60.4,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 4,
+      "operation": "stop_retry",
+      "metric": "time_to_completion",
+      "value": 60.4,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 5,
+      "operation": "stop_retry",
+      "metric": "time_to_completion",
+      "value": 59.4,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "від повторного запуску до завершення; містить очікування черги й добір параметрів (1 хв)",
+      "evidence_file": "raw/recovery/stop.record.json"
+    },
+    {
+      "scenario": "recovery",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "stop_retry",
+      "metric": "time_to_completion_median",
+      "value": 60.4,
+      "unit": "s",
+      "sample_count": 5,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/recovery/stop.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:50:05.471Z"
+}

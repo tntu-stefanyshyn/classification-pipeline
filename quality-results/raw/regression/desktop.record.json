@@ -1,0 +1,864 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "regression",
+  "suite": "desktop",
+  "command": "npm run test --workspace desktop",
+  "environment": {
+    "mode": "docker",
+    "image": {
+      "name": "eeg-quality-ci",
+      "id": "sha256:70dad0802aed408e6dc314f34b0d4a3ad049c750544dd5d482cc387f34e92066",
+      "created": "2026-12-30T05:54:03.580376054Z"
+    }
+  },
+  "exitCode": 0,
+  "seconds": 2.8,
+  "coverage": {
+    "value": 74.78,
+    "loadedFilesOnly": 89.84,
+    "files": "151/249",
+    "note": "усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %"
+  },
+  "tests": [
+    {
+      "name": "App derives auth state from token and wires router callbacks",
+      "result": "passed"
+    },
+    {
+      "name": "App tells the user when the backend has not confirmed a sign-out",
+      "result": "passed"
+    },
+    {
+      "name": "App passes unauthenticated state when no token is present",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter redirects authenticated users from /login to /app",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter keeps /login accessible without a verified user",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter redirects authenticated users from /register to /app",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter keeps /register accessible without a verified user",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter redirects unauthenticated users away from private routes",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter renders authenticated pages when me query resolves",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter returns null while authenticated me query is loading",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter keeps the user signed in when the me query fails",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter restricts users page for role ADMIN",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter restricts users page for role RESEARCHER",
+      "result": "passed"
+    },
+    {
+      "name": "AppRouter restricts users page for role undefined",
+      "result": "passed"
+    },
+    {
+      "name": "LoginForm submits credentials and reports the session",
+      "result": "passed"
+    },
+    {
+      "name": "RegisterForm submits values and returns the registration session",
+      "result": "passed"
+    },
+    {
+      "name": "LoginPage and RegisterPage render auth cards and cross-links",
+      "result": "passed"
+    },
+    {
+      "name": "LoginPage explains that the session has ended",
+      "result": "passed"
+    },
+    {
+      "name": "the comparison shows the loading label only while a query is pending",
+      "result": "passed"
+    },
+    {
+      "name": "a failed query ends the loading state with a message",
+      "result": "passed"
+    },
+    {
+      "name": "a run that no longer exists ends the loading state with a message",
+      "result": "passed"
+    },
+    {
+      "name": "two paths with the same technologies but different node parameters differ in settings",
+      "result": "passed"
+    },
+    {
+      "name": "a different prediction data share is shown and highlighted",
+      "result": "passed"
+    },
+    {
+      "name": "identical runs have no highlighted settings",
+      "result": "passed"
+    },
+    {
+      "name": "metric rows give the mean per run, the per-fold values and the B - A difference",
+      "result": "passed"
+    },
+    {
+      "name": "confusion matrix cells are compared as row percentages",
+      "result": "passed"
+    },
+    {
+      "name": "equal means with different fold scores are highlighted per fold",
+      "result": "passed"
+    },
+    {
+      "name": "folds that round to the same shown score are not highlighted, a missing fold is",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationCard runs bulk and re-run actions, renders table actions, and previews the graph",
+      "result": "passed"
+    },
+    {
+      "name": "isCurrentExecution notices a newer execution even though the run is still running",
+      "result": "passed"
+    },
+    {
+      "name": "claimExperimentRun refuses a claim that comes without an executionId",
+      "result": "passed"
+    },
+    {
+      "name": "formatTimeAgo reports at least one hour for recent timestamps",
+      "result": "passed"
+    },
+    {
+      "name": "formatTimeAgo switches to days after twenty four hours",
+      "result": "passed"
+    },
+    {
+      "name": "formatTimeAgo returns an empty string for invalid input",
+      "result": "passed"
+    },
+    {
+      "name": "DashboardPage sorts experiments by latest activity and refreshes data sources",
+      "result": "passed"
+    },
+    {
+      "name": "FilesPage handles upload, refresh, delete, and column renderers",
+      "result": "passed"
+    },
+    {
+      "name": "FilesPage blocks deleting a file used by a computing experiment and supports cancel",
+      "result": "passed"
+    },
+    {
+      "name": "ExperimentsPage opens modal, uploads files, submits creation, and navigates rows",
+      "result": "passed"
+    },
+    {
+      "name": "ExperimentDetailsPage saves settings, uploads replacement files, and updates the experiment",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphPaths returns labeled root to leaf paths",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphPaths localizes bilingual labels by locale",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphPaths falls back to Unknown node when label data is missing",
+      "result": "passed"
+    },
+    {
+      "name": "countGraphPaths counts every visible root to leaf combination",
+      "result": "passed"
+    },
+    {
+      "name": "countGraphPaths returns zero when the graph has no roots",
+      "result": "passed"
+    },
+    {
+      "name": "fileValidation accepts csv filenames regardless of case and whitespace",
+      "result": "passed"
+    },
+    {
+      "name": "fileValidation accepts supported csv mime types and empty browser mime type",
+      "result": "passed"
+    },
+    {
+      "name": "fileValidation rejects non-csv filename or unsupported mime type",
+      "result": "passed"
+    },
+    {
+      "name": "translateGraphQLError maps known backend codes and preserves unknown text",
+      "result": "passed"
+    },
+    {
+      "name": "translateGraphQLError decides on extensions.code before the message",
+      "result": "passed"
+    },
+    {
+      "name": "toAuthSession takes the tokens of a login or registration answer",
+      "result": "passed"
+    },
+    {
+      "name": "getErrorMessage prefers graphQL errors, then network errors, then fallback",
+      "result": "passed"
+    },
+    {
+      "name": "setFormikFormErrorFromApollo writes translated form-level error",
+      "result": "passed"
+    },
+    {
+      "name": "blocked accounts receive an account access message on the login form",
+      "result": "passed"
+    },
+    {
+      "name": "getIsMobile returns true when window is unavailable",
+      "result": "passed"
+    },
+    {
+      "name": "getIsMobile returns true below the mobile breakpoint",
+      "result": "passed"
+    },
+    {
+      "name": "getIsMobile returns false at desktop widths",
+      "result": "passed"
+    },
+    {
+      "name": "the constructor changes only the draft and writes it after \"Save graph\" and both checks",
+      "result": "passed"
+    },
+    {
+      "name": "the constructor deletes a branch only after confirmation and refuses one that would leave the parent unfinished",
+      "result": "passed"
+    },
+    {
+      "name": "collectDescendantIds returns the full subtree including the root node",
+      "result": "passed"
+    },
+    {
+      "name": "getGraphSignature normalizes optional fields and sorts settings keys",
+      "result": "passed"
+    },
+    {
+      "name": "getGraphSignature changes when only the visible label changes",
+      "result": "passed"
+    },
+    {
+      "name": "buildFlowElements places graph levels from top to bottom",
+      "result": "passed"
+    },
+    {
+      "name": "applyFlowNodePositionOverrides enables dragging and applies local positions",
+      "result": "passed"
+    },
+    {
+      "name": "getStageLabel and isClassificationStage handle known and unknown values",
+      "result": "passed"
+    },
+    {
+      "name": "getAllowedStages offers the parent stage and every later stage",
+      "result": "passed"
+    },
+    {
+      "name": "buildTechnologyIndex sorts technologies per stage and maps by stage:name",
+      "result": "passed"
+    },
+    {
+      "name": "technology helpers resolve explicit, label-based, and default selections",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode adds a node under its parent and leaves the given draft unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode adds a root node and accepts the parent stage itself",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode refuses an inadmissible node and gives the reason",
+      "result": "passed"
+    },
+    {
+      "name": "draft operations are refused while the experiment is locked",
+      "result": "passed"
+    },
+    {
+      "name": "removeDraftNode removes the node with its whole branch and selects the parent",
+      "result": "passed"
+    },
+    {
+      "name": "removeDraftNode removes a whole multi-level branch and keeps the other branches",
+      "result": "passed"
+    },
+    {
+      "name": "removeDraftNode refuses a removal that would leave the parent a leaf without classification",
+      "result": "passed"
+    },
+    {
+      "name": "removeDraftNode refuses a node that is not in the draft",
+      "result": "passed"
+    },
+    {
+      "name": "updateDraftNode keeps the stage between the parent and the children",
+      "result": "passed"
+    },
+    {
+      "name": "validateLeafClassification passes when every leaf is a classification node",
+      "result": "passed"
+    },
+    {
+      "name": "validateLeafClassification names every leaf without classification",
+      "result": "passed"
+    },
+    {
+      "name": "validateGraphRules reports the construction rules the backend checks",
+      "result": "passed"
+    },
+    {
+      "name": "validateGraphForSave checks the leaves first, then the construction rules",
+      "result": "passed"
+    },
+    {
+      "name": "isSameGraphStructure ignores labels and order but not saved fields",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode allows two compatible nodes of the same stage one after the other",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode refuses a move to an earlier stage and keeps the draft",
+      "result": "passed"
+    },
+    {
+      "name": "addDraftNode and updateDraftNode refuse a technology of another stage",
+      "result": "passed"
+    },
+    {
+      "name": "validateGraphForSave refuses a graph with an unfinished branch",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor adds, edits and deletes nodes in the draft only",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor refuses an inadmissible change, keeps the draft and gives the reason",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor refuses a removal that would leave the parent without classification",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor saves only after the leaf check and the construction rules pass",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor starts one save for a double click",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor keeps the saved version and the draft when the backend refuses",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor keeps a change made while the save was running as unsaved",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor follows the server, but never over unsaved changes",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor refuses every change and every save while the experiment is locked",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor resets the draft and takes a graph saved by auto-fill",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor does not touch its state after it is unmounted",
+      "result": "passed"
+    },
+    {
+      "name": "GraphDraftEditor does not write a graph with an unfinished branch",
+      "result": "passed"
+    },
+    {
+      "name": "generated GraphQL wrappers and barrel files call Apollo hooks",
+      "result": "passed"
+    },
+    {
+      "name": "graphql client builds error, session and auth links with translated messages",
+      "result": "passed"
+    },
+    {
+      "name": "tokenService keeps both tokens together and reports an expired session",
+      "result": "passed"
+    },
+    {
+      "name": "types and localization exports stay aligned",
+      "result": "passed"
+    },
+    {
+      "name": "AuthLayout initializes mobile theme state and wires sidebar actions",
+      "result": "passed"
+    },
+    {
+      "name": "AppSidebar exposes nav link classes and footer actions",
+      "result": "passed"
+    },
+    {
+      "name": "Modal handles open and closed states",
+      "result": "passed"
+    },
+    {
+      "name": "Modal returns null when document is missing",
+      "result": "passed"
+    },
+    {
+      "name": "Alert, Button, InputControl, CheckboxField, and FileInput render expected props",
+      "result": "passed"
+    },
+    {
+      "name": "InputField, SubmitButton, and FormError reflect Formik state",
+      "result": "passed"
+    },
+    {
+      "name": "MetricWeightsSlider normalizes weights and propagates slider changes",
+      "result": "passed"
+    },
+    {
+      "name": "Graph settings helpers and modal normalize, validate, and save settings",
+      "result": "passed"
+    },
+    {
+      "name": "Graph settings keep window settings only when they are filled in",
+      "result": "passed"
+    },
+    {
+      "name": "Graph settings modal becomes read-only when experiment is locked",
+      "result": "passed"
+    },
+    {
+      "name": "GraphqlClient sends the bearer <secret> only when it has one",
+      "result": "passed"
+    },
+    {
+      "name": "LocalComputationWorker stays off without the service token",
+      "result": "passed"
+    },
+    {
+      "name": "LocalComputationWorker authenticates its requests and the container with the service token",
+      "result": "passed"
+    },
+    {
+      "name": "ResultView distinguishes EC2 type, logical host CPUs, and container limits",
+      "result": "passed"
+    },
+    {
+      "name": "ResultView preserves a known GPU count when its model is unavailable",
+      "result": "passed"
+    },
+    {
+      "name": "ResultView supports old metadata and does not turn missing GPU data into zero",
+      "result": "passed"
+    },
+    {
+      "name": "ResultView labels host and container resources in English",
+      "result": "passed"
+    },
+    {
+      "name": "formatWeightPercent formats weights as trimmed percents",
+      "result": "passed"
+    },
+    {
+      "name": "formatWeightPercent returns empty string for non-finite weights",
+      "result": "passed"
+    },
+    {
+      "name": "OptimizationCard starts optimization, renders leaderboard, and exposes history modal state",
+      "result": "passed"
+    },
+    {
+      "name": "buildHandlerPayload keeps run path order and normalizes node settings",
+      "result": "passed"
+    },
+    {
+      "name": "buildHandlerPayload rejects empty experiment graph",
+      "result": "passed"
+    },
+    {
+      "name": "buildHandlerPayload rejects missing path nodes",
+      "result": "passed"
+    },
+    {
+      "name": "the container gets the endpoint of the app with a host it can reach",
+      "result": "passed"
+    },
+    {
+      "name": "warmupLocalDockerImage builds the docker image when it is missing",
+      "result": "passed"
+    },
+    {
+      "name": "runPythonHandler starts docker with compute payload and writes handler input to stdin",
+      "result": "passed"
+    },
+    {
+      "name": "runPythonHandler passes the backend token to the container environment only",
+      "result": "passed"
+    },
+    {
+      "name": "renderer creates a root and mounts App into the root container",
+      "result": "passed"
+    },
+    {
+      "name": "renderer throws when root container is missing",
+      "result": "passed"
+    },
+    {
+      "name": "the report is requested with the access token and saved as a file",
+      "result": "passed"
+    },
+    {
+      "name": "a refused report is an error and nothing is saved",
+      "result": "passed"
+    },
+    {
+      "name": "an expired access token is refreshed and the report requested once more",
+      "result": "passed"
+    },
+    {
+      "name": "a session that cannot be refreshed leaves the 401 and sends no retry",
+      "result": "passed"
+    },
+    {
+      "name": "a report is not retried in a session that changed during the refresh",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that cannot reach the backend rejects with its network error",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that failed for now is a retryable error, not the 401",
+      "result": "passed"
+    },
+    {
+      "name": "a report that arrives after the session changed is not saved",
+      "result": "passed"
+    },
+    {
+      "name": "a report whose body is still arriving when the session changes is not saved",
+      "result": "passed"
+    },
+    {
+      "name": "the download button saves the report and shows that it is busy meanwhile",
+      "result": "passed"
+    },
+    {
+      "name": "the download button explains why the report was not downloaded",
+      "result": "passed"
+    },
+    {
+      "name": "the download button asks to try again when the session was not refreshed for now",
+      "result": "passed"
+    },
+    {
+      "name": "refreshSession sends the generated document and rotates the tokens",
+      "result": "passed"
+    },
+    {
+      "name": "requests that fail together share one refresh call",
+      "result": "passed"
+    },
+    {
+      "name": "a request sent with an access token that was refreshed since is only retried",
+      "result": "passed"
+    },
+    {
+      "name": "a rejected refresh token ends the session",
+      "result": "passed"
+    },
+    {
+      "name": "a session without a refresh token ends without calling the backend",
+      "result": "passed"
+    },
+    {
+      "name": "a network failure rejects with its error and keeps the session",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh whose answer was lost is repeated as the same attempt",
+      "result": "passed"
+    },
+    {
+      "name": "a server error keeps the session",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh answered after sign-out does not sign the user back in",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh answered after another sign-in keeps the new account",
+      "result": "passed"
+    },
+    {
+      "name": "a rejection answered after another sign-in does not sign the new account out",
+      "result": "passed"
+    },
+    {
+      "name": "a new session does not wait for the refresh of the previous one",
+      "result": "passed"
+    },
+    {
+      "name": "a request of a previous session is not refreshed",
+      "result": "passed"
+    },
+    {
+      "name": "endSession signs out locally first and keeps the revocation until the backend confirms it",
+      "result": "passed"
+    },
+    {
+      "name": "a logout the backend did not confirm stays pending",
+      "result": "passed"
+    },
+    {
+      "name": "a pending logout is sent again until the backend confirms it",
+      "result": "passed"
+    },
+    {
+      "name": "an UNAUTHENTICATED error refreshes the session and retries the request once",
+      "result": "passed"
+    },
+    {
+      "name": "requests that fail at the same time share one refresh",
+      "result": "passed"
+    },
+    {
+      "name": "a request that fails again after the retry is not refreshed again",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that ends expired passes the original error on without a retry",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that ends unavailable passes the original error on without a retry",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that ends superseded passes the original error on without a retry",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that fails passes its error on instead of the expired token",
+      "result": "passed"
+    },
+    {
+      "name": "a request canceled while the refresh is pending is not sent again",
+      "result": "passed"
+    },
+    {
+      "name": "other errors are not treated as an ended session",
+      "result": "passed"
+    },
+    {
+      "name": "the refresh is asked for the session and token the request was sent with",
+      "result": "passed"
+    },
+    {
+      "name": "the auth link sends the current access token and records its session",
+      "result": "passed"
+    },
+    {
+      "name": "a retry within the same session is sent with the refreshed token",
+      "result": "passed"
+    },
+    {
+      "name": "a retry is dropped when the session changes after the refresh succeeds",
+      "result": "passed"
+    },
+    {
+      "name": "a mutation of one account is not replayed as the account that signed in meanwhile",
+      "result": "passed"
+    },
+    {
+      "name": "a refresh that loses the connection shows the network error and keeps the session",
+      "result": "passed"
+    },
+    {
+      "name": "StatusGraphNode root node renders only the localized title",
+      "result": "passed"
+    },
+    {
+      "name": "StatusGraphNode uses localized label for the info button",
+      "result": "passed"
+    },
+    {
+      "name": "only administrators have the users navigation entry",
+      "result": "passed"
+    },
+    {
+      "name": "account row actions follow status and protect the current administrator",
+      "result": "passed"
+    },
+    {
+      "name": "confirming block sends the selected account and closes on success",
+      "result": "passed"
+    },
+    {
+      "name": "confirming unblock sends the selected account and closes on success",
+      "result": "passed"
+    },
+    {
+      "name": "confirming role sends the selected account and closes on success",
+      "result": "passed"
+    },
+    {
+      "name": "a failed mutation keeps the selected account open and shows an error",
+      "result": "passed"
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "tests_total",
+      "value": 181,
+      "unit": "count",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "tests_passed",
+      "value": 181,
+      "unit": "count",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "tests_failed",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "tests_skipped",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 181,
+      "status": "pass",
+      "notes": "код завершення 0",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "line_coverage",
+      "value": 74.78,
+      "unit": "%",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %; файлів: 151/249",
+      "evidence_file": "raw/regression/desktop.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "desktop_tests",
+      "metric": "line_coverage_loaded_files",
+      "value": 89.84,
+      "unit": "%",
+      "sample_count": 181,
+      "status": "measured",
+      "notes": "лише файли, завантажені тестами",
+      "evidence_file": "raw/regression/desktop.log"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:54:50.796Z"
+}

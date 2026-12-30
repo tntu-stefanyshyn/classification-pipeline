@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "ab961e48ef4b25d4b84ce36d6d8dcf7d60ad4a23",
+  "uncommittedChanges": false,
+  "machine": {
+    "platform": "не записано",
+    "os": "не записано"
+  },
+  "scenario": "author_report",
+  "source": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+  "usability": [
+    "Студенти встановлювали програму на Windows і macOS та користувалися нею на занятті з профільного предмета.",
+    "Учасники мали невеликий досвід і не були фахівцями з програмування чи класифікації ЕЕГ-сигналів.",
+    "За спостереженням автора, вони майже одразу зрозуміли, як правильно користуватися програмою.",
+    "Студенти самостійно завантажували різні набори даних, пробували програму й задавали різні вимоги до обчислень."
+  ],
+  "rows": [
+    {
+      "scenario": "client",
+      "platform": "windows",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "install",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "macos",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "package_build",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "macos",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "install",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "macos",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "launch",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "macos",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "connect_server",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "macos",
+      "concurrent_sessions": "",
+      "run": "",
+      "operation": "open_experiment",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": "",
+      "status": "pass",
+      "notes": "підтверджено автором: заняття зі студентами на профільному предметі; автоматичного запису немає",
+      "evidence_file": "raw/author/report.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T07:09:09.467Z"
+}

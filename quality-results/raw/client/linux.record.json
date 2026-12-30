@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": true,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "client",
+  "parameters": {
+    "server": "http://host.docker.internal:4400/graphql",
+    "unpacked": false
+  },
+  "packageVersion": "1.0.0",
+  "package": {
+    "file": "desktop_1.0.0_amd64.deb",
+    "sizeMb": 89.7,
+    "sha256": "7eb6f87446a197936b30122377149eab7cd7ba4f12fa8cf07e999c071af28087"
+  },
+  "installedVersion": "1.0.0",
+  "runtime": {
+    "electron": "45.6.1",
+    "chrome": "156.0.8078.129"
+  },
+  "chromiumSandbox": false,
+  "pageText": "Дослідницька панель\n\n×\nОгляд\nОгляд системи\nЕксперименти\nСписок та створення\nФайли\nЗавантаження та список\nМОВА\nUA\nEN\nТемна тема\nВийти\n\nЕксперимент\n\nПеревірка якості: готовий рейтинг\n\nСинтетичні дані для перевірки якості\n\nОновити\nЗавантажити PDF\nРедагувати\nДеталі експерименту\nЗавершено\nСтворено\n2 год тому\nДата: 12/30/2026, 3:47:56 AM\nФайл ЕЕГ\nquality-dataset.csv\nРозмір: 1 МБ\nНалаштування графової структури\n\nПараметри ваг метрик та обрані способи виконання обчислень.\n\nПерейти до обчислень\nКонструктор\nПереглянути налаштування\nКількість конвеєрів\n32\nОбрані режими виконання\nЛокальна черга\nКількість кроків перехресної валідації\n5\nЧас гіпероптимізації на 1 конвеєр\n30 хв\nДані для предікту\n20%\nВАГИ МЕТРИК (%)\nТочність: 31%\nF1-міра: 31%\nROC AUC: 31%\nNTPS: 7%\nКонвеєри класифікації\nПорівняти запуски (0/2)\nПоставити всі очікувані в чергу\nЗупинити все\n\nТип обчислень для запуску: Локальна черга\n\nЛокальний пристрій: user-b1855f91-worker-0\n\nТип інстансу EC2\nНемає даних\nCPU хоста\nНемає даних (Немає даних логічних CPU)\nGPU\nНемає даних\nRAM хоста\nНемає даних\nvCPU контейнера\nНемає даних\nRAM контейнера\nНемає даних\nКОНВЕЄР\tСТАТУС\tРЕЗУЛЬТАТИ\tОСТАННЯ АКТИВНІСТЬ\tДІЇ\n\nКонвеєр 1\nCNN\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\n\n\nКонвеєр 2\nSVM\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\n\n\nКонвеєр 3\nPCA->CNN\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\n\n\nКонвеєр 4\nPCA->SVM\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\n\n\nКонвеєр 5\nРеконструкція підпростору артефактів->ICA->SVM\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\n\n\nКонвеєр 6\nCSP->Реконструкція підпростору артефактів->CNN\n\tЗавершено\t\nПорівняти\n\tЗавершено\t\nНазад\nДалі\nСторінка 1 з 6\nРядків на сторінці\n6\n12\n24\nГРАФОВА СТРУКТУРА ОБЧИСЛЕННЯ\n\nКолір конвеєра відповідає поточному статусу.\n\nЧерга\nОбчислення\nЗавершено\nБездіяльність\nПочаток\nстарт\nCSP\nпопередня обробка\nРеконструкція підпростору артефактів\nпокращення даних\nРеконструкція підпростору артефактів\nпокращення даних\nICA\nвидобування ознак\nICA\nвидобування ознак\nICA\nвидобування ознак\nICA\nвидобування ознак\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nPCA\nзменшення розмірності\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nSVM\nкласифікація\nCNN\nкласифікація\nОптимізація\nПерезапустити оптимізацію\nЗавантажити PDF\nІсторія\nПрогрес\n\nОптимізацію завершено\n\n71\n100%\nСтатус\nCompleted\nОстаннє повідомлення\nОптимізацію завершено\nНайкращий конвеєр\n\nРезультат та склад конвеєра.\n\nКонвеєр\nPCA → SVM\nОцінка\n0.024215\nВиконання\nЛокальна черга\nСклад\nPCA, SVM\nТаблиця лідерів\n\nОстанні оцінки оптимізації для кожного конвеєра.\n\nКОНВЕЄР\tІНТЕГРАЛЬНЕ ЗНАЧЕННЯ\tТОЧНІСТЬ\tF1-МІРА\tПЛОЩА ПІД ROC-КРИВОЮ\tНОРМАЛІЗОВАНИЙ ЧАС ОБРОБКИ ОДНОГО ЗРАЗКА ДАНИХ\tВИКОНАННЯ\tСТАТУС\nPCA → SVM\t0.024215\t0.937400\t0.937320\t0.927180\t0.003144 с/зразок\tЛокальна черга\tЗавершено\nCSP → Реконструкція підпростору артефактів → SVM\t0.035203\t0.924540\t0.925240\t0.922000\t0.001216 с/зразок\tЛокальна черга\tЗавершено\nCSP → Реконструкція підпростору артефактів → CNN\t0.138781\t0.908840\t0.897760\t0.918300\t0.006279 с/зразок\tЛокальна черга\tЗавершено\nРеконструкція підпростору артефактів → ICA → PCA → CNN\t0.169224\t0.895220\t0.916020\t0.897060\t0.007418 с/зразок\tЛокальна черга\tЗавершено\nCSP → ICA → CNN\t0.184716\t0.885640\t0.894680\t0.891720\t0.005245 с/зразок\tЛокальна черга\tЗавершено\nНазад\nДалі\nСторінка 1 з 7\nРядків на сторінці\n5\n10\n15\nГрафік результатів\n\nПорівняння конвеєрів за значенням оптимізації.\n\n1\nPCA → SVM\n0.024215\n2\nCSP → Реконструкція підпростору артефактів → SVM\n0.035203\n3\nCSP → Реконструкція підпростору артефактів → CNN\n0.138781\n4\nРеконструкція підпростору артефактів → ICA → PCA → CNN\n0.169224\n5\nCSP → ICA → CNN\n0.184716\n6\nРеконструкція підпростору артефактів → SVM\n0.208758\n7\nCSP → ICA → SVM\n0.208845\n8\nCSP → Реконструкція підпростору артефактів → ICA → CNN\n0.272698\n9\nCSP → Реконструкція підпростору артефактів → PCA → SVM\n0.312674\n10\nCSP → PCA → SVM\n0.357889\n11\nCSP → Реконструкція підпростору артефактів → ICA → PCA → SVM\n0.370894\n12\nCSP → Реконструкція підпростору артефактів → PCA → CNN\n0.373125\n13\nCSP → ICA → PCA → CNN\n0.395447\n14\nCSP → SVM\n0.406257\n15\nРеконструкція підпростору артефактів → ICA → PCA → SVM\n0.422289\n16\nРеконструкція підпростору артефактів → ICA → SVM\n0.444362\n17\nICA → SVM\n0.474054\n18\nРеконструкція підпростору артефактів → CNN\n0.480742\n19\nCNN\n0.539515\n20\nPCA → CNN\n0.542496\n21\nICA → PCA → SVM\n0.552191\n22\nICA → PCA → CNN\n0.583624\n23\nCSP → Реконструкція підпростору артефактів → ICA → SVM\n0.601806\n24\nCSP → Реконструкція підпростору артефактів → ICA → PCA → CNN\n0.611356\n25\nSVM\n0.679416\n26\nCSP → PCA → CNN\n0.719252\n27\nРеконструкція підпростору артефактів → ICA → CNN\n0.804976\n28\nCSP → CNN\n0.838023\n29\nРеконструкція підпростору артефактів → PCA → CNN\n0.861376\n30\nРеконструкція підпростору артефактів → PCA → SVM\n0.919636\n31\nICA → CNN\n0.939240\n32\nCSP → ICA → PCA → SVM\n0.947417",
+  "log": "raw/client/linux.log",
+  "steps": [
+    {
+      "name": "package_build",
+      "status": "pass",
+      "seconds": 47.6
+    },
+    {
+      "name": "install",
+      "status": "pass",
+      "seconds": 26.7
+    },
+    {
+      "name": "launch",
+      "status": "pass",
+      "seconds": 0.6
+    },
+    {
+      "name": "connect_server",
+      "status": "pass",
+      "seconds": 0.3
+    },
+    {
+      "name": "open_experiment",
+      "status": "pass",
+      "seconds": 0.5
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "package_build",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 1,
+      "status": "pass",
+      "notes": "пакет зібрано",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "package_build",
+      "metric": "duration",
+      "value": 47.6,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "install",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 1,
+      "status": "pass",
+      "notes": "пакет встановлено",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "install",
+      "metric": "duration",
+      "value": 26.7,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "launch",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 1,
+      "status": "pass",
+      "notes": "вікно клієнта відкрилося; --no-sandbox",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "launch",
+      "metric": "duration",
+      "value": 0.6,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "connect_server",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 1,
+      "status": "pass",
+      "notes": "вхід на тестовий сервер через форму",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "connect_server",
+      "metric": "duration",
+      "value": 0.3,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "open_experiment",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 1,
+      "status": "pass",
+      "notes": "тестовий експеримент і його рейтинг показано",
+      "evidence_file": "raw/client/linux.record.json"
+    },
+    {
+      "scenario": "client",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "open_experiment",
+      "metric": "duration",
+      "value": 0.5,
+      "unit": "s",
+      "sample_count": 1,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/client/linux.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:58:09.512Z"
+}

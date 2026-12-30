@@ -1,0 +1,64 @@
+== package_build
+[33m>[39m Checking your system
+[33m>[39m Checking package manager version
+[32m√[39m Found npm@11.21.3
+[32m√[39m Checking your system
+[?25h[33m>[39m Loading configuration
+[32m√[39m Loading configuration
+[33m>[39m Resolving make targets
+› Making for the following targets: 
+[32m√[39m Resolving make targets
+[33m>[39m Running package command
+[33m>[39m Preparing to package application
+[32m√[39m Preparing to package application
+[33m>[39m Running packaging hooks
+[33m>[39m Running generateAssets hook
+[32m√[39m Running generateAssets hook
+[33m>[39m Running prePackage hook
+[33m>[39m [plugin-vite] Building production Vite bundles
+[33m>[39m Building main and preload targets...
+[33m>[39m Building renderer targets...
+[33m>[39m Building src/main.ts target
+[33m>[39m Building src/preload.ts target
+[32m√[39m Building src/preload.ts target
+[32m√[39m Building src/main.ts target
+[32m√[39m Building main and preload targets...
+[32m√[39m Built target main_window
+[32m√[39m Building renderer targets...
+[32m√[39m [plugin-vite] Building production Vite bundles
+[32m√[39m Running prePackage hook
+[32m√[39m Running packaging hooks
+[33m>[39m Packaging application
+› Determining targets...
+[33m>[39m Packaging for x64 on win32
+[33m>[39m Copying files
+[33m>[39m Preparing native dependencies
+[33m>[39m Finalizing package
+[32m√[39m Copying files
+[32m√[39m Preparing native dependencies
+[32m√[39m Finalizing package
+[32m√[39m Packaging for x64 on win32
+[32m√[39m Packaging application
+[33m>[39m Running postPackage hook
+[32m√[39m Running postPackage hook
+[32m√[39m Running package command
+[33m>[39m Running preMake hook
+[32m√[39m Running preMake hook
+[33m>[39m Making distributables
+[33m>[39m Making a squirrel distributable for win32/x64
+[32m√[39m Making a squirrel distributable for win32/x64
+[32m√[39m Making distributables
+[33m>[39m Running postMake hook
+› Artifacts available at: <repo>\desktop\out\make
+[32m√[39m Running postMake hook
+[?25h(node:2144) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Generated an empty chunk: "preload".
+(node:2144) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
+
+
+== Вивід клієнта
+
+
+DevTools listening on ws://127.0.0.1:60691/devtools/browser/71f68796-36d3-45ca-82a0-598d0b0ff4ea
+

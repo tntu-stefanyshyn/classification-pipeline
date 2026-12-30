@@ -126,10 +126,10 @@ aws-jobs/.pytest_cache/
 
 # Quality checks: secrets of the test instance and results
 quality/.state/
-quality-results/
 quality-results-trial/
 
 # Local tooling
 .ua/
 .claude/
-.vscode/
+.vscode/# Logs that the quality report refers to
+!quality-results/raw/**/*.log

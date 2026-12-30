@@ -1,0 +1,1656 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "regression",
+  "suite": "backend",
+  "command": "npm run test --workspace backend",
+  "environment": {
+    "mode": "docker",
+    "image": {
+      "name": "eeg-quality-ci",
+      "id": "sha256:70dad0802aed408e6dc314f34b0d4a3ad049c750544dd5d482cc387f34e92066",
+      "created": "2026-12-30T05:54:03.580376054Z"
+    }
+  },
+  "exitCode": 0,
+  "seconds": 42.1,
+  "coverage": {
+    "value": 92.54,
+    "loadedFilesOnly": 96.86,
+    "files": "133/141",
+    "note": "усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %"
+  },
+  "tests": [
+    {
+      "name": "CORS allows the desktop origins and no other, on GraphQL and on the report",
+      "result": "passed"
+    },
+    {
+      "name": "the default origins are the Vite dev server and the packaged desktop app",
+      "result": "passed"
+    },
+    {
+      "name": "a complete configuration has no errors and no warnings",
+      "result": "passed"
+    },
+    {
+      "name": "MONGODB_URI is required and must be a MongoDB connection string",
+      "result": "passed"
+    },
+    {
+      "name": "MONGODB_URI needs a host and is parsed without connecting",
+      "result": "passed"
+    },
+    {
+      "name": "production refuses a missing or default JWT_SECRET",
+      "result": "passed"
+    },
+    {
+      "name": "development only warns about a default JWT_SECRET",
+      "result": "passed"
+    },
+    {
+      "name": "the service token placeholder is an error in production and a warning elsewhere",
+      "result": "passed"
+    },
+    {
+      "name": "a missing service token only warns, because worker operations then stay closed",
+      "result": "passed"
+    },
+    {
+      "name": "poll intervals must be whole numbers within the Node.js timer range",
+      "result": "passed"
+    },
+    {
+      "name": "the presigned URL lifetime is limited to what S3 accepts",
+      "result": "passed"
+    },
+    {
+      "name": "token lifetimes must be durations",
+      "result": "passed"
+    },
+    {
+      "name": "token lifetimes must give a valid expiry date",
+      "result": "passed"
+    },
+    {
+      "name": "boolean switches accept only the documented values",
+      "result": "passed"
+    },
+    {
+      "name": "BACKEND_GRAPHQL_URL must be an http or https URL",
+      "result": "passed"
+    },
+    {
+      "name": "a missing S3 bucket or region warns that uploads will fail",
+      "result": "passed"
+    },
+    {
+      "name": "assertValidConfig lists every error in one ConfigError and logs the warnings",
+      "result": "passed"
+    },
+    {
+      "name": "assertValidConfig returns quietly for a valid configuration",
+      "result": "passed"
+    },
+    {
+      "name": "core pipeline classes keep assigned values and exports remain available",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.listByExperiment applies queue filter when present",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.getById returns found pipelines and rejects missing ones",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.updatePipelineProgress replaces the workflow progress of the current execution",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.updatePipelineProgress writes only what the report carries",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.updatePipelineProgress requires a valid executionId",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineBaseService.updatePipelineOptimization appends optimization scores",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineResolver.pathNodes preserves pipeline order",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineResolver delegates status, queries and mutations",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineResolver reads status, progress and history from the workflow, once per pipeline",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineResolver.changePipelineStatus makes the experiment ready before queueing an idle run",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.generatePipelinesFromGraphStructure creates pipelines for every path and queue",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.generatePipelinesFromGraphStructure keeps cloud pipelines for backend docker worker",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus uses default log messages",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus trims custom history messages",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus executes running to completed side effects",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus executes idle to queued side effects",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus executes queued to running side effects",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus executes idle transition reset side effects",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatus moves a queued run back to idle",
+      "result": "passed"
+    },
+    {
+      "name": "PipelineManager.changeStatusFromApi never ends a running execution",
+      "result": "passed"
+    },
+    {
+      "name": "core user exports and model metadata are available",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.changeStatus updates status history and runs side effects",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.changeStatus trims explicit messages",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.changeStatus writes extra fields in the status update",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.changeStatus loses the race when the status already changed",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.changeStatus rejects unsupported transitions",
+      "result": "passed"
+    },
+    {
+      "name": "core workflow classes and enums keep assigned values",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.getWorkflow forwards filters to the model query",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.getWorkflow rejects missing workflows",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.ensureWorkflow inserts the initial state only when missing",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.ensureWorkflow returns the workflow a simultaneous call inserted",
+      "result": "passed"
+    },
+    {
+      "name": "WorkflowManager.updateProgress replaces the progress and leaves the history",
+      "result": "passed"
+    },
+    {
+      "name": "a new experiment gets exactly one workflow: created, 0 %, no history",
+      "result": "passed"
+    },
+    {
+      "name": "each new pipeline gets exactly one workflow: idle, 0 %, no history",
+      "result": "passed"
+    },
+    {
+      "name": "a status change updates the status and appends one ordered entry",
+      "result": "passed"
+    },
+    {
+      "name": "setting the current status again adds no entry and runs no side effect",
+      "result": "passed"
+    },
+    {
+      "name": "the same status set under a stale execution condition is a lost race",
+      "result": "passed"
+    },
+    {
+      "name": "simultaneous changes to one status write exactly one entry",
+      "result": "passed"
+    },
+    {
+      "name": "a progress update replaces the value and adds no entry",
+      "result": "passed"
+    },
+    {
+      "name": "running again reuses the same workflow",
+      "result": "passed"
+    },
+    {
+      "name": "repeated and simultaneous creation never makes a second workflow",
+      "result": "passed"
+    },
+    {
+      "name": "Health GraphQL returns ok status",
+      "result": "passed"
+    },
+    {
+      "name": "ServerInfo GraphQL returns version from environment",
+      "result": "passed"
+    },
+    {
+      "name": "ServerInfoApi falls back to dev version and computes uptime in seconds",
+      "result": "passed"
+    },
+    {
+      "name": "each migration runs once and is recorded with its date",
+      "result": "passed"
+    },
+    {
+      "name": "a failed migration is not recorded and runs again on the next start",
+      "result": "passed"
+    },
+    {
+      "name": "the real migrations run once on a database where they already ran",
+      "result": "passed"
+    },
+    {
+      "name": "backends starting together on an empty registry run each migration once",
+      "result": "passed"
+    },
+    {
+      "name": "a batch that outlasts the lease keeps the lock, so no other backend runs its migration",
+      "result": "passed"
+    },
+    {
+      "name": "a backend whose lock was taken over stops before the next migration and keeps its hands off the lock",
+      "result": "passed"
+    },
+    {
+      "name": "the lock is released even when the migrations finish while a renewal is in flight",
+      "result": "passed"
+    },
+    {
+      "name": "the lock is released after a success and after a failure",
+      "result": "passed"
+    },
+    {
+      "name": "a lock left by a dead backend stops blocking once its lease has expired",
+      "result": "passed"
+    },
+    {
+      "name": "the read indexes exist and are not built through Workflow, so startup does not wait",
+      "result": "passed"
+    },
+    {
+      "name": "the migration gives entries without a status the running status",
+      "result": "passed"
+    },
+    {
+      "name": "worker progress reports change progress and message, never the history",
+      "result": "passed"
+    },
+    {
+      "name": "stored experiments and pipelines keep their state, progress and transitions",
+      "result": "passed"
+    },
+    {
+      "name": "the migration runs on an empty database",
+      "result": "passed"
+    },
+    {
+      "name": "auth classes store assigned values and resolver delegates to AuthFlow",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.me requires authentication even when development mode is enabled",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.me verifies bearer <secret> and loads the user",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.me rejects missing authentication headers outside development",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.me fails with AuthenticationError only for credential problems",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.isService accepts only the configured service token",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.requireService rejects anything except the service token",
+      "result": "passed"
+    },
+    {
+      "name": "durationToSeconds accepts seconds and s, m, h, d units",
+      "result": "passed"
+    },
+    {
+      "name": "token lifetimes come from ACCESS_TOKEN_TTL and REFRESH_TOKEN_TTL",
+      "result": "passed"
+    },
+    {
+      "name": "every AuthFlow authentication failure is an AuthenticationError",
+      "result": "passed"
+    },
+    {
+      "name": "a 7-day token issued before this change keeps working until it expires",
+      "result": "passed"
+    },
+    {
+      "name": "reportAuthenticationErrors adds the auth error codes and passes other errors on",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.authenticate returns the service or the user of the request",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.authenticate rejects a request without credentials",
+      "result": "passed"
+    },
+    {
+      "name": "Auth GraphQL executes register, login and me through the schema",
+      "result": "passed"
+    },
+    {
+      "name": "Auth GraphQL exposes refreshSession and logout without an access token",
+      "result": "passed"
+    },
+    {
+      "name": "Auth GraphQL reports authentication failures with the UNAUTHENTICATED code",
+      "result": "passed"
+    },
+    {
+      "name": "Auth GraphQL reports a failed login with the INVALID_CREDENTIALS code",
+      "result": "passed"
+    },
+    {
+      "name": "a blocked login reports ACCOUNT_BLOCKED without creating a session",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.register normalizes user data and returns a token",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.register rejects duplicate emails",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.login returns an access token and a refresh token",
+      "result": "passed"
+    },
+    {
+      "name": "AuthFlow.login rejects invalid credentials",
+      "result": "passed"
+    },
+    {
+      "name": "blocked accounts cannot log in, use an existing JWT or refresh a session",
+      "result": "passed"
+    },
+    {
+      "name": "refreshSession rotates the refresh token",
+      "result": "passed"
+    },
+    {
+      "name": "a reused refresh token is rejected and ends the whole session",
+      "result": "passed"
+    },
+    {
+      "name": "parallel exchanges of one token leave no usable successor",
+      "result": "passed"
+    },
+    {
+      "name": "logout while the successor is being stored keeps it from the client",
+      "result": "passed"
+    },
+    {
+      "name": "reuse detection while the successor is being stored keeps it from the client",
+      "result": "passed"
+    },
+    {
+      "name": "a token that was stored after its session was revoked cannot be exchanged",
+      "result": "passed"
+    },
+    {
+      "name": "an expired refresh token is rejected",
+      "result": "passed"
+    },
+    {
+      "name": "an unknown refresh token is rejected",
+      "result": "passed"
+    },
+    {
+      "name": "logout revokes the session and ignores unknown tokens",
+      "result": "passed"
+    },
+    {
+      "name": "refresh tokens are stored as hashes and removed by MongoDB after they expire",
+      "result": "passed"
+    },
+    {
+      "name": "a used token presented after it expired still ends the session it was copied from",
+      "result": "passed"
+    },
+    {
+      "name": "a token whose record MongoDB already removed still ends its active session",
+      "result": "passed"
+    },
+    {
+      "name": "a forged token that names a session does not end it",
+      "result": "passed"
+    },
+    {
+      "name": "the same attempt after a lost answer gets the same refresh token",
+      "result": "passed"
+    },
+    {
+      "name": "parallel exchanges of one attempt return the same refresh token",
+      "result": "passed"
+    },
+    {
+      "name": "another attempt with a used token is still reuse",
+      "result": "passed"
+    },
+    {
+      "name": "repeating an attempt whose refresh token was used since is reuse",
+      "result": "passed"
+    },
+    {
+      "name": "an attempt whose successor was never stored can be completed",
+      "result": "passed"
+    },
+    {
+      "name": "repeating an attempt whose session was not extended extends it to the successor",
+      "result": "passed"
+    },
+    {
+      "name": "the same attempt gets its refresh token after MongoDB removed the used token",
+      "result": "passed"
+    },
+    {
+      "name": "another attempt with a removed used token is still reuse",
+      "result": "passed"
+    },
+    {
+      "name": "repeating an attempt whose token was removed and whose successor was used is reuse",
+      "result": "passed"
+    },
+    {
+      "name": "parallel workers take every queued run exactly once",
+      "result": "passed"
+    },
+    {
+      "name": "local runs are limited per machine, not across machines",
+      "result": "passed"
+    },
+    {
+      "name": "parallel workers on one machine take one local run at a time",
+      "result": "passed"
+    },
+    {
+      "name": "a claimant that resumes after its run was taken claims nothing else",
+      "result": "passed"
+    },
+    {
+      "name": "a delayed stop cleanup leaves the run’s next execution alone",
+      "result": "passed"
+    },
+    {
+      "name": "the workflows index allows one running run per machine hostname",
+      "result": "passed"
+    },
+    {
+      "name": "reports from an older execution leave the newer execution alone",
+      "result": "passed"
+    },
+    {
+      "name": "a completion and a failure of one execution racing: exactly one applies",
+      "result": "passed"
+    },
+    {
+      "name": "reports without a valid executionId are rejected",
+      "result": "passed"
+    },
+    {
+      "name": "a result left by an older execution in S3 does not complete a newer one",
+      "result": "passed"
+    },
+    {
+      "name": "changePipelineStatus(idle) sent for an earlier execution leaves the newer one alone",
+      "result": "passed"
+    },
+    {
+      "name": "Stop ends a local run, frees its machine and silences the stopped execution",
+      "result": "passed"
+    },
+    {
+      "name": "Stop cancels the AWS job of the execution it stops",
+      "result": "passed"
+    },
+    {
+      "name": "Stop leaves idle and finished runs alone",
+      "result": "passed"
+    },
+    {
+      "name": "Stop racing a completion fails neither and always cancels a stopped job",
+      "result": "passed"
+    },
+    {
+      "name": "a job recorded after its execution was stopped is cancelled by the submitter",
+      "result": "passed"
+    },
+    {
+      "name": "a late failure report does not take a requeued run out of the queue",
+      "result": "passed"
+    },
+    {
+      "name": "Stop cancels the stopped job although the run is requeued and reclaimed meanwhile",
+      "result": "passed"
+    },
+    {
+      "name": "Pause cancels the stopped job although the run is requeued and reclaimed meanwhile",
+      "result": "passed"
+    },
+    {
+      "name": "a submission and a Stop racing: a submitted job is cancelled exactly once",
+      "result": "passed"
+    },
+    {
+      "name": "a failed result write leaves the run running and a valid retry completes it",
+      "result": "passed"
+    },
+    {
+      "name": "a report interrupted after saving the result can be repeated",
+      "result": "passed"
+    },
+    {
+      "name": "only the execution that completed a run can repair its missing result",
+      "result": "passed"
+    },
+    {
+      "name": "a result that lost to a Stop does not stay on the run or reach its retry",
+      "result": "passed"
+    },
+    {
+      "name": "repeated reports of one execution racing: one result, all accepted",
+      "result": "passed"
+    },
+    {
+      "name": "cloud reconciliation recovers after an unreadable result is replaced",
+      "result": "passed"
+    },
+    {
+      "name": "Stop cancels the AWS job when the cleanup write after the status change fails",
+      "result": "passed"
+    },
+    {
+      "name": "Stop can be repeated when the status change itself fails",
+      "result": "passed"
+    },
+    {
+      "name": "Pause cancels the AWS job when the cleanup write after the status change fails",
+      "result": "passed"
+    },
+    {
+      "name": "Pause can be repeated when the status change itself fails",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.optimize validates workflow and graph prerequisites",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.enqueueRuns validates graph settings and queues selected runs",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.stopRun and claimNextRun cover queue transitions and machine info",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager helper branches cover empty resumes and AWS fallbacks",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager reuses initialized batch client",
+      "result": "passed"
+    },
+    {
+      "name": "pausing moves queued and running runs to idle and cancels cloud jobs",
+      "result": "passed"
+    },
+    {
+      "name": "stop all of one queue leaves the other queue untouched",
+      "result": "passed"
+    },
+    {
+      "name": "stop all returns only the runs it really stopped",
+      "result": "passed"
+    },
+    {
+      "name": "stop all of a confirmed list leaves a run that became eligible later alone",
+      "result": "passed"
+    },
+    {
+      "name": "stop all skips a confirmed run that another client stopped and restarted",
+      "result": "passed"
+    },
+    {
+      "name": "stop all still stops a confirmed queued run that a worker took meanwhile",
+      "result": "passed"
+    },
+    {
+      "name": "resuming re-queues the paused runs so workers can claim them again",
+      "result": "passed"
+    },
+    {
+      "name": "a pause racing a claim leaves the run idle (pause first)",
+      "result": "passed"
+    },
+    {
+      "name": "a pause racing a claim leaves the run idle (claim first)",
+      "result": "passed"
+    },
+    {
+      "name": "the rerunOf unique index exists once the model is initialised",
+      "result": "passed"
+    },
+    {
+      "name": "simultaneous first re-runs of one path create a single run",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run whose admission died before creating the workflow is recovered",
+      "result": "passed"
+    },
+    {
+      "name": "the workflow of a re-run is unique, whatever number of creators race",
+      "result": "passed"
+    },
+    {
+      "name": "a slow creator does not hide a workflow that has moved on",
+      "result": "passed"
+    },
+    {
+      "name": "the unique { instanceId, type } index on workflows exists after startup",
+      "result": "passed"
+    },
+    {
+      "name": "re-run of a completed run creates a new run and reopens an optimized experiment",
+      "result": "passed"
+    },
+    {
+      "name": "the re-run hangs on the newest run of the path",
+      "result": "passed"
+    },
+    {
+      "name": "a run left without a workflow by an interrupted admission gets one and is reused",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run that cannot reopen the experiment leaves no new run behind",
+      "result": "passed"
+    },
+    {
+      "name": "a second re-run click reuses the run that is already waiting",
+      "result": "passed"
+    },
+    {
+      "name": "re-run is rejected while the experiment is optimizing",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run admission waits for another admission to let go of the lock",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run admission is refused while an optimization holds the lock",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run admission gives up when another admission does not finish",
+      "result": "passed"
+    },
+    {
+      "name": "an admission that failed lets go of the lock and checks readiness again",
+      "result": "passed"
+    },
+    {
+      "name": "an admission that succeeded checks readiness again too",
+      "result": "passed"
+    },
+    {
+      "name": "an optimized experiment whose runs are all completed is optimized again",
+      "result": "passed"
+    },
+    {
+      "name": "a first-time experiment is not optimized automatically",
+      "result": "passed"
+    },
+    {
+      "name": "an experiment with an unfinished run is left for that run to complete",
+      "result": "passed"
+    },
+    {
+      "name": "a busy experiment is left to the lock holder, which checks again when it lets go",
+      "result": "passed"
+    },
+    {
+      "name": "computation classes, model metadata and index export are available",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationResolver delegates all operations to ComputationManager",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager handles optimization and run lifecycle helpers",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager pauses, resumes and normalizes machine info",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager private AWS/result helpers work as expected",
+      "result": "passed"
+    },
+    {
+      "name": "OptimizationRunner resolves backend config and looks up results",
+      "result": "passed"
+    },
+    {
+      "name": "OptimizationRunner.run covers success, failure, timeout and missing docker binary",
+      "result": "passed"
+    },
+    {
+      "name": "LocalBackendComputationWorker covers start, stop and docker helper branches",
+      "result": "passed"
+    },
+    {
+      "name": "LocalBackendComputationWorker covers loop, watcher, recovery and workflow branches",
+      "result": "passed"
+    },
+    {
+      "name": "LocalBackendComputationWorker covers lifecycle, signal and fallback branches",
+      "result": "passed"
+    },
+    {
+      "name": "CloudComputationWorker covers start and loop branches",
+      "result": "passed"
+    },
+    {
+      "name": "CloudComputationWorker covers configured defaults and lifecycle toggles",
+      "result": "passed"
+    },
+    {
+      "name": "CloudComputationWorker covers payload, fetch, reconcile and submit branches",
+      "result": "passed"
+    },
+    {
+      "name": "CloudComputationWorker builds payloads, reads results and submits runs",
+      "result": "passed"
+    },
+    {
+      "name": "CloudComputationWorker reconciles AWS results into manager calls",
+      "result": "passed"
+    },
+    {
+      "name": "LocalBackendComputationWorker resolves backend urls, aws-jobs dir and workflow",
+      "result": "passed"
+    },
+    {
+      "name": "LocalBackendComputationWorker marks unfinished local runs as failed",
+      "result": "passed"
+    },
+    {
+      "name": "executor metadata roundtrips through GraphQL and storage; stale execution changes neither document",
+      "result": "passed"
+    },
+    {
+      "name": "cloud claim ignores submitting host and clears inherited characteristics; local claims retain theirs",
+      "result": "passed"
+    },
+    {
+      "name": "stopped executions and malformed execution ids cannot report metadata",
+      "result": "passed"
+    },
+    {
+      "name": "snapshot execution fence takes priority over clock order, while concurrent queues survive",
+      "result": "passed"
+    },
+    {
+      "name": "cloud dispatcher never supplies its own host to a claim",
+      "result": "passed"
+    },
+    {
+      "name": "metadata normalization preserves GPU zero and separates container limits",
+      "result": "passed"
+    },
+    {
+      "name": "Mongo casting retains nullable executor fields and supports old records",
+      "result": "passed"
+    },
+    {
+      "name": "backend Docker executor is told it serves cloud so it reports its own metadata",
+      "result": "passed"
+    },
+    {
+      "name": "pipeline result retains selected parameters when cast for MongoDB storage",
+      "result": "passed"
+    },
+    {
+      "name": "Computation GraphQL executes optimization and run lifecycle mutations",
+      "result": "passed"
+    },
+    {
+      "name": "execution reports require an executionId in the GraphQL contract",
+      "result": "passed"
+    },
+    {
+      "name": "optimizeExperimentRuns enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "enqueueExperimentRuns enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "queueExperimentRuns enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "stopExperimentRun enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "pauseExperimentRuns enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "resumeExperimentRuns enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "claimExperimentRun enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "updatePipelineMachineInfo enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "completePipeline enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "failExperimentRun enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "updatePipelineProgress enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "updatePipelineOptimization enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "updateExperimentProgress enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "updateExperimentOptimizationResult enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "pipeline enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "pipelines enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "changePipelineStatus enforces the caller rules",
+      "result": "passed"
+    },
+    {
+      "name": "a pipeline of another user looks the same as a missing one",
+      "result": "passed"
+    },
+    {
+      "name": "an expired user token is rejected",
+      "result": "passed"
+    },
+    {
+      "name": "worker operations stay closed when no service token is configured",
+      "result": "passed"
+    },
+    {
+      "name": "simultaneous optimizations start one runner",
+      "result": "passed"
+    },
+    {
+      "name": "simultaneous completions of the last re-run start one automatic optimization",
+      "result": "passed"
+    },
+    {
+      "name": "after the worker reported and before the container exits, no second optimization or re-run gets in",
+      "result": "passed"
+    },
+    {
+      "name": "a caller refused while the owner moves to optimization does not undo the owner",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run asked for during an optimization is refused and leaves nothing",
+      "result": "passed"
+    },
+    {
+      "name": "an optimization asked for during a re-run admission is refused; the re-run is queued",
+      "result": "passed"
+    },
+    {
+      "name": "a second click waits for the first admission and finds its queued run",
+      "result": "passed"
+    },
+    {
+      "name": "a re-run is queued only after the CSV file is confirmed, for every caller",
+      "result": "passed"
+    },
+    {
+      "name": "an interrupted re-run admission stays visible and recoverable",
+      "result": "passed"
+    },
+    {
+      "name": "a run without a workflow counts as unfinished for the optimization",
+      "result": "passed"
+    },
+    {
+      "name": "a manual optimization that found an unfinished run still leads to the automatic one",
+      "result": "passed"
+    },
+    {
+      "name": "a failed attempt keeps its optimization status and can be retried",
+      "result": "passed"
+    },
+    {
+      "name": "a lock left by a dead backend blocks until its lease expires",
+      "result": "passed"
+    },
+    {
+      "name": "a repeated click whose running run completes during the admission still gets the optimization",
+      "result": "passed"
+    },
+    {
+      "name": "stop all skips a confirmed queued run that was stopped and queued again",
+      "result": "passed"
+    },
+    {
+      "name": "stop all still stops a confirmed queued run that a worker took in the same admission",
+      "result": "passed"
+    },
+    {
+      "name": "Queue all idle reopens the experiment of a recovered re-run, so its completion re-optimizes",
+      "result": "passed"
+    },
+    {
+      "name": "a single queue action reopens the experiment of a recovered re-run, so its completion re-optimizes",
+      "result": "passed"
+    },
+    {
+      "name": "resume reopens the experiment of a recovered re-run, so its completion re-optimizes",
+      "result": "passed"
+    },
+    {
+      "name": "a recovered re-run whose CSV file is gone is not queued",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.enqueueRuns respects local-only computation mode",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.enqueueRuns queues only idle pipelines",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.queueRunsByIds returns only the confirmed runs it really queued",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.enqueueRuns rejects graphs without classification in every path",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun skips a run that another worker claimed first",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun takes the next queued run after losing a race",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun rethrows errors that are not lost races",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun requires a hostname for local runs",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun starts a new execution and writes the hostname with a local claim",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun skips a candidate that is no longer queued",
+      "result": "passed"
+    },
+    {
+      "name": "ComputationManager.claimNextRun stops when the machine already runs a local run",
+      "result": "passed"
+    },
+    {
+      "name": "a run still in the admission and execution the user saw is the confirmed run",
+      "result": "passed"
+    },
+    {
+      "name": "a worker taking the queued admission the user saw is still the confirmed run",
+      "result": "passed"
+    },
+    {
+      "name": "a run queued again since the confirmation is a different request, even in the same execution",
+      "result": "passed"
+    },
+    {
+      "name": "a restarted execution is a different run",
+      "result": "passed"
+    },
+    {
+      "name": "without an admission id (older clients) only the execution is compared",
+      "result": "passed"
+    },
+    {
+      "name": "a run seen without an admission and queued again since is a different request",
+      "result": "passed"
+    },
+    {
+      "name": "reopening a completed experiment checks the file again after the status write",
+      "result": "passed"
+    },
+    {
+      "name": "a file deleted between the check and the status write puts the experiment back to completed",
+      "result": "passed"
+    },
+    {
+      "name": "experiment classes, helpers and model metadata are available",
+      "result": "passed"
+    },
+    {
+      "name": "ExperimentManager handles list, getById and create flows",
+      "result": "passed"
+    },
+    {
+      "name": "ExperimentManager handles update, generateGraph and optimization updates",
+      "result": "passed"
+    },
+    {
+      "name": "Experiments resolver delegates queries, field resolvers and mutations",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphReportPdf renders html and returns a pdf buffer",
+      "result": "passed"
+    },
+    {
+      "name": "Experiments.experiment lets the compute service read any experiment without a user",
+      "result": "passed"
+    },
+    {
+      "name": "Experiments GraphQL executes queries and field resolvers through the schema",
+      "result": "passed"
+    },
+    {
+      "name": "Experiments GraphQL executes mutations through the schema",
+      "result": "passed"
+    },
+    {
+      "name": "the report needs a valid access token",
+      "result": "passed"
+    },
+    {
+      "name": "a token of a user that no longer exists is a 401",
+      "result": "passed"
+    },
+    {
+      "name": "a database failure while checking the token is a server error, not a 401",
+      "result": "passed"
+    },
+    {
+      "name": "another user's experiment gets the same 404 as a missing one",
+      "result": "passed"
+    },
+    {
+      "name": "the owner downloads the PDF",
+      "result": "passed"
+    },
+    {
+      "name": "an invalid id is rejected and a failed report is a server error",
+      "result": "passed"
+    },
+    {
+      "name": "assertExperimentOwner accepts the owner and rejects anyone else",
+      "result": "passed"
+    },
+    {
+      "name": "assertPipelineOwner checks the experiment of the pipeline",
+      "result": "passed"
+    },
+    {
+      "name": "the service principal passes without reading ownership data",
+      "result": "passed"
+    },
+    {
+      "name": "a user principal gets the ownership checks",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager graph retrieval and creation helpers handle found and missing graphs",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager update helpers persist graph nodes, computation mode and normalized settings",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph saves preprocessing → preprocessing → classification",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph rejects a child on an earlier stage than its parent",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph rejects a node that is its own parent",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph rejects a cycle between nodes of the same stage",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph rejects a child of a classifier node",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph rejects a leaf that is not a classification node",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph checks the leaves before the construction rules",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraph saves an empty graph (graph reset)",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraphSettings normalizes metrics, queues and numeric limits",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraphSettings rejects invalid metric totals",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.updateGraphSettings validates metrics, queues and limits",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager keeps window settings only when they are set and validates them",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.generateGraphFromSelections builds the selected graph structure",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.generateGraphFromSelections requires a classification stage",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.generateGraphFromSelections validates selected technologies",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.normalizeGraphNodes infers stages, remaps ids and validates node integrity",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.validateStageOrder checks ids, stages and parent ordering",
+      "result": "passed"
+    },
+    {
+      "name": "GraphManager.ensureGraphNodeIntegrity preserves valid graphs and normalizes legacy nodes",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphPaths returns every root-to-leaf path and keeps orphan roots",
+      "result": "passed"
+    },
+    {
+      "name": "buildGraphPaths avoids infinite recursion on cyclic branches",
+      "result": "passed"
+    },
+    {
+      "name": "PDF shows EC2 and container resources separately from the logical host resources",
+      "result": "passed"
+    },
+    {
+      "name": "PDF retains the GPU count without a model and escapes the EC2 type",
+      "result": "passed"
+    },
+    {
+      "name": "PDF keeps legacy machine records compatible and absent GPU metadata unknown",
+      "result": "passed"
+    },
+    {
+      "name": "an unreferenced file is deleted from storage and the database",
+      "result": "passed"
+    },
+    {
+      "name": "file usage lists the owner experiments with statuses and only counts other users",
+      "result": "passed"
+    },
+    {
+      "name": "deleting a referenced file requires confirming the affected experiments",
+      "result": "passed"
+    },
+    {
+      "name": "a confirmed delete detaches the file from every experiment and deletes it",
+      "result": "passed"
+    },
+    {
+      "name": "deletion is blocked while an experiment is computing, even when confirmed",
+      "result": "passed"
+    },
+    {
+      "name": "deletion is blocked while an experiment is optimization, even when confirmed",
+      "result": "passed"
+    },
+    {
+      "name": "a confirmation that misses a newly attached experiment is rejected",
+      "result": "passed"
+    },
+    {
+      "name": "an experiment whose file is already deleted can still be renamed when the file is unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "an experiment whose file is marked for deletion can still be renamed when the file is unchanged",
+      "result": "passed"
+    },
+    {
+      "name": "changing an experiment to another file still validates the new file",
+      "result": "passed"
+    },
+    {
+      "name": "only the owner can delete a file",
+      "result": "passed"
+    },
+    {
+      "name": "a storage failure after the confirmed detach keeps the file blocked until a retry",
+      "result": "passed"
+    },
+    {
+      "name": "a database failure after the storage delete keeps the file blocked until a retry",
+      "result": "passed"
+    },
+    {
+      "name": "a retry that fails after an earlier storage delete keeps the file unusable",
+      "result": "passed"
+    },
+    {
+      "name": "an overlapping delete is refused and cannot release the active deletion",
+      "result": "passed"
+    },
+    {
+      "name": "a failed attachment rollback never overwrites a later successful edit",
+      "result": "passed"
+    },
+    {
+      "name": "a failed attachment rollback never restores a deleted previous file (still available)",
+      "result": "passed"
+    },
+    {
+      "name": "a failed attachment rollback never restores a deleted previous file (deleted meanwhile)",
+      "result": "passed"
+    },
+    {
+      "name": "a failed attachment rollback never restores a deleted previous file (being deleted)",
+      "result": "passed"
+    },
+    {
+      "name": "a deletion that lost its expired lease stops before committing",
+      "result": "passed"
+    },
+    {
+      "name": "deleting a file while an experiment attaches it never leaves a dangling reference (delete first)",
+      "result": "passed"
+    },
+    {
+      "name": "deleting a file while an experiment attaches it never leaves a dangling reference (attach first)",
+      "result": "passed"
+    },
+    {
+      "name": "an experiment written after the deletion checked for references is rolled back",
+      "result": "passed"
+    },
+    {
+      "name": "deleting a file while its experiment starts computing never computes without the file (delete first)",
+      "result": "passed"
+    },
+    {
+      "name": "deleting a file while its experiment starts computing never computes without the file (compute first)",
+      "result": "passed"
+    },
+    {
+      "name": "computing that starts after the deletion read statuses is reverted before any run",
+      "result": "passed"
+    },
+    {
+      "name": "uploaded file classes and model metadata are available",
+      "result": "passed"
+    },
+    {
+      "name": "FileStore.listByUser validates id and queries uploaded files",
+      "result": "passed"
+    },
+    {
+      "name": "FileStore.create validates and normalizes uploaded file data",
+      "result": "passed"
+    },
+    {
+      "name": "FileStore.remove deletes storage object and db record",
+      "result": "passed"
+    },
+    {
+      "name": "Files resolver delegates auth and file store operations",
+      "result": "passed"
+    },
+    {
+      "name": "Files GraphQL executes uploadedFiles and deleteUploadedFile via the schema",
+      "result": "passed"
+    },
+    {
+      "name": "Files GraphQL exposes file usage and a confirmed delete via the schema",
+      "result": "passed"
+    },
+    {
+      "name": "Files GraphQL createUploadedFile requires a signed-in user",
+      "result": "passed"
+    },
+    {
+      "name": "Files GraphQL createUploadedFile rejects a key that was not issued to the caller",
+      "result": "passed"
+    },
+    {
+      "name": "Files GraphQL createUploadedFile registers an issued key once, for its owner",
+      "result": "passed"
+    },
+    {
+      "name": "Storage GraphQL executes upload and download URL queries via the schema",
+      "result": "passed"
+    },
+    {
+      "name": "Storage GraphQL signedUploadUrl requires a signed-in user and keys uploads by user",
+      "result": "passed"
+    },
+    {
+      "name": "storage classes keep assigned values",
+      "result": "passed"
+    },
+    {
+      "name": "StorageClient validates configuration and builds signed upload/download URLs",
+      "result": "passed"
+    },
+    {
+      "name": "StorageClient.deleteObject forwards command to the S3 client",
+      "result": "passed"
+    },
+    {
+      "name": "Storage resolver delegates upload and download operations",
+      "result": "passed"
+    },
+    {
+      "name": "Storage.signedDownloadUrl serves the compute service without a user filter",
+      "result": "passed"
+    },
+    {
+      "name": "upload keys are issued under the user and recognised only for that user",
+      "result": "passed"
+    },
+    {
+      "name": "a key the caller built or changed under its own prefix was not issued",
+      "result": "passed"
+    },
+    {
+      "name": "Technologies GraphQL executes the technologies query through the schema",
+      "result": "passed"
+    },
+    {
+      "name": "technology classes and model metadata are available",
+      "result": "passed"
+    },
+    {
+      "name": "TechnologyManager methods forward queries to the model",
+      "result": "passed"
+    },
+    {
+      "name": "Technologies resolver delegates to manager.list",
+      "result": "passed"
+    },
+    {
+      "name": "account management denies researchers and exposes legacy account defaults",
+      "result": "passed"
+    },
+    {
+      "name": "anonymous account management is unauthenticated",
+      "result": "passed"
+    },
+    {
+      "name": "researchers, blocked administrators and service tokens cannot mutate accounts",
+      "result": "passed"
+    },
+    {
+      "name": "administrators list accounts, change their state and role, but cannot lock themselves out",
+      "result": "passed"
+    },
+    {
+      "name": "buildAppSchema registers the application queries and mutations",
+      "result": "passed"
+    },
+    {
+      "name": "two stubs of an inherited static",
+      "result": "passed"
+    },
+    {
+      "name": "stubbing a property twice in one test restores the original, not the first stub",
+      "result": "passed"
+    },
+    {
+      "name": "first test",
+      "result": "passed"
+    },
+    {
+      "name": "second test",
+      "result": "passed"
+    },
+    {
+      "name": "a stub is restored after its test, and stubbing it again later works",
+      "result": "passed"
+    },
+    {
+      "name": "utils convert string ids to ObjectId instances",
+      "result": "passed"
+    },
+    {
+      "name": "utils.sleep resolves asynchronously",
+      "result": "passed"
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "tests_total",
+      "value": 379,
+      "unit": "count",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "tests_passed",
+      "value": 379,
+      "unit": "count",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "tests_failed",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "tests_skipped",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 379,
+      "status": "pass",
+      "notes": "код завершення 0",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "line_coverage",
+      "value": 92.54,
+      "unit": "%",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "усі файли src: відсоток рядків кожного файлу (Node test coverage), зважений за його розміром; незавантажені тестами файли — 0 %; файлів: 133/141",
+      "evidence_file": "raw/regression/backend.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "backend_tests",
+      "metric": "line_coverage_loaded_files",
+      "value": 96.86,
+      "unit": "%",
+      "sample_count": 379,
+      "status": "measured",
+      "notes": "лише файли, завантажені тестами",
+      "evidence_file": "raw/regression/backend.log"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:55:30.467Z"
+}

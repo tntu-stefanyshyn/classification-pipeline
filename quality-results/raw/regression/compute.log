@@ -1,0 +1,659 @@
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+Computing rank from data with rank=None
+    Using tolerance 0.093 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+    Using tolerance 0.093 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.093 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+    Using tolerance 0.093 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+Done.
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.091 (2.2e-16 eps * 4 dim * 1e+14  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Estimating class=c covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.01 (2.2e-16 eps * 2 dim * 2.3e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.01 (2.2e-16 eps * 2 dim * 2.3e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.089 (2.2e-16 eps * 2 dim * 2e+14  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.14 (2.2e-16 eps * 3 dim * 2e+14  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.14 (2.2e-16 eps * 3 dim * 2e+14  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.2e-05 (2.2e-16 eps * 4 dim * 1.3e+10  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.2e-05 (2.2e-16 eps * 4 dim * 1.3e+10  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 2.7e-07 (2.2e-16 eps * 4 dim * 3e+08  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 2.7e-07 (2.2e-16 eps * 4 dim * 3e+08  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 2.7e-07 (2.2e-16 eps * 4 dim * 3e+08  max singular value)
+    Estimated rank (data): 4
+    data: rank 4 computed from 4 data channels with 0 projectors
+Reducing data rank from 4 -> 4
+Estimating class=left covariance using LEDOIT_WOLF
+Done.
+Estimating class=right covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.3e-07 (2.2e-16 eps * 3 dim * 2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.4e-07 (2.2e-16 eps * 3 dim * 2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.5e-07 (2.2e-16 eps * 3 dim * 2.2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 1.3e-07 (2.2e-16 eps * 3 dim * 2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 1.4e-07 (2.2e-16 eps * 3 dim * 2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 1.5e-07 (2.2e-16 eps * 3 dim * 2.2e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 1.6e-07 (2.2e-16 eps * 3 dim * 2.5e+08  max singular value)
+    Estimated rank (data): 3
+    data: rank 3 computed from 3 data channels with 0 projectors
+Reducing data rank from 3 -> 3
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.3e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.2e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.2e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.3e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.2e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 0.023 (2.2e-16 eps * 2 dim * 5.2e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Estimating class=a covariance (average over epochs; EMPIRICAL)
+Estimating class=b covariance (average over epochs; EMPIRICAL)
+Computing rank from data with rank=None
+    Using tolerance 0.028 (2.2e-16 eps * 2 dim * 6.4e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=a covariance using LEDOIT_WOLF
+Done.
+Estimating class=b covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 0.011 (2.2e-16 eps * 2 dim * 2.5e+13  max singular value)
+    Estimated rank (data): 2
+    data: rank 2 computed from 2 data channels with 0 projectors
+Reducing data rank from 2 -> 2
+Estimating class=a covariance using SHRINKAGE
+Done.
+Estimating class=b covariance using SHRINKAGE
+Done.
+lines   cov%   module   (path)
+   54   100%   aws_jobs.classification_job   (/app/aws-jobs/src/aws_jobs/classification_job.py)
+  113    99%   aws_jobs.cnn   (/app/aws-jobs/src/aws_jobs/cnn.py)
+  950    91%   aws_jobs.compute_handler   (/app/aws-jobs/src/aws_jobs/compute_handler.py)
+  199    84%   aws_jobs.eeg   (/app/aws-jobs/src/aws_jobs/eeg.py)
+   25   100%   aws_jobs.graphql.completePipeline   (/app/aws-jobs/src/aws_jobs/graphql/completePipeline.py)
+   19    84%   aws_jobs.graphql.graphqlRequest   (/app/aws-jobs/src/aws_jobs/graphql/graphqlRequest.py)
+   19   100%   aws_jobs.graphql.updatePipelineProgress   (/app/aws-jobs/src/aws_jobs/graphql/updatePipelineProgress.py)
+  184    90%   aws_jobs.hyperparameter_search   (/app/aws-jobs/src/aws_jobs/hyperparameter_search.py)
+  104    92%   aws_jobs.machine_info   (/app/aws-jobs/src/aws_jobs/machine_info.py)
+  111    96%   aws_jobs.parameter_space   (/app/aws-jobs/src/aws_jobs/parameter_space.py)
+  204    88%   module_loader   (/app/aws-jobs/tests/module_loader.py)
+   90    97%   test_compute_classification_job   (/app/aws-jobs/tests/test_compute_classification_job.py)
+  308    99%   test_compute_cnn   (/app/aws-jobs/tests/test_compute_cnn.py)
+  301    96%   test_compute_dask   (/app/aws-jobs/tests/test_compute_dask.py)
+  291    99%   test_compute_eeg   (/app/aws-jobs/tests/test_compute_eeg.py)
+   96    98%   test_compute_graphql_helpers   (/app/aws-jobs/tests/test_compute_graphql_helpers.py)
+  380    99%   test_compute_handler   (/app/aws-jobs/tests/test_compute_handler.py)
+  188    98%   test_compute_machine_info   (/app/aws-jobs/tests/test_compute_machine_info.py)
+  417    95%   test_compute_parameter_search   (/app/aws-jobs/tests/test_compute_parameter_search.py)
+
+test_build_pipeline_separates_numeric_and_categorical_columns (test_compute_classification_job.ClassificationJobTests.test_build_pipeline_separates_numeric_and_categorical_columns) ... ok
+test_persist_artifacts_writes_metrics_and_model (test_compute_classification_job.ClassificationJobTests.test_persist_artifacts_writes_metrics_and_model) ... ok
+test_train_uses_split_predicts_and_persists_report (test_compute_classification_job.ClassificationJobTests.test_train_uses_split_predicts_and_persists_report) ... ok
+test_mlp_space_offers_only_settings_that_mlp_has (test_compute_cnn.CnnParameterSpaceTests.test_mlp_space_offers_only_settings_that_mlp_has) ... [I 2026-12-30 05:55:36,214] A new study created in memory with name: no-name-4fac1e3e-2dd8-4442-8128-d932096d2410
+ok
+test_space_covers_every_setting_and_kernel_never_exceeds_the_window (test_compute_cnn.CnnParameterSpaceTests.test_space_covers_every_setting_and_kernel_never_exceeds_the_window) ... [I 2026-12-30 05:55:36,216] A new study created in memory with name: no-name-04c6311a-807d-4087-8de2-bfadb542c6a6
+ok
+test_builder_passes_every_catalogue_setting (test_compute_cnn.TemporalConvClassifierTests.test_builder_passes_every_catalogue_setting) ... ok
+test_convolution_matches_formula_2_14_and_returns_t_minus_f_plus_1_samples (test_compute_cnn.TemporalConvClassifierTests.test_convolution_matches_formula_2_14_and_returns_t_minus_f_plus_1_samples) ... ok
+test_every_setting_changes_the_model (test_compute_cnn.TemporalConvClassifierTests.test_every_setting_changes_the_model) ... ok
+test_kernel_may_span_the_window_but_not_exceed_it (test_compute_cnn.TemporalConvClassifierTests.test_kernel_may_span_the_window_but_not_exceed_it) ... ok
+test_learns_classes_that_differ_only_by_order_in_time (test_compute_cnn.TemporalConvClassifierTests.test_learns_classes_that_differ_only_by_order_in_time) ... ok
+test_rejects_invalid_input_and_settings (test_compute_cnn.TemporalConvClassifierTests.test_rejects_invalid_input_and_settings) ... ok
+test_same_seed_reproduces_and_another_seed_does_not (test_compute_cnn.TemporalConvClassifierTests.test_same_seed_reproduces_and_another_seed_does_not) ... ok
+test_sklearn_interface_and_serialization (test_compute_cnn.TemporalConvClassifierTests.test_sklearn_interface_and_serialization) ... ok
+test_inner_selection_splits_are_blocked_too (test_compute_cnn.WindowSplitTests.test_inner_selection_splits_are_blocked_too) ... ok
+test_no_sample_or_neighbour_is_shared_between_train_and_test (test_compute_cnn.WindowSplitTests.test_no_sample_or_neighbour_is_shared_between_train_and_test) ... ok
+test_rejects_unusable_recordings_and_settings (test_compute_cnn.WindowSplitTests.test_rejects_unusable_recordings_and_settings) ... ok
+test_windows_stay_inside_one_recording_and_keep_time_order (test_compute_cnn.WindowSplitTests.test_windows_stay_inside_one_recording_and_keep_time_order) ... ok
+test_asr_on_windows_requires_the_sampling_rate (test_compute_cnn.WindowedPipelineTests.test_asr_on_windows_requires_the_sampling_rate) ... ok
+test_epoch_files_keep_their_own_epochs_before_a_cnn (test_compute_cnn.WindowedPipelineTests.test_epoch_files_keep_their_own_epochs_before_a_cnn) ... ok
+test_every_step_before_a_cnn_keeps_the_time_axis (test_compute_cnn.WindowedPipelineTests.test_every_step_before_a_cnn_keeps_the_time_axis) ... /opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+ok
+test_optuna_selects_cnn_settings_on_blocked_inner_splits (test_compute_cnn.WindowedPipelineTests.test_optuna_selects_cnn_settings_on_blocked_inner_splits) ... ok
+test_pca_before_a_cnn_mixes_channels_and_not_time (test_compute_cnn.WindowedPipelineTests.test_pca_before_a_cnn_mixes_channels_and_not_time) ... ok
+test_rows_stay_rows_for_mlp_without_window_settings (test_compute_cnn.WindowedPipelineTests.test_rows_stay_rows_for_mlp_without_window_settings) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (3) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (3) reached and the optimization hasn't converged yet.
+  warnings.warn(
+ok
+test_run_with_dask_records_the_real_classifier_and_is_reproducible (test_compute_cnn.WindowedPipelineTests.test_run_with_dask_records_the_real_classifier_and_is_reproducible) ... ok
+test_transformations_never_see_test_or_gap_samples (test_compute_cnn.WindowedPipelineTests.test_transformations_never_see_test_or_gap_samples) ... /opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+ok
+test_window_mode_is_shared_and_optional_for_svm_and_mlp (test_compute_cnn.WindowedPipelineTests.test_window_mode_is_shared_and_optional_for_svm_and_mlp) ... ok
+test_backend_closes_local_cluster_when_a_fold_fails (test_compute_dask.DaskComputeTests.test_backend_closes_local_cluster_when_a_fold_fails) ... ok
+test_eeg_fold_metadata_returns_to_driver_without_shared_mutation (test_compute_dask.DaskComputeTests.test_eeg_fold_metadata_returns_to_driver_without_shared_mutation) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_local_backend_runs_independent_tasks_concurrently_and_closes_workers (test_compute_dask.DaskComputeTests.test_local_backend_runs_independent_tasks_concurrently_and_closes_workers) ... ok
+test_pipeline_fits_scaler_and_pca_only_on_training_rows (test_compute_dask.DaskComputeTests.test_pipeline_fits_scaler_and_pca_only_on_training_rows) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_remote_cv_preserves_split_order_metrics_progress_and_scheduler (test_compute_dask.DaskComputeTests.test_remote_cv_preserves_split_order_metrics_progress_and_scheduler) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_repeated_evaluation_never_fits_scaler_ica_pca_or_classifier_on_test_data (test_compute_dask.DaskComputeTests.test_repeated_evaluation_never_fits_scaler_ica_pca_or_classifier_on_test_data) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_script_driver_sends_eeg_report_from_remote_workers_to_backend (test_compute_dask.DaskComputeTests.test_script_driver_sends_eeg_report_from_remote_workers_to_backend) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_single_worker_scheduler_executes_folds_on_worker_with_monotonic_progress (test_compute_dask.DaskComputeTests.test_single_worker_scheduler_executes_folds_on_worker_with_monotonic_progress) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_asr_reconstructs_burst_and_preserves_epoch_shape (test_compute_eeg.EEGTests.test_asr_reconstructs_burst_and_preserves_epoch_shape) ... /opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+ok
+test_asrpy_calibration_failure_is_reported_clearly (test_compute_eeg.EEGTests.test_asrpy_calibration_failure_is_reported_clearly) ... ok
+test_calibration_and_labels_come_from_training_indices (test_compute_eeg.EEGTests.test_calibration_and_labels_come_from_training_indices) ... ok
+test_csp_discriminates_labelled_training_epochs (test_compute_eeg.EEGTests.test_csp_discriminates_labelled_training_epochs) ... ok
+test_csp_space_keeps_time_axis_and_defers_log_to_component_power (test_compute_eeg.EEGTests.test_csp_space_keeps_time_axis_and_defers_log_to_component_power) ... ok
+test_epoch_schema_rejects_missing_samples_and_mixed_labels (test_compute_eeg.EEGTests.test_epoch_schema_rejects_missing_samples_and_mixed_labels) ... ok
+test_incompatible_order_is_rejected_instead_of_reordered (test_compute_eeg.EEGTests.test_incompatible_order_is_rejected_instead_of_reordered) ... ok
+test_real_mne_csp_then_asrpy_on_synthetic_artifacts (test_compute_eeg.EEGTests.test_real_mne_csp_then_asrpy_on_synthetic_artifacts) ... /opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:107: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  rows = np.arange(0, int(np.round(n * max_width)))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr_utils.py:120: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  gridsearch = np.round(n * np.arange(max_width, min_width, -step_sizes[1]))
+/opt/test-venv/lib/python3.11/site-packages/asrpy/asr.py:459: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  mu[ichan], sig[ichan], alpha, beta = fit_eeg_distribution(
+ok
+test_routes_without_asr_keep_power_features_and_flat_ica_pca_input (test_compute_eeg.EEGTests.test_routes_without_asr_keep_power_features_and_flat_ica_pca_input) ... ok
+test_steps_keep_graph_order_and_choose_the_csp_output_from_the_next_step (test_compute_eeg.EEGTests.test_steps_keep_graph_order_and_choose_the_csp_output_from_the_next_step) ... ok
+test_transformers_reject_incompatible_dimensions (test_compute_eeg.EEGTests.test_transformers_reject_incompatible_dimensions) ... ok
+test_graphql_request_forwards_headers_and_returns_data (test_compute_graphql_helpers.ComputeGraphqlRequestTests.test_graphql_request_forwards_headers_and_returns_data) ... ok
+test_graphql_request_raises_on_invalid_response_shapes (test_compute_graphql_helpers.ComputeGraphqlRequestTests.test_graphql_request_raises_on_invalid_response_shapes) ... ok
+test_compute_wrappers_forward_expected_payloads (test_compute_graphql_helpers.ComputeGraphqlWrapperTests.test_compute_wrappers_forward_expected_payloads) ... ok
+test_build_classifier_normalizes_svm_and_mlp_settings (test_compute_handler.ComputeHandlerTests.test_build_classifier_normalizes_svm_and_mlp_settings) ... ok
+test_compute_requires_an_execution_id (test_compute_handler.ComputeHandlerTests.test_compute_requires_an_execution_id) ... ok
+test_emit_reports_progress_for_the_claimed_execution (test_compute_handler.ComputeHandlerTests.test_emit_reports_progress_for_the_claimed_execution) ... ok
+test_fetch_path_from_backend_rejects_missing_graph_nodes (test_compute_handler.ComputeHandlerTests.test_fetch_path_from_backend_rejects_missing_graph_nodes) ... ok
+test_format_step_log_falls_back_for_blank_values (test_compute_handler.ComputeHandlerTests.test_format_step_log_falls_back_for_blank_values) ... ok
+test_load_dataframe_forwards_token_to_signed_download_request (test_compute_handler.ComputeHandlerTests.test_load_dataframe_forwards_token_to_signed_download_request) ... ok
+test_load_payload_raises_when_missing (test_compute_handler.ComputeHandlerTests.test_load_payload_raises_when_missing) ... ok
+test_load_payload_uses_environment_fallback (test_compute_handler.ComputeHandlerTests.test_load_payload_uses_environment_fallback) ... ok
+test_main_completes_pipeline_with_result (test_compute_handler.ComputeHandlerTests.test_main_completes_pipeline_with_result) ... ok
+test_main_emits_progress_error_and_reraises (test_compute_handler.ComputeHandlerTests.test_main_emits_progress_error_and_reraises) ... ok
+test_main_uses_environment_token_for_the_failure_message (test_compute_handler.ComputeHandlerTests.test_main_uses_environment_token_for_the_failure_message) ... ok
+test_main_uses_environment_token_for_the_final_status (test_compute_handler.ComputeHandlerTests.test_main_uses_environment_token_for_the_final_status) ... ok
+test_run_classifier_times_completed_folds_and_forwards_progress_token (test_compute_handler.ComputeHandlerTests.test_run_classifier_times_completed_folds_and_forwards_progress_token) ... ok
+test_run_compute_builds_report_and_emits_progress (test_compute_handler.ComputeHandlerTests.test_run_compute_builds_report_and_emits_progress) ... ok
+test_settings_to_dict_skips_blank_and_empty_values (test_compute_handler.ComputeHandlerTests.test_settings_to_dict_skips_blank_and_empty_values) ... ok
+test_cloud_reports_executor_before_compute_and_repeats_it_at_completion (test_compute_machine_info.ExecutorMetadataReportingTests.test_cloud_reports_executor_before_compute_and_repeats_it_at_completion) ... ok
+test_completion_wrapper_includes_optional_machine_metadata (test_compute_machine_info.ExecutorMetadataReportingTests.test_completion_wrapper_includes_optional_machine_metadata) ... ok
+test_failed_computation_still_has_initial_executor_metadata (test_compute_machine_info.ExecutorMetadataReportingTests.test_failed_computation_still_has_initial_executor_metadata) ... ok
+test_local_execution_keeps_existing_completion_payload (test_compute_machine_info.ExecutorMetadataReportingTests.test_local_execution_keeps_existing_completion_payload) ... ok
+test_metadata_transport_error_is_surfaced_before_compute (test_compute_machine_info.ExecutorMetadataReportingTests.test_metadata_transport_error_is_surfaced_before_compute) ... ok
+test_rejected_metadata_report_stops_computation (test_compute_machine_info.ExecutorMetadataReportingTests.test_rejected_metadata_report_stops_computation) ... ok
+test_current_container_limits_cpu_units_and_memory_mib (test_compute_machine_info.MachineInfoTests.test_current_container_limits_cpu_units_and_memory_mib) ... ok
+test_gpu_query_zero_is_known_but_missing_or_failed_tool_is_unknown (test_compute_machine_info.MachineInfoTests.test_gpu_query_zero_is_known_but_missing_or_failed_tool_is_unknown) ... ok
+test_host_capacity_stays_separate_from_container_allocation (test_compute_machine_info.MachineInfoTests.test_host_capacity_stays_separate_from_container_allocation) ... ok
+test_imdsv2_uses_token_no_proxy_and_bounded_timeout (test_compute_machine_info.MachineInfoTests.test_imdsv2_uses_token_no_proxy_and_bounded_timeout) ... ok
+test_invalid_or_unlimited_container_values_are_omitted (test_compute_machine_info.MachineInfoTests.test_invalid_or_unlimited_container_values_are_omitted) ... ok
+test_missing_host_capacity_does_not_use_container_capacity (test_compute_machine_info.MachineInfoTests.test_missing_host_capacity_does_not_use_container_capacity) ... ok
+test_unavailable_imds_is_unknown_without_imdsv1_fallback (test_compute_machine_info.MachineInfoTests.test_unavailable_imds_is_unknown_without_imdsv1_fallback) ... ok
+test_csp_then_asr_search_uses_the_evaluation_order_and_training_component_space (test_compute_parameter_search.ParameterSearchTests.test_csp_then_asr_search_uses_the_evaluation_order_and_training_component_space) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_eeg_inner_splits_map_to_training_epochs_and_refit_the_selected_settings (test_compute_parameter_search.ParameterSearchTests.test_eeg_inner_splits_map_to_training_epochs_and_refit_the_selected_settings) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_eeg_space_includes_csp_and_asr_with_valid_component_and_window_bounds (test_compute_parameter_search.ParameterSearchTests.test_eeg_space_includes_csp_and_asr_with_valid_component_and_window_bounds) ... ok
+test_fallback_does_not_hide_invalid_scores_when_the_trial_limit_is_reached (test_compute_parameter_search.ParameterSearchTests.test_fallback_does_not_hide_invalid_scores_when_the_trial_limit_is_reached) ... ok
+test_invalid_budgets_are_rejected (test_compute_parameter_search.ParameterSearchTests.test_invalid_budgets_are_rejected) ... ok
+test_nested_selection_refits_selected_path_without_outer_prediction_rows (test_compute_parameter_search.ParameterSearchTests.test_nested_selection_refits_selected_path_without_outer_prediction_rows) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_no_completed_trial_fails_explicitly_for_timeout_or_invalid_scores (test_compute_parameter_search.ParameterSearchTests.test_no_completed_trial_fails_explicitly_for_timeout_or_invalid_scores) ... ok
+test_numeric_csp_regularization_is_sampled_and_used_by_the_real_transformer (test_compute_parameter_search.ParameterSearchTests.test_numeric_csp_regularization_is_sampled_and_used_by_the_real_transformer) ... ok
+test_real_dask_run_continues_with_configured_parameters_when_search_times_out (test_compute_parameter_search.ParameterSearchTests.test_real_dask_run_continues_with_configured_parameters_when_search_times_out) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_real_dask_search_saves_fold_aligned_parameters_in_completed_report (test_compute_parameter_search.ParameterSearchTests.test_real_dask_search_saves_fold_aligned_parameters_in_completed_report) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_search_returns_best_successful_parameters_and_skips_failed_trials (test_compute_parameter_search.ParameterSearchTests.test_search_returns_best_successful_parameters_and_skips_failed_trials) ... ok
+test_single_asr_reference_stays_in_every_inner_training_partition (test_compute_parameter_search.ParameterSearchTests.test_single_asr_reference_stays_in_every_inner_training_partition) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_timeout_preserves_checkpoint_and_terminates_the_slow_fit (test_compute_parameter_search.ParameterSearchTests.test_timeout_preserves_checkpoint_and_terminates_the_slow_fit) ... ok
+test_timeout_without_a_completed_trial_returns_the_configured_fallback (test_compute_parameter_search.ParameterSearchTests.test_timeout_without_a_completed_trial_returns_the_configured_fallback) ... ok
+test_tpe_search_jointly_tunes_preprocessing_ica_pca_and_classifier (test_compute_parameter_search.ParameterSearchTests.test_tpe_search_jointly_tunes_preprocessing_ica_pca_and_classifier) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:337: ConvergenceWarning: Solver terminated early (max_iter=830).  Consider pre-processing your data with StandardScaler or MinMaxScaler.
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+test_wide_inputs_never_sample_dimensionally_invalid_unwhitened_ica (test_compute_parameter_search.ParameterSearchTests.test_wide_inputs_never_sample_dimensionally_invalid_unwhitened_ica) ... /opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/opt/test-venv/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 76.214s
+
+OK

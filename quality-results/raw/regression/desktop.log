@@ -1,0 +1,1551 @@
+
+> desktop@1.0.0 test
+> node --test ./scripts/clean-codegen.test.mjs && node ./scripts/build-tests.mjs && node ./scripts/run-tests.mjs
+
+✔ cleanup removes nested generated directories and preserves handwritten files (10.206997ms)
+✔ cleanup does not follow directory symlinks outside the source tree (4.144303ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.124133
+TAP version 13
+# (node:166) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: App derives auth state from token and wires router callbacks
+ok 1 - App derives auth state from token and wires router callbacks
+  ---
+  duration_ms: 14.009851
+  type: 'test'
+  ...
+# Subtest: App tells the user when the backend has not confirmed a sign-out
+ok 2 - App tells the user when the backend has not confirmed a sign-out
+  ---
+  duration_ms: 2.577547
+  type: 'test'
+  ...
+# Subtest: App passes unauthenticated state when no token is present
+ok 3 - App passes unauthenticated state when no token is present
+  ---
+  duration_ms: 1.558172
+  type: 'test'
+  ...
+# Subtest: AppRouter redirects authenticated users from /login to /app
+ok 4 - AppRouter redirects authenticated users from /login to /app
+  ---
+  duration_ms: 11.553401
+  type: 'test'
+  ...
+# Subtest: AppRouter keeps /login accessible without a verified user
+ok 5 - AppRouter keeps /login accessible without a verified user
+  ---
+  duration_ms: 1.605059
+  type: 'test'
+  ...
+# Subtest: AppRouter redirects authenticated users from /register to /app
+ok 6 - AppRouter redirects authenticated users from /register to /app
+  ---
+  duration_ms: 1.043859
+  type: 'test'
+  ...
+# Subtest: AppRouter keeps /register accessible without a verified user
+ok 7 - AppRouter keeps /register accessible without a verified user
+  ---
+  duration_ms: 1.925078
+  type: 'test'
+  ...
+# Subtest: AppRouter redirects unauthenticated users away from private routes
+ok 8 - AppRouter redirects unauthenticated users away from private routes
+  ---
+  duration_ms: 0.968804
+  type: 'test'
+  ...
+# Subtest: AppRouter renders authenticated pages when me query resolves
+ok 9 - AppRouter renders authenticated pages when me query resolves
+  ---
+  duration_ms: 0.887951
+  type: 'test'
+  ...
+# Subtest: AppRouter returns null while authenticated me query is loading
+ok 10 - AppRouter returns null while authenticated me query is loading
+  ---
+  duration_ms: 1.257735
+  type: 'test'
+  ...
+# Subtest: AppRouter keeps the user signed in when the me query fails
+ok 11 - AppRouter keeps the user signed in when the me query fails
+  ---
+  duration_ms: 1.131112
+  type: 'test'
+  ...
+# Subtest: AppRouter restricts users page for role ADMIN
+ok 12 - AppRouter restricts users page for role ADMIN
+  ---
+  duration_ms: 1.11367
+  type: 'test'
+  ...
+# Subtest: AppRouter restricts users page for role RESEARCHER
+ok 13 - AppRouter restricts users page for role RESEARCHER
+  ---
+  duration_ms: 1.626063
+  type: 'test'
+  ...
+# Subtest: AppRouter restricts users page for role undefined
+ok 14 - AppRouter restricts users page for role undefined
+  ---
+  duration_ms: 1.001933
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:168) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: LoginForm submits credentials and reports the session
+ok 15 - LoginForm submits credentials and reports the session
+  ---
+  duration_ms: 74.79797
+  type: 'test'
+  ...
+# Subtest: RegisterForm submits values and returns the registration session
+ok 16 - RegisterForm submits values and returns the registration session
+  ---
+  duration_ms: 2.841768
+  type: 'test'
+  ...
+# Subtest: LoginPage and RegisterPage render auth cards and cross-links
+ok 17 - LoginPage and RegisterPage render auth cards and cross-links
+  ---
+  duration_ms: 3.618783
+  type: 'test'
+  ...
+# Subtest: LoginPage explains that the session has ended
+ok 18 - LoginPage explains that the session has ended
+  ---
+  duration_ms: 1.056122
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:187) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the comparison shows the loading label only while a query is pending
+ok 19 - the comparison shows the loading label only while a query is pending
+  ---
+  duration_ms: 76.467541
+  type: 'test'
+  ...
+# Subtest: a failed query ends the loading state with a message
+ok 20 - a failed query ends the loading state with a message
+  ---
+  duration_ms: 0.73443
+  type: 'test'
+  ...
+# Subtest: a run that no longer exists ends the loading state with a message
+ok 21 - a run that no longer exists ends the loading state with a message
+  ---
+  duration_ms: 0.658552
+  type: 'test'
+  ...
+# Subtest: two paths with the same technologies but different node parameters differ in settings
+ok 22 - two paths with the same technologies but different node parameters differ in settings
+  ---
+  duration_ms: 38.787565
+  type: 'test'
+  ...
+# Subtest: a different prediction data share is shown and highlighted
+ok 23 - a different prediction data share is shown and highlighted
+  ---
+  duration_ms: 0.171529
+  type: 'test'
+  ...
+# Subtest: identical runs have no highlighted settings
+ok 24 - identical runs have no highlighted settings
+  ---
+  duration_ms: 0.165494
+  type: 'test'
+  ...
+# Subtest: metric rows give the mean per run, the per-fold values and the B - A difference
+ok 25 - metric rows give the mean per run, the per-fold values and the B - A difference
+  ---
+  duration_ms: 0.322581
+  type: 'test'
+  ...
+# Subtest: confusion matrix cells are compared as row percentages
+ok 26 - confusion matrix cells are compared as row percentages
+  ---
+  duration_ms: 0.084502
+  type: 'test'
+  ...
+# Subtest: equal means with different fold scores are highlighted per fold
+ok 27 - equal means with different fold scores are highlighted per fold
+  ---
+  duration_ms: 0.14582
+  type: 'test'
+  ...
+# Subtest: folds that round to the same shown score are not highlighted, a missing fold is
+ok 28 - folds that round to the same shown score are not highlighted, a missing fold is
+  ---
+  duration_ms: 3.719417
+  type: 'test'
+  ...
+# (node:201) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ComputationCard runs bulk and re-run actions, renders table actions, and previews the graph
+ok 29 - ComputationCard runs bulk and re-run actions, renders table actions, and previews the graph
+  ---
+  duration_ms: 56.213612
+  type: 'test'
+  ...
+# Subtest: isCurrentExecution notices a newer execution even though the run is still running
+ok 30 - isCurrentExecution notices a newer execution even though the run is still running
+  ---
+  duration_ms: 0.63046
+  type: 'test'
+  ...
+# Subtest: claimExperimentRun refuses a claim that comes without an executionId
+ok 31 - claimExperimentRun refuses a claim that comes without an executionId
+  ---
+  duration_ms: 0.366554
+  type: 'test'
+  ...
+# Subtest: formatTimeAgo reports at least one hour for recent timestamps
+ok 32 - formatTimeAgo reports at least one hour for recent timestamps
+  ---
+  duration_ms: 1.245244
+  type: 'test'
+  ...
+# Subtest: formatTimeAgo switches to days after twenty four hours
+ok 33 - formatTimeAgo switches to days after twenty four hours
+  ---
+  duration_ms: 0.238252
+  type: 'test'
+  ...
+# Subtest: formatTimeAgo returns an empty string for invalid input
+ok 34 - formatTimeAgo returns an empty string for invalid input
+  ---
+  duration_ms: 0.076312
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:222) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DashboardPage sorts experiments by latest activity and refreshes data sources
+ok 35 - DashboardPage sorts experiments by latest activity and refreshes data sources
+  ---
+  duration_ms: 22.75395
+  type: 'test'
+  ...
+# Subtest: FilesPage handles upload, refresh, delete, and column renderers
+ok 36 - FilesPage handles upload, refresh, delete, and column renderers
+  ---
+  duration_ms: 39.63661
+  type: 'test'
+  ...
+# Subtest: FilesPage blocks deleting a file used by a computing experiment and supports cancel
+ok 37 - FilesPage blocks deleting a file used by a computing experiment and supports cancel
+  ---
+  duration_ms: 3.019611
+  type: 'test'
+  ...
+# Subtest: ExperimentsPage opens modal, uploads files, submits creation, and navigates rows
+ok 38 - ExperimentsPage opens modal, uploads files, submits creation, and navigates rows
+  ---
+  duration_ms: 24.714748
+  type: 'test'
+  ...
+# Subtest: ExperimentDetailsPage saves settings, uploads replacement files, and updates the experiment
+ok 39 - ExperimentDetailsPage saves settings, uploads replacement files, and updates the experiment
+  ---
+  duration_ms: 69.970767
+  type: 'test'
+  ...
+# Subtest: buildGraphPaths returns labeled root to leaf paths
+ok 40 - buildGraphPaths returns labeled root to leaf paths
+  ---
+  duration_ms: 7.002241
+  type: 'test'
+  ...
+# Subtest: buildGraphPaths localizes bilingual labels by locale
+ok 41 - buildGraphPaths localizes bilingual labels by locale
+  ---
+  duration_ms: 0.160282
+  type: 'test'
+  ...
+# Subtest: buildGraphPaths falls back to Unknown node when label data is missing
+ok 42 - buildGraphPaths falls back to Unknown node when label data is missing
+  ---
+  duration_ms: 0.127566
+  type: 'test'
+  ...
+# Subtest: countGraphPaths counts every visible root to leaf combination
+ok 43 - countGraphPaths counts every visible root to leaf combination
+  ---
+  duration_ms: 0.24304
+  type: 'test'
+  ...
+# Subtest: countGraphPaths returns zero when the graph has no roots
+ok 44 - countGraphPaths returns zero when the graph has no roots
+  ---
+  duration_ms: 0.108
+  type: 'test'
+  ...
+# Subtest: fileValidation accepts csv filenames regardless of case and whitespace
+ok 45 - fileValidation accepts csv filenames regardless of case and whitespace
+  ---
+  duration_ms: 0.613213
+  type: 'test'
+  ...
+# Subtest: fileValidation accepts supported csv mime types and empty browser mime type
+ok 46 - fileValidation accepts supported csv mime types and empty browser mime type
+  ---
+  duration_ms: 0.093775
+  type: 'test'
+  ...
+# Subtest: fileValidation rejects non-csv filename or unsupported mime type
+ok 47 - fileValidation rejects non-csv filename or unsupported mime type
+  ---
+  duration_ms: 0.074958
+  type: 'test'
+  ...
+# (node:243) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: translateGraphQLError maps known backend codes and preserves unknown text
+ok 48 - translateGraphQLError maps known backend codes and preserves unknown text
+  ---
+  duration_ms: 0.764092
+  type: 'test'
+  ...
+# Subtest: translateGraphQLError decides on extensions.code before the message
+ok 49 - translateGraphQLError decides on extensions.code before the message
+  ---
+  duration_ms: 0.11438
+  type: 'test'
+  ...
+# Subtest: toAuthSession takes the tokens of a login or registration answer
+ok 50 - toAuthSession takes the tokens of a login or registration answer
+  ---
+  duration_ms: 0.592932
+  type: 'test'
+  ...
+# Subtest: getErrorMessage prefers graphQL errors, then network errors, then fallback
+ok 51 - getErrorMessage prefers graphQL errors, then network errors, then fallback
+  ---
+  duration_ms: 0.122994
+  type: 'test'
+  ...
+# Subtest: setFormikFormErrorFromApollo writes translated form-level error
+ok 52 - setFormikFormErrorFromApollo writes translated form-level error
+  ---
+  duration_ms: 0.107913
+  type: 'test'
+  ...
+# Subtest: blocked accounts receive an account access message on the login form
+ok 53 - blocked accounts receive an account access message on the login form
+  ---
+  duration_ms: 0.07863
+  type: 'test'
+  ...
+# Subtest: getIsMobile returns true when window is unavailable
+ok 54 - getIsMobile returns true when window is unavailable
+  ---
+  duration_ms: 1.005725
+  type: 'test'
+  ...
+# Subtest: getIsMobile returns true below the mobile breakpoint
+ok 55 - getIsMobile returns true below the mobile breakpoint
+  ---
+  duration_ms: 0.260407
+  type: 'test'
+  ...
+# Subtest: getIsMobile returns false at desktop widths
+ok 56 - getIsMobile returns false at desktop widths
+  ---
+  duration_ms: 0.242087
+  type: 'test'
+  ...
+# (node:257) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the constructor changes only the draft and writes it after "Save graph" and both checks
+ok 57 - the constructor changes only the draft and writes it after "Save graph" and both checks
+  ---
+  duration_ms: 95.873103
+  type: 'test'
+  ...
+# Subtest: the constructor deletes a branch only after confirmation and refuses one that would leave the parent unfinished
+ok 58 - the constructor deletes a branch only after confirmation and refuses one that would leave the parent unfinished
+  ---
+  duration_ms: 5.016981
+  type: 'test'
+  ...
+# (node:263) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: collectDescendantIds returns the full subtree including the root node
+ok 59 - collectDescendantIds returns the full subtree including the root node
+  ---
+  duration_ms: 1.507189
+  type: 'test'
+  ...
+# Subtest: getGraphSignature normalizes optional fields and sorts settings keys
+ok 60 - getGraphSignature normalizes optional fields and sorts settings keys
+  ---
+  duration_ms: 0.168517
+  type: 'test'
+  ...
+# Subtest: getGraphSignature changes when only the visible label changes
+ok 61 - getGraphSignature changes when only the visible label changes
+  ---
+  duration_ms: 0.154703
+  type: 'test'
+  ...
+# Subtest: buildFlowElements places graph levels from top to bottom
+ok 62 - buildFlowElements places graph levels from top to bottom
+  ---
+  duration_ms: 0.732078
+  type: 'test'
+  ...
+# Subtest: applyFlowNodePositionOverrides enables dragging and applies local positions
+ok 63 - applyFlowNodePositionOverrides enables dragging and applies local positions
+  ---
+  duration_ms: 0.187171
+  type: 'test'
+  ...
+# Subtest: getStageLabel and isClassificationStage handle known and unknown values
+ok 64 - getStageLabel and isClassificationStage handle known and unknown values
+  ---
+  duration_ms: 0.167823
+  type: 'test'
+  ...
+# Subtest: getAllowedStages offers the parent stage and every later stage
+ok 65 - getAllowedStages offers the parent stage and every later stage
+  ---
+  duration_ms: 0.166263
+  type: 'test'
+  ...
+# Subtest: buildTechnologyIndex sorts technologies per stage and maps by stage:name
+ok 66 - buildTechnologyIndex sorts technologies per stage and maps by stage:name
+  ---
+  duration_ms: 5.243702
+  type: 'test'
+  ...
+# Subtest: technology helpers resolve explicit, label-based, and default selections
+ok 67 - technology helpers resolve explicit, label-based, and default selections
+  ---
+  duration_ms: 0.263971
+  type: 'test'
+  ...
+# (node:271) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: addDraftNode adds a node under its parent and leaves the given draft unchanged
+ok 68 - addDraftNode adds a node under its parent and leaves the given draft unchanged
+  ---
+  duration_ms: 1.511642
+  type: 'test'
+  ...
+# Subtest: addDraftNode adds a root node and accepts the parent stage itself
+ok 69 - addDraftNode adds a root node and accepts the parent stage itself
+  ---
+  duration_ms: 0.136611
+  type: 'test'
+  ...
+# Subtest: addDraftNode refuses an inadmissible node and gives the reason
+ok 70 - addDraftNode refuses an inadmissible node and gives the reason
+  ---
+  duration_ms: 0.42655
+  type: 'test'
+  ...
+# Subtest: draft operations are refused while the experiment is locked
+ok 71 - draft operations are refused while the experiment is locked
+  ---
+  duration_ms: 0.232716
+  type: 'test'
+  ...
+# Subtest: removeDraftNode removes the node with its whole branch and selects the parent
+ok 72 - removeDraftNode removes the node with its whole branch and selects the parent
+  ---
+  duration_ms: 0.290686
+  type: 'test'
+  ...
+# Subtest: removeDraftNode removes a whole multi-level branch and keeps the other branches
+ok 73 - removeDraftNode removes a whole multi-level branch and keeps the other branches
+  ---
+  duration_ms: 0.498041
+  type: 'test'
+  ...
+# Subtest: removeDraftNode refuses a removal that would leave the parent a leaf without classification
+ok 74 - removeDraftNode refuses a removal that would leave the parent a leaf without classification
+  ---
+  duration_ms: 0.196922
+  type: 'test'
+  ...
+# Subtest: removeDraftNode refuses a node that is not in the draft
+ok 75 - removeDraftNode refuses a node that is not in the draft
+  ---
+  duration_ms: 0.086939
+  type: 'test'
+  ...
+# Subtest: updateDraftNode keeps the stage between the parent and the children
+ok 76 - updateDraftNode keeps the stage between the parent and the children
+  ---
+  duration_ms: 0.269496
+  type: 'test'
+  ...
+# Subtest: validateLeafClassification passes when every leaf is a classification node
+ok 77 - validateLeafClassification passes when every leaf is a classification node
+  ---
+  duration_ms: 0.144108
+  type: 'test'
+  ...
+# Subtest: validateLeafClassification names every leaf without classification
+ok 78 - validateLeafClassification names every leaf without classification
+  ---
+  duration_ms: 0.115594
+  type: 'test'
+  ...
+# Subtest: validateGraphRules reports the construction rules the backend checks
+ok 79 - validateGraphRules reports the construction rules the backend checks
+  ---
+  duration_ms: 0.256593
+  type: 'test'
+  ...
+# Subtest: validateGraphForSave checks the leaves first, then the construction rules
+ok 80 - validateGraphForSave checks the leaves first, then the construction rules
+  ---
+  duration_ms: 0.168137
+  type: 'test'
+  ...
+# Subtest: isSameGraphStructure ignores labels and order but not saved fields
+ok 81 - isSameGraphStructure ignores labels and order but not saved fields
+  ---
+  duration_ms: 0.268164
+  type: 'test'
+  ...
+# Subtest: addDraftNode allows two compatible nodes of the same stage one after the other
+ok 82 - addDraftNode allows two compatible nodes of the same stage one after the other
+  ---
+  duration_ms: 0.141746
+  type: 'test'
+  ...
+# Subtest: addDraftNode refuses a move to an earlier stage and keeps the draft
+ok 83 - addDraftNode refuses a move to an earlier stage and keeps the draft
+  ---
+  duration_ms: 0.106657
+  type: 'test'
+  ...
+# Subtest: addDraftNode and updateDraftNode refuse a technology of another stage
+ok 84 - addDraftNode and updateDraftNode refuse a technology of another stage
+  ---
+  duration_ms: 0.240776
+  type: 'test'
+  ...
+# Subtest: validateGraphForSave refuses a graph with an unfinished branch
+ok 85 - validateGraphForSave refuses a graph with an unfinished branch
+  ---
+  duration_ms: 0.080559
+  type: 'test'
+  ...
+# (node:278) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: GraphDraftEditor adds, edits and deletes nodes in the draft only
+ok 86 - GraphDraftEditor adds, edits and deletes nodes in the draft only
+  ---
+  duration_ms: 2.34598
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor refuses an inadmissible change, keeps the draft and gives the reason
+ok 87 - GraphDraftEditor refuses an inadmissible change, keeps the draft and gives the reason
+  ---
+  duration_ms: 0.238502
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor refuses a removal that would leave the parent without classification
+ok 88 - GraphDraftEditor refuses a removal that would leave the parent without classification
+  ---
+  duration_ms: 0.216617
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor saves only after the leaf check and the construction rules pass
+ok 89 - GraphDraftEditor saves only after the leaf check and the construction rules pass
+  ---
+  duration_ms: 0.623299
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor starts one save for a double click
+ok 90 - GraphDraftEditor starts one save for a double click
+  ---
+  duration_ms: 0.169372
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor keeps the saved version and the draft when the backend refuses
+ok 91 - GraphDraftEditor keeps the saved version and the draft when the backend refuses
+  ---
+  duration_ms: 0.214061
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor keeps a change made while the save was running as unsaved
+ok 92 - GraphDraftEditor keeps a change made while the save was running as unsaved
+  ---
+  duration_ms: 0.174366
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor follows the server, but never over unsaved changes
+ok 93 - GraphDraftEditor follows the server, but never over unsaved changes
+  ---
+  duration_ms: 0.341063
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor refuses every change and every save while the experiment is locked
+ok 94 - GraphDraftEditor refuses every change and every save while the experiment is locked
+  ---
+  duration_ms: 0.249552
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor resets the draft and takes a graph saved by auto-fill
+ok 95 - GraphDraftEditor resets the draft and takes a graph saved by auto-fill
+  ---
+  duration_ms: 0.17168
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor does not touch its state after it is unmounted
+ok 96 - GraphDraftEditor does not touch its state after it is unmounted
+  ---
+  duration_ms: 0.147185
+  type: 'test'
+  ...
+# Subtest: GraphDraftEditor does not write a graph with an unfinished branch
+ok 97 - GraphDraftEditor does not write a graph with an unfinished branch
+  ---
+  duration_ms: 0.154107
+  type: 'test'
+  ...
+# (node:284) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: generated GraphQL wrappers and barrel files call Apollo hooks
+ok 98 - generated GraphQL wrappers and barrel files call Apollo hooks
+  ---
+  duration_ms: 19.136839
+  type: 'test'
+  ...
+# Subtest: graphql client builds error, session and auth links with translated messages
+ok 99 - graphql client builds error, session and auth links with translated messages
+  ---
+  duration_ms: 3.267765
+  type: 'test'
+  ...
+# Subtest: tokenService keeps both tokens together and reports an expired session
+ok 100 - tokenService keeps both tokens together and reports an expired session
+  ---
+  duration_ms: 4.320995
+  type: 'test'
+  ...
+# Subtest: types and localization exports stay aligned
+ok 101 - types and localization exports stay aligned
+  ---
+  duration_ms: 1.523874
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:292) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AuthLayout initializes mobile theme state and wires sidebar actions
+ok 102 - AuthLayout initializes mobile theme state and wires sidebar actions
+  ---
+  duration_ms: 9.210682
+  type: 'test'
+  ...
+# Subtest: AppSidebar exposes nav link classes and footer actions
+ok 103 - AppSidebar exposes nav link classes and footer actions
+  ---
+  duration_ms: 1.504026
+  type: 'test'
+  ...
+# Subtest: Modal handles open and closed states
+ok 104 - Modal handles open and closed states
+  ---
+  duration_ms: 1.752798
+  type: 'test'
+  ...
+# Subtest: Modal returns null when document is missing
+ok 105 - Modal returns null when document is missing
+  ---
+  duration_ms: 0.892686
+  type: 'test'
+  ...
+# Subtest: Alert, Button, InputControl, CheckboxField, and FileInput render expected props
+ok 106 - Alert, Button, InputControl, CheckboxField, and FileInput render expected props
+  ---
+  duration_ms: 3.621692
+  type: 'test'
+  ...
+# Subtest: InputField, SubmitButton, and FormError reflect Formik state
+ok 107 - InputField, SubmitButton, and FormError reflect Formik state
+  ---
+  duration_ms: 2.576323
+  type: 'test'
+  ...
+# Subtest: MetricWeightsSlider normalizes weights and propagates slider changes
+ok 108 - MetricWeightsSlider normalizes weights and propagates slider changes
+  ---
+  duration_ms: 3.283332
+  type: 'test'
+  ...
+# Subtest: Graph settings helpers and modal normalize, validate, and save settings
+ok 109 - Graph settings helpers and modal normalize, validate, and save settings
+  ---
+  duration_ms: 5.620563
+  type: 'test'
+  ...
+# Subtest: Graph settings keep window settings only when they are filled in
+ok 110 - Graph settings keep window settings only when they are filled in
+  ---
+  duration_ms: 0.447454
+  type: 'test'
+  ...
+# Subtest: Graph settings modal becomes read-only when experiment is locked
+ok 111 - Graph settings modal becomes read-only when experiment is locked
+  ---
+  duration_ms: 1.084582
+  type: 'test'
+  ...
+# Subtest: GraphqlClient sends the bearer <secret> only when it has one
+ok 112 - GraphqlClient sends the bearer <secret> only when it has one
+  ---
+  duration_ms: 31.947857
+  type: 'test'
+  ...
+# Subtest: LocalComputationWorker stays off without the service token
+ok 113 - LocalComputationWorker stays off without the service token
+  ---
+  duration_ms: 30.946324
+  type: 'test'
+  ...
+# Subtest: LocalComputationWorker authenticates its requests and the container with the service token
+ok 114 - LocalComputationWorker authenticates its requests and the container with the service token
+  ---
+  duration_ms: 9.671738
+  type: 'test'
+  ...
+# (node:306) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ResultView distinguishes EC2 type, logical host CPUs, and container limits
+ok 115 - ResultView distinguishes EC2 type, logical host CPUs, and container limits
+  ---
+  duration_ms: 21.352428
+  type: 'test'
+  ...
+# Subtest: ResultView preserves a known GPU count when its model is unavailable
+ok 116 - ResultView preserves a known GPU count when its model is unavailable
+  ---
+  duration_ms: 1.69266
+  type: 'test'
+  ...
+# Subtest: ResultView supports old metadata and does not turn missing GPU data into zero
+ok 117 - ResultView supports old metadata and does not turn missing GPU data into zero
+  ---
+  duration_ms: 3.563548
+  type: 'test'
+  ...
+# Subtest: ResultView labels host and container resources in English
+ok 118 - ResultView labels host and container resources in English
+  ---
+  duration_ms: 1.778332
+  type: 'test'
+  ...
+# Subtest: formatWeightPercent formats weights as trimmed percents
+ok 119 - formatWeightPercent formats weights as trimmed percents
+  ---
+  duration_ms: 0.647426
+  type: 'test'
+  ...
+# Subtest: formatWeightPercent returns empty string for non-finite weights
+ok 120 - formatWeightPercent returns empty string for non-finite weights
+  ---
+  duration_ms: 0.094187
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:320) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: OptimizationCard starts optimization, renders leaderboard, and exposes history modal state
+ok 121 - OptimizationCard starts optimization, renders leaderboard, and exposes history modal state
+  ---
+  duration_ms: 103.889892
+  type: 'test'
+  ...
+# Subtest: buildHandlerPayload keeps run path order and normalizes node settings
+ok 122 - buildHandlerPayload keeps run path order and normalizes node settings
+  ---
+  duration_ms: 1.434669
+  type: 'test'
+  ...
+# Subtest: buildHandlerPayload rejects empty experiment graph
+ok 123 - buildHandlerPayload rejects empty experiment graph
+  ---
+  duration_ms: 0.312321
+  type: 'test'
+  ...
+# Subtest: buildHandlerPayload rejects missing path nodes
+ok 124 - buildHandlerPayload rejects missing path nodes
+  ---
+  duration_ms: 0.092898
+  type: 'test'
+  ...
+# Subtest: the container gets the endpoint of the app with a host it can reach
+ok 125 - the container gets the endpoint of the app with a host it can reach
+  ---
+  duration_ms: 0.132398
+  type: 'test'
+  ...
+# Subtest: warmupLocalDockerImage builds the docker image when it is missing
+ok 126 - warmupLocalDockerImage builds the docker image when it is missing
+  ---
+  duration_ms: 4.398638
+  type: 'test'
+  ...
+# Subtest: runPythonHandler starts docker with compute payload and writes handler input to stdin
+ok 127 - runPythonHandler starts docker with compute payload and writes handler input to stdin
+  ---
+  duration_ms: 1.83581
+  type: 'test'
+  ...
+# Subtest: runPythonHandler passes the backend token to the container environment only
+ok 128 - runPythonHandler passes the backend token to the container environment only
+  ---
+  duration_ms: 0.647674
+  type: 'test'
+  ...
+# Subtest: renderer creates a root and mounts App into the root container
+ok 129 - renderer creates a root and mounts App into the root container
+  ---
+  duration_ms: 3.714628
+  type: 'test'
+  ...
+# Subtest: renderer throws when root container is missing
+ok 130 - renderer throws when root container is missing
+  ---
+  duration_ms: 0.982509
+  type: 'test'
+  ...
+# Subtest: the report is requested with the access token and saved as a file
+ok 131 - the report is requested with the access token and saved as a file
+  ---
+  duration_ms: 34.206539
+  type: 'test'
+  ...
+# Subtest: a refused report is an error and nothing is saved
+ok 132 - a refused report is an error and nothing is saved
+  ---
+  duration_ms: 1.349626
+  type: 'test'
+  ...
+# Subtest: an expired access token is refreshed and the report requested once more
+ok 133 - an expired access token is refreshed and the report requested once more
+  ---
+  duration_ms: 1.446067
+  type: 'test'
+  ...
+# Subtest: a session that cannot be refreshed leaves the 401 and sends no retry
+ok 134 - a session that cannot be refreshed leaves the 401 and sends no retry
+  ---
+  duration_ms: 0.809138
+  type: 'test'
+  ...
+# Subtest: a report is not retried in a session that changed during the refresh
+ok 135 - a report is not retried in a session that changed during the refresh
+  ---
+  duration_ms: 0.717017
+  type: 'test'
+  ...
+# Subtest: a refresh that cannot reach the backend rejects with its network error
+ok 136 - a refresh that cannot reach the backend rejects with its network error
+  ---
+  duration_ms: 0.571894
+  type: 'test'
+  ...
+# Subtest: a refresh that failed for now is a retryable error, not the 401
+ok 137 - a refresh that failed for now is a retryable error, not the 401
+  ---
+  duration_ms: 0.557701
+  type: 'test'
+  ...
+# Subtest: a report that arrives after the session changed is not saved
+ok 138 - a report that arrives after the session changed is not saved
+  ---
+  duration_ms: 3.117509
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# (node:352) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a report whose body is still arriving when the session changes is not saved
+ok 139 - a report whose body is still arriving when the session changes is not saved
+  ---
+  duration_ms: 3.223694
+  type: 'test'
+  ...
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+# 1. You might have mismatching versions of React and the renderer (such as React DOM)
+# 2. You might be breaking the Rules of Hooks
+# 3. You might have more than one copy of React in the same app
+# See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+# Subtest: the download button saves the report and shows that it is busy meanwhile
+ok 140 - the download button saves the report and shows that it is busy meanwhile
+  ---
+  duration_ms: 6.174972
+  type: 'test'
+  ...
+# Subtest: the download button explains why the report was not downloaded
+ok 141 - the download button explains why the report was not downloaded
+  ---
+  duration_ms: 1.638048
+  type: 'test'
+  ...
+# Subtest: the download button asks to try again when the session was not refreshed for now
+ok 142 - the download button asks to try again when the session was not refreshed for now
+  ---
+  duration_ms: 1.107928
+  type: 'test'
+  ...
+# Subtest: refreshSession sends the generated document and rotates the tokens
+ok 143 - refreshSession sends the generated document and rotates the tokens
+  ---
+  duration_ms: 52.628775
+  type: 'test'
+  ...
+# Subtest: requests that fail together share one refresh call
+ok 144 - requests that fail together share one refresh call
+  ---
+  duration_ms: 0.647231
+  type: 'test'
+  ...
+# Subtest: a request sent with an access token that was refreshed since is only retried
+ok 145 - a request sent with an access token that was refreshed since is only retried
+  ---
+  duration_ms: 0.422672
+  type: 'test'
+  ...
+# Subtest: a rejected refresh token ends the session
+ok 146 - a rejected refresh token ends the session
+  ---
+  duration_ms: 0.610266
+  type: 'test'
+  ...
+# Subtest: a session without a refresh token ends without calling the backend
+ok 147 - a session without a refresh token ends without calling the backend
+  ---
+  duration_ms: 0.377961
+  type: 'test'
+  ...
+# Subtest: a network failure rejects with its error and keeps the session
+ok 148 - a network failure rejects with its error and keeps the session
+  ---
+  duration_ms: 0.99735
+  type: 'test'
+  ...
+# Subtest: a refresh whose answer was lost is repeated as the same attempt
+ok 149 - a refresh whose answer was lost is repeated as the same attempt
+  ---
+  duration_ms: 0.829116
+  type: 'test'
+  ...
+# Subtest: a server error keeps the session
+ok 150 - a server error keeps the session
+  ---
+  duration_ms: 0.601469
+  type: 'test'
+  ...
+# Subtest: a refresh answered after sign-out does not sign the user back in
+ok 151 - a refresh answered after sign-out does not sign the user back in
+  ---
+  duration_ms: 0.835009
+  type: 'test'
+  ...
+# Subtest: a refresh answered after another sign-in keeps the new account
+ok 152 - a refresh answered after another sign-in keeps the new account
+  ---
+  duration_ms: 0.485539
+  type: 'test'
+  ...
+# Subtest: a rejection answered after another sign-in does not sign the new account out
+ok 153 - a rejection answered after another sign-in does not sign the new account out
+  ---
+  duration_ms: 0.434079
+  type: 'test'
+  ...
+# Subtest: a new session does not wait for the refresh of the previous one
+ok 154 - a new session does not wait for the refresh of the previous one
+  ---
+  duration_ms: 0.516155
+  type: 'test'
+  ...
+# Subtest: a request of a previous session is not refreshed
+ok 155 - a request of a previous session is not refreshed
+  ---
+  duration_ms: 0.286765
+  type: 'test'
+  ...
+# Subtest: endSession signs out locally first and keeps the revocation until the backend confirms it
+ok 156 - endSession signs out locally first and keeps the revocation until the backend confirms it
+  ---
+  duration_ms: 1.043176
+  type: 'test'
+  ...
+# Subtest: a logout the backend did not confirm stays pending
+ok 157 - a logout the backend did not confirm stays pending
+  ---
+  duration_ms: 0.485475
+  type: 'test'
+  ...
+# Subtest: a pending logout is sent again until the backend confirms it
+ok 158 - a pending logout is sent again until the backend confirms it
+  ---
+  duration_ms: 0.486687
+  type: 'test'
+  ...
+# Subtest: an UNAUTHENTICATED error refreshes the session and retries the request once
+ok 159 - an UNAUTHENTICATED error refreshes the session and retries the request once
+  ---
+  duration_ms: 7.365113
+  type: 'test'
+  ...
+# Subtest: requests that fail at the same time share one refresh
+ok 160 - requests that fail at the same time share one refresh
+  ---
+  duration_ms: 6.333559
+  type: 'test'
+  ...
+# Subtest: a request that fails again after the retry is not refreshed again
+ok 161 - a request that fails again after the retry is not refreshed again
+  ---
+  duration_ms: 0.483134
+  type: 'test'
+  ...
+# Subtest: a refresh that ends expired passes the original error on without a retry
+ok 162 - a refresh that ends expired passes the original error on without a retry
+  ---
+  duration_ms: 0.440472
+  type: 'test'
+  ...
+# Subtest: a refresh that ends unavailable passes the original error on without a retry
+ok 163 - a refresh that ends unavailable passes the original error on without a retry
+  ---
+  duration_ms: 0.296038
+  type: 'test'
+  ...
+# Subtest: a refresh that ends superseded passes the original error on without a retry
+ok 164 - a refresh that ends superseded passes the original error on without a retry
+  ---
+  duration_ms: 0.188222
+  type: 'test'
+  ...
+# Subtest: a refresh that fails passes its error on instead of the expired token
+ok 165 - a refresh that fails passes its error on instead of the expired token
+  ---
+  duration_ms: 0.689716
+  type: 'test'
+  ...
+# Subtest: a request canceled while the refresh is pending is not sent again
+ok 166 - a request canceled while the refresh is pending is not sent again
+  ---
+  duration_ms: 2.077458
+  type: 'test'
+  ...
+# Subtest: other errors are not treated as an ended session
+ok 167 - other errors are not treated as an ended session
+  ---
+  duration_ms: 0.51259
+  type: 'test'
+  ...
+# Subtest: the refresh is asked for the session and token the request was sent with
+ok 168 - the refresh is asked for the session and token the request was sent with
+  ---
+  duration_ms: 0.518614
+  type: 'test'
+  ...
+# Subtest: the auth link sends the current access token and records its session
+ok 169 - the auth link sends the current access token and records its session
+  ---
+  duration_ms: 0.836548
+  type: 'test'
+  ...
+# Subtest: a retry within the same session is sent with the refreshed token
+ok 170 - a retry within the same session is sent with the refreshed token
+  ---
+  duration_ms: 0.6029
+  type: 'test'
+  ...
+# Subtest: a retry is dropped when the session changes after the refresh succeeds
+ok 171 - a retry is dropped when the session changes after the refresh succeeds
+  ---
+  duration_ms: 0.954157
+  type: 'test'
+  ...
+# Subtest: a mutation of one account is not replayed as the account that signed in meanwhile
+ok 172 - a mutation of one account is not replayed as the account that signed in meanwhile
+  ---
+  duration_ms: 27.239691
+  type: 'test'
+  ...
+# Subtest: a refresh that loses the connection shows the network error and keeps the session
+ok 173 - a refresh that loses the connection shows the network error and keeps the session
+  ---
+  duration_ms: 4.507029
+  type: 'test'
+  ...
+# Subtest: StatusGraphNode root node renders only the localized title
+ok 174 - StatusGraphNode root node renders only the localized title
+  ---
+  duration_ms: 5.56523
+  type: 'test'
+  ...
+# Subtest: StatusGraphNode uses localized label for the info button
+ok 175 - StatusGraphNode uses localized label for the info button
+  ---
+  duration_ms: 1.616586
+  type: 'test'
+  ...
+# (node:382) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only administrators have the users navigation entry
+ok 176 - only administrators have the users navigation entry
+  ---
+  duration_ms: 4.720737
+  type: 'test'
+  ...
+# Subtest: account row actions follow status and protect the current administrator
+ok 177 - account row actions follow status and protect the current administrator
+  ---
+  duration_ms: 39.39352
+  type: 'test'
+  ...
+# Subtest: confirming block sends the selected account and closes on success
+ok 178 - confirming block sends the selected account and closes on success
+  ---
+  duration_ms: 1.025831
+  type: 'test'
+  ...
+# Subtest: confirming unblock sends the selected account and closes on success
+ok 179 - confirming unblock sends the selected account and closes on success
+  ---
+  duration_ms: 0.764396
+  type: 'test'
+  ...
+# Subtest: confirming role sends the selected account and closes on success
+ok 180 - confirming role sends the selected account and closes on success
+  ---
+  duration_ms: 1.50148
+  type: 'test'
+  ...
+# Subtest: a failed mutation keeps the selected account open and shows an error
+ok 181 - a failed mutation keeps the selected account open and shows an error
+  ---
+  duration_ms: 0.774612
+  type: 'test'
+  ...
+1..181
+# tests 181
+# suites 0
+# pass 181
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1159.110596
+# start of coverage report
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                                       | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# .test-dist                                 |        |          |         | 
+#  src                                       |        |          |         | 
+#   App                                      |        |          |         | 
+#    App.js                                  |  89.39 |    91.67 |   81.82 | 41-43 46-49
+#   components                               |        |          |         | 
+#    auth                                    |        |          |         | 
+#     LoginForm                              |        |          |         | 
+#      constants                             |        |          |         | 
+#       loginSchema.js                       |  95.92 |    71.43 |   87.50 | 47-48
+#      graphql                               |        |          |         | 
+#       index.js                             |  96.43 |    75.00 |  100.00 | 27
+#      LoginForm.js                          | 100.00 |    90.00 |  100.00 | 
+#     RegisterForm                           |        |          |         | 
+#      constants                             |        |          |         | 
+#       registerSchema.js                    |  96.00 |    71.43 |   87.50 | 48-49
+#      graphql                               |        |          |         | 
+#       index.js                             |  96.43 |    75.00 |  100.00 | 27
+#      RegisterForm.js                       | 100.00 |    88.89 |   87.50 | 
+#    experiments                             |        |          |         | 
+#     ChangeExperimentStatusButton           |        |          |         | 
+#      graphql                               |        |          |         | 
+#       mutations                            |        |          |         | 
+#        generated                           |        |          |         | 
+#         ChangeExperimentStatus.js          |  96.08 |    73.33 |  100.00 | 49-50
+#     ComputationCard                        |        |          |         | 
+#      components                            |        |          |         | 
+#       ChangePipelineStatusButton           |        |          |         | 
+#        graphql                             |        |          |         | 
+#         mutations                          |        |          |         | 
+#          generated                         |        |          |         | 
+#           ChangePipelineStatus.js          |  96.30 |    73.33 |  100.00 | 52-53
+#       CompareModal                         |        |          |         | 
+#        CompareModal.js                     |  56.10 |    84.00 |   61.11 | 45-61 67-69 96-102 108-114 124-161
+#        components                          |        |          |         | 
+#         ConfusionMatrices                  |        |          |         | 
+#          ConfusionMatrices.js              |  61.70 |    80.00 |   50.00 | 28-45
+#          index.js                          |  97.37 |    60.00 |   66.67 | 37
+#         FoldScores                         |        |          |         | 
+#          FoldScores.js                     |  93.33 |    80.00 |   50.00 | 27-28
+#          index.js                          |  97.37 |    60.00 |   66.67 | 37
+#         index.js                           |  93.55 |    75.00 |   50.00 | 29-30
+#        utils                               |        |          |         | 
+#         compare.js                         |  87.50 |    60.00 |   69.70 | 42-44 119-122 126-135
+#       ResultModal                          |        |          |         | 
+#        components                          |        |          |         | 
+#         ResultView                         |        |          |         | 
+#          ResultView.js                     |  69.09 |    35.09 |   56.52 | 42-43 46-50 54-63 85-86 92-93 98-99 127-129 165-169 185-238
+#        graphql                             |        |          |         | 
+#         queries                            |        |          |         | 
+#          generated                         |        |          |         | 
+#           ExperimentRunInfo.js             |  96.06 |    82.61 |  100.00 | 122-126
+#      ComputationCard.js                    |  92.20 |    56.55 |   80.30 | 130-131 135-136 153-154 156-157 159-160 162-163 178-180 197-199 223 231-232 243-249 391-392 410-414 515-517 520-522 525-527
+#     ExperimentGraphConstructor             |        |          |         | 
+#      components                            |        |          |         | 
+#       GraphDraftEditor                     |        |          |         | 
+#        GraphDraftEditor.js                 | 100.00 |    92.45 |  100.00 | 
+#        index.js                            |  97.37 |    66.67 |  100.00 | 37
+#       GraphNode                            |        |          |         | 
+#        GraphNode.js                        |  16.41 |    85.71 |   83.33 | 31-193
+#        index.js                            |  97.37 |    66.67 |  100.00 | 37
+#      constants                             |        |          |         | 
+#       graph.js                             |  86.67 |    83.33 |   70.00 | 39-44
+#       stages.js                            |  94.87 |    83.33 |  100.00 | 37-38
+#      ExperimentGraphConstructor.js         |  70.86 |    59.57 |   58.11 | 76-77 174 179-186 197 205-207 220-227 230-238 259-278 286-307 315-316 319 324-328 331 334 337-347 350-351 355-367 370-373 400-418 428-430 433 436-447 450-470 497 500-504 568-569 591-593 596-599 615-617 667-725 800-802
+#      graphql                               |        |          |         | 
+#       index.js                             |  81.25 |    88.89 |  100.00 | 39-47
+#      utils                                 |        |          |         | 
+#       buildStageSelectionsFromNodes.js     |  62.50 |    66.67 |   50.00 | 27-43 47
+#       createObjectId.js                    |  96.88 |    80.00 |  100.00 | 31
+#       draft.js                             |  96.85 |    93.01 |  100.00 | 215-221
+#       flow.js                              |  96.23 |    81.25 |   96.30 | 66-71 210-211
+#       graph.js                             |  96.88 |    83.33 |  100.00 | 62-63
+#       normalizeGraphNodes.js               |  98.04 |    47.37 |  100.00 | 50
+#       settings.js                          |  67.57 |    66.67 |   44.44 | 29-31 36 40-47 56-59 63-67 71-73
+#       stage.js                             |  92.68 |    86.96 |  100.00 | 38-40
+#       technology.js                        |  88.89 |    88.00 |   95.83 | 93-98 102-107
+#       toGraphNodeInput.js                  |  97.78 |    44.44 |  100.00 | 44
+#     GraphSettingsModal                     |        |          |         | 
+#      constants                             |        |          |         | 
+#       labels.js                            |  93.75 |    81.82 |  100.00 | 30-31
+#      GraphSettingsModal.js                 |  88.33 |    63.64 |   82.61 | 48-50 52 90-91 151-157 172-178 192-193 218-223
+#      utils                                 |        |          |         | 
+#       settings.js                          |  92.86 |    77.05 |  100.00 | 63-64 85-86 94-95 136-139
+#     MachineInfoDetails.js                  | 100.00 |    96.88 |  100.00 | 
+#     OptimizationCard                       |        |          |         | 
+#      OptimizationCard.js                   |  89.42 |    35.67 |   89.66 | 44-45 47-48 51-52 152-155 164-165 168-169 173-174 198-199 201-202 220-221 223-224 226-227 229-230 232-233 235-236 254-255 267-268 274-282 303-305 308-310
+#     ReportDownloadButton                   |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      ReportDownloadButton.js               | 100.00 |    83.33 |  100.00 | 
+#      utils                                 |        |          |         | 
+#       downloadExperimentReport.js          |  94.12 |    94.12 |   88.24 | 80-84
+#       getReportErrorMessage.js             |  97.44 |    86.67 |  100.00 | 38
+#    inputs                                  |        |          |         | 
+#     CheckboxField                          |        |          |         | 
+#      CheckboxField.js                      | 100.00 |    87.50 |  100.00 | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#     FileInput                              |        |          |         | 
+#      FileInput.js                          | 100.00 |    77.78 |  100.00 | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#     FormError                              |        |          |         | 
+#      FormError.js                          |  97.14 |    77.78 |  100.00 | 33
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#     InputControl                           |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      InputControl.js                       | 100.00 |    70.00 |  100.00 | 
+#     InputField                             |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      InputField.js                         | 100.00 |    70.00 |  100.00 | 
+#     MetricWeightsSlider                    |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      MetricWeightsSlider.js                |  92.86 |    61.19 |   97.22 | 58-63 82-86 153-157
+#     SubmitButton                           |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      SubmitButton.js                       | 100.00 |    63.64 |  100.00 | 
+#     TextAreaField                          |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      TextAreaField.js                      |  62.22 |    85.71 |   83.33 | 27-43
+#    layout                                  |        |          |         | 
+#     AppSidebar                             |        |          |         | 
+#      AppSidebar.js                         | 100.00 |    84.21 |  100.00 | 
+#      index.js                              |  97.37 |    60.00 |   66.67 | 37
+#     AuthLayout                             |        |          |         | 
+#      AuthLayout.js                         |  89.58 |    66.67 |   88.24 | 48-50 77-83
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      utils                                 |        |          |         | 
+#       getIsMobile.js                       |  96.43 |    81.82 |  100.00 | 27
+#    pages                                   |        |          |         | 
+#     DashboardPage                          |        |          |         | 
+#      DashboardPage.js                      |  93.70 |    42.22 |   94.74 | 38-43 145-147 174-176 202-204
+#      graphql                               |        |          |         | 
+#       index.js                             |  93.55 |    81.82 |  100.00 | 29-30
+#      utils                                 |        |          |         | 
+#       formatTimeAgo.js                     |  97.22 |    78.57 |  100.00 | 35
+#     ExperimentDetailsPage                  |        |          |         | 
+#      constants                             |        |          |         | 
+#       validationSchema.js                  |  96.00 |    71.43 |   87.50 | 48-49
+#      ExperimentDetailsPage.js              |  93.52 |    33.94 |   92.59 | 95-96 99-100 104-105 129 174-176 201-203 316-318 320-321 335 365-366 373-374 391-393 451-453 468-470
+#      graphql                               |        |          |         | 
+#       index.js                             |  75.68 |    92.59 |  100.00 | 56-73
+#      utils                                 |        |          |         | 
+#       buildGraphPaths.js                   |  98.59 |    85.71 |  100.00 | 70
+#       countGraphPaths.js                   |  98.46 |    81.48 |  100.00 | 64
+#       formatTimeAgo.js                     |  97.22 |    58.33 |  100.00 | 35
+#     ExperimentsPage                        |        |          |         | 
+#      constants                             |        |          |         | 
+#       experimentSchema.js                  |  96.00 |    71.43 |   87.50 | 48-49
+#      ExperimentsPage.js                    |  94.30 |    57.69 |   91.30 | 74-76 160-162 208 238-239 246-247 265-267 324-326 333-335
+#      graphql                               |        |          |         | 
+#       index.js                             |  84.44 |    87.50 |  100.00 | 38-44
+#      utils                                 |        |          |         | 
+#       formatTimeAgo.js                     |  97.22 |    58.33 |  100.00 | 35
+#     FilesPage                              |        |          |         | 
+#      FilesPage.js                          |  95.24 |    70.18 |   84.00 | 79-80 87-88 101-103 140-142 158-161 301-303
+#      graphql                               |        |          |         | 
+#       index.js                             |  87.50 |    85.71 |  100.00 | 35-39
+#      utils                                 |        |          |         | 
+#       formatTimeAgo.js                     |  97.22 |    58.33 |  100.00 | 35
+#     LoginPage                              |        |          |         | 
+#      LoginPage.js                          | 100.00 |    90.00 |  100.00 | 
+#     RegisterPage                           |        |          |         | 
+#      RegisterPage.js                       | 100.00 |    87.50 |  100.00 | 
+#     UsersPage                              |        |          |         | 
+#      UsersPage.js                          |  96.23 |    83.05 |   68.42 | 94-99 187 245-247
+#    ui                                      |        |          |         | 
+#     Alert                                  |        |          |         | 
+#      Alert.js                              | 100.00 |    77.78 |  100.00 | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#     Button                                 |        |          |         | 
+#      Button.js                             | 100.00 |    70.00 |  100.00 | 
+#      Button.types.js                       |  93.75 |    60.00 |   66.67 | 10
+#      index.js                              |  95.12 |    73.33 |  100.00 | 39-40
+#     DataTable                              |        |          |         | 
+#      constants                             |        |          |         | 
+#       tableLabels.js                       |  97.06 |    66.67 |   60.00 | 33
+#      DataTable.features.js                 |  96.97 |    66.67 |   60.00 | 32
+#      DataTable.js                          |  23.36 |    85.71 |   83.33 | 31-135
+#      index.js                              |  93.18 |    69.23 |   75.00 | 41-43
+#      utils                                 |        |          |         | 
+#       isInteractiveTarget.js               |  60.47 |    66.67 |   50.00 | 24-39 42
+#     Modal                                  |        |          |         | 
+#      index.js                              |  97.37 |    66.67 |  100.00 | 37
+#      Modal.js                              |  97.50 |    82.61 |   83.33 | 32-33
+#   contexts                                 |        |          |         | 
+#    CurrentUserContext.js                   |  93.75 |    83.33 |  100.00 | 30-31
+#   graphql                                  |        |          |         | 
+#    client.js                               |  98.08 |    80.00 |   88.89 | 51
+#    mutations                               |        |          |         | 
+#     generated                              |        |          |         | 
+#      claimExperimentRun.js                 |  96.83 |    73.33 |  100.00 | 61-62
+#      createExperiment.js                   |  96.72 |    73.33 |  100.00 | 59-60
+#      createUploadedFile.js                 |  96.67 |    73.33 |  100.00 | 58-59
+#      deleteUploadedFile.js                 |  96.67 |    73.33 |  100.00 | 58-59
+#      enqueueExperimentRuns.js              |  96.30 |    73.33 |  100.00 | 52-53
+#      failExperimentRun.js                  |  83.93 |    63.64 |   50.00 | 45-51 54-55
+#      generateExperimentGraph.js            |  97.78 |    73.33 |  100.00 | 88-89
+#      login.js                              |  96.61 |    73.33 |  100.00 | 57-58
+#      logout.js                             |  96.08 |    73.33 |  100.00 | 49-50
+#      pauseExperimentRuns.js                |  96.83 |    73.33 |  100.00 | 61-62
+#      queueExperimentRuns.js                |  96.67 |    71.43 |   87.50 | 58-59
+#      refreshSession.js                     |  96.49 |    73.33 |  100.00 | 55-56
+#      register.js                           |  96.61 |    73.33 |  100.00 | 57-58
+#      resumeExperimentRuns.js               |  96.61 |    73.33 |  100.00 | 57-58
+#      stopExperimentRun.js                  |  96.72 |    73.33 |  100.00 | 59-60
+#      updateExperiment.js                   |  97.87 |    73.33 |  100.00 | 92-93
+#    queries                                 |        |          |         | 
+#     generated                              |        |          |         | 
+#      dashboard.js                          |  94.85 |    82.61 |  100.00 | 92-96
+#      experiment.js                         |  96.48 |    82.61 |  100.00 | 137-141
+#      experimentForRun.js                   |  94.51 |    82.61 |  100.00 | 86-90
+#      experiments.js                        |  93.75 |    82.61 |  100.00 | 75-79
+#      me.js                                 |  93.24 |    82.61 |  100.00 | 69-73
+#      optimizeExperimentRuns.js             |  93.83 |    82.61 |  100.00 | 76-80
+#      pipeline.js                           |  93.33 |    82.61 |  100.00 | 70-74
+#      pipelines.js                          |  95.65 |    82.61 |  100.00 | 110-114
+#      serverInfo.js                         |  93.59 |    82.61 |  100.00 | 73-77
+#      signedUpload.js                       |  93.83 |    82.61 |  100.00 | 76-80
+#      technologies.js                       |  94.51 |    82.61 |  100.00 | 86-90
+#      uploadedFiles.js                      |  94.05 |    82.61 |  100.00 | 79-83
+#      uploadedFileUsage.js                  |  74.42 |    71.43 |   50.00 | 55-61 69-78 81-85
+#    session.js                              |  95.10 |    95.83 |   94.12 | 97-101
+#    sessionLink.js                          |  98.02 |    90.24 |   95.65 | 99-100
+#    types.generated.js                      |  91.40 |    92.00 |  100.00 | 85-92
+#   i18n                                     |        |          |         | 
+#    en.js                                   | 100.00 |    92.31 |   61.11 | 
+#    index.js                                |  86.24 |    75.76 |   85.00 | 55-56 60 72-76 80-82 105-108
+#    uk.js                                   | 100.00 |    94.12 |   83.33 | 
+#   pages                                    |        |          |         | 
+#    private                                 |        |          |         | 
+#     ExperimentDetailsPage                  |        |          |         | 
+#      components                            |        |          |         | 
+#       StatusGraphNode                      |        |          |         | 
+#        StatusGraphNode.js                  | 100.00 |    80.00 |   85.71 | 
+#   renderer.js                              | 100.00 |    66.67 |  100.00 | 
+#   router                                   |        |          |         | 
+#    AppRouter                               |        |          |         | 
+#     AppRouter.js                           | 100.00 |    97.30 |  100.00 | 
+#     graphql                                |        |          |         | 
+#      index.js                              |  96.43 |    75.00 |  100.00 | 27
+#   services                                 |        |          |         | 
+#    tokenService.js                         |  97.74 |    93.62 |   89.47 | 130-132
+#   utils                                    |        |          |         | 
+#    authSession.js                          |  96.43 |    84.62 |  100.00 | 27
+#    fileValidation.js                       |  94.44 |    88.89 |  100.00 | 34-35
+#    formError.js                            |  95.52 |    93.55 |  100.00 | 64-66
+#    metricWeights.js                        |  96.97 |    81.82 |  100.00 | 32
+#    technologyLabel.js                      |  97.30 |    90.48 |  100.00 | 36
+#   workers                                  |        |          |         | 
+#    localComputation                        |        |          |         | 
+#     currentExecution.js                    |  96.55 |    80.00 |  100.00 | 28
+#     graphqlClient.js                       |  83.33 |    70.83 |  100.00 | 36-37 51-53 55-56 58-59 69-71
+#     graphqlOperations.js                   |  80.95 |    82.35 |   66.67 | 46-49 52-55 59-62
+#     LocalComputationWorker.js              |  75.53 |    47.27 |   75.00 | 56-58 68-69 71 90-93 95-97 101-107 114-115 125-126 129-130 133-140 145-146 157-159 162-163 165-167 169-170 180-181 216-218 220-224 235-236
+#     payloadBuilder.js                      |  96.88 |    70.97 |  100.00 | 62-63
+#     pythonRunner.js                        |  75.11 |    63.16 |   80.00 | 59-62 74 109-112 125-133 135-136 146-147 171 174-181 185-187 189-190 192-194 203-212 215-220 227-228
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                                  |  89.84 |    71.97 |   88.80 | 
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report
+# full frontend coverage: 74.78% (151/249 files in scope)
+

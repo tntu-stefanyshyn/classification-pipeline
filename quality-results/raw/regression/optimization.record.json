@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "regression",
+  "suite": "optimization",
+  "command": "python3 -m trace --count --summary --missing --module -C /tmp/quality-trace-optimization --ignore-dir=/usr/lib/python3.11:/opt/test-venv/lib/python3.11:/opt/test-venv/lib/python3.11/site-packages:/opt/test-venv/lib/python3.11/site-packages:/tmp unittest discover -v -s aws-jobs/tests -p test_optimization*.py",
+  "environment": {
+    "mode": "docker",
+    "image": {
+      "name": "eeg-quality-ci",
+      "id": "sha256:70dad0802aed408e6dc314f34b0d4a3ad049c750544dd5d482cc387f34e92066",
+      "created": "2026-12-30T05:54:03.580376054Z"
+    }
+  },
+  "exitCode": 0,
+  "seconds": 2.8,
+  "coverage": {
+    "value": 92.02,
+    "files": "6",
+    "modules": [
+      {
+        "name": "aws_jobs.optimization_handler.configuration_selection",
+        "lines": 171,
+        "percent": 97
+      },
+      {
+        "name": "aws_jobs.optimization_handler.graphql.graphqlRequest",
+        "lines": 19,
+        "percent": 78
+      },
+      {
+        "name": "aws_jobs.optimization_handler.graphql.updateExperimentOptimizationResult",
+        "lines": 18,
+        "percent": 100
+      },
+      {
+        "name": "aws_jobs.optimization_handler.graphql.updateExperimentProgress",
+        "lines": 20,
+        "percent": 100
+      },
+      {
+        "name": "aws_jobs.optimization_handler.graphql.updatePipelineOptimizationResult",
+        "lines": 16,
+        "percent": 100
+      },
+      {
+        "name": "aws_jobs.optimization_handler.optimization_handler",
+        "lines": 337,
+        "percent": 89
+      }
+    ],
+    "note": "модулі aws_jobs, завантажені тестами (Python trace --missing); самі тести не враховано"
+  },
+  "tests": [],
+  "rows": [
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "tests_total",
+      "value": 35,
+      "unit": "count",
+      "sample_count": 35,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/optimization.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "tests_passed",
+      "value": 35,
+      "unit": "count",
+      "sample_count": 35,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/optimization.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "tests_failed",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 35,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/optimization.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "tests_skipped",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 35,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/regression/optimization.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 35,
+      "status": "pass",
+      "notes": "код завершення 0",
+      "evidence_file": "raw/regression/optimization.log"
+    },
+    {
+      "scenario": "regression",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "optimization_tests",
+      "metric": "line_coverage",
+      "value": 92.02,
+      "unit": "%",
+      "sample_count": 35,
+      "status": "measured",
+      "notes": "модулі aws_jobs, завантажені тестами (Python trace --missing); самі тести не враховано; файлів: 6",
+      "evidence_file": "raw/regression/optimization.log"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:56:51.201Z"
+}

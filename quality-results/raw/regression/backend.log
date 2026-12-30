@@ -1,0 +1,2638 @@
+
+> backend@0.1.0 test
+> npm run build && node ./scripts/run-tests.mjs
+
+
+> backend@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: CORS allows the desktop origins and no other, on GraphQL and on the report
+ok 1 - CORS allows the desktop origins and no other, on GraphQL and on the report
+  ---
+  duration_ms: 264.32067
+  type: 'test'
+  ...
+# Subtest: the default origins are the Vite dev server and the packaged desktop app
+ok 2 - the default origins are the Vite dev server and the packaged desktop app
+  ---
+  duration_ms: 0.607883
+  type: 'test'
+  ...
+# Subtest: a complete configuration has no errors and no warnings
+ok 3 - a complete configuration has no errors and no warnings
+  ---
+  duration_ms: 4.481565
+  type: 'test'
+  ...
+# Subtest: MONGODB_URI is required and must be a MongoDB connection string
+ok 4 - MONGODB_URI is required and must be a MongoDB connection string
+  ---
+  duration_ms: 2.761599
+  type: 'test'
+  ...
+# Subtest: MONGODB_URI needs a host and is parsed without connecting
+ok 5 - MONGODB_URI needs a host and is parsed without connecting
+  ---
+  duration_ms: 1.688035
+  type: 'test'
+  ...
+# Subtest: production refuses a missing or default JWT_SECRET
+ok 6 - production refuses a missing or default JWT_SECRET
+  ---
+  duration_ms: 1.509377
+  type: 'test'
+  ...
+# Subtest: development only warns about a default JWT_SECRET
+ok 7 - development only warns about a default JWT_SECRET
+  ---
+  duration_ms: 0.924906
+  type: 'test'
+  ...
+# Subtest: the service token placeholder is an error in production and a warning elsewhere
+ok 8 - the service token placeholder is an error in production and a warning elsewhere
+  ---
+  duration_ms: 0.703956
+  type: 'test'
+  ...
+# Subtest: a missing service token only warns, because worker operations then stay closed
+ok 9 - a missing service token only warns, because worker operations then stay closed
+  ---
+  duration_ms: 0.648379
+  type: 'test'
+  ...
+# Subtest: poll intervals must be whole numbers within the Node.js timer range
+ok 10 - poll intervals must be whole numbers within the Node.js timer range
+  ---
+  duration_ms: 4.080039
+  type: 'test'
+  ...
+# Subtest: the presigned URL lifetime is limited to what S3 accepts
+ok 11 - the presigned URL lifetime is limited to what S3 accepts
+  ---
+  duration_ms: 1.866908
+  type: 'test'
+  ...
+# Subtest: token lifetimes must be durations
+ok 12 - token lifetimes must be durations
+  ---
+  duration_ms: 1.260855
+  type: 'test'
+  ...
+# Subtest: token lifetimes must give a valid expiry date
+ok 13 - token lifetimes must give a valid expiry date
+  ---
+  duration_ms: 1.285903
+  type: 'test'
+  ...
+# Subtest: boolean switches accept only the documented values
+ok 14 - boolean switches accept only the documented values
+  ---
+  duration_ms: 1.622316
+  type: 'test'
+  ...
+# Subtest: BACKEND_GRAPHQL_URL must be an http or https URL
+ok 15 - BACKEND_GRAPHQL_URL must be an http or https URL
+  ---
+  duration_ms: 0.94055
+  type: 'test'
+  ...
+# Subtest: a missing S3 bucket or region warns that uploads will fail
+ok 16 - a missing S3 bucket or region warns that uploads will fail
+  ---
+  duration_ms: 0.37677
+  type: 'test'
+  ...
+# Subtest: assertValidConfig lists every error in one ConfigError and logs the warnings
+ok 17 - assertValidConfig lists every error in one ConfigError and logs the warnings
+  ---
+  duration_ms: 0.604232
+  type: 'test'
+  ...
+# Subtest: assertValidConfig returns quietly for a valid configuration
+ok 18 - assertValidConfig returns quietly for a valid configuration
+  ---
+  duration_ms: 0.382805
+  type: 'test'
+  ...
+# Subtest: core pipeline classes keep assigned values and exports remain available
+ok 19 - core pipeline classes keep assigned values and exports remain available
+  ---
+  duration_ms: 0.344649
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.listByExperiment applies queue filter when present
+ok 20 - PipelineBaseService.listByExperiment applies queue filter when present
+  ---
+  duration_ms: 0.35571
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.getById returns found pipelines and rejects missing ones
+ok 21 - PipelineBaseService.getById returns found pipelines and rejects missing ones
+  ---
+  duration_ms: 0.255683
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.updatePipelineProgress replaces the workflow progress of the current execution
+ok 22 - PipelineBaseService.updatePipelineProgress replaces the workflow progress of the current execution
+  ---
+  duration_ms: 0.42264
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.updatePipelineProgress writes only what the report carries
+ok 23 - PipelineBaseService.updatePipelineProgress writes only what the report carries
+  ---
+  duration_ms: 0.260147
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.updatePipelineProgress requires a valid executionId
+ok 24 - PipelineBaseService.updatePipelineProgress requires a valid executionId
+  ---
+  duration_ms: 0.305041
+  type: 'test'
+  ...
+# Subtest: PipelineBaseService.updatePipelineOptimization appends optimization scores
+ok 25 - PipelineBaseService.updatePipelineOptimization appends optimization scores
+  ---
+  duration_ms: 0.229401
+  type: 'test'
+  ...
+# Subtest: PipelineResolver.pathNodes preserves pipeline order
+ok 26 - PipelineResolver.pathNodes preserves pipeline order
+  ---
+  duration_ms: 0.427948
+  type: 'test'
+  ...
+# Subtest: PipelineResolver delegates status, queries and mutations
+ok 27 - PipelineResolver delegates status, queries and mutations
+  ---
+  duration_ms: 0.680782
+  type: 'test'
+  ...
+# Subtest: PipelineResolver reads status, progress and history from the workflow, once per pipeline
+ok 28 - PipelineResolver reads status, progress and history from the workflow, once per pipeline
+  ---
+  duration_ms: 0.318843
+  type: 'test'
+  ...
+# Subtest: PipelineResolver.changePipelineStatus makes the experiment ready before queueing an idle run
+ok 29 - PipelineResolver.changePipelineStatus makes the experiment ready before queueing an idle run
+  ---
+  duration_ms: 0.508311
+  type: 'test'
+  ...
+# Subtest: PipelineManager.generatePipelinesFromGraphStructure creates pipelines for every path and queue
+ok 30 - PipelineManager.generatePipelinesFromGraphStructure creates pipelines for every path and queue
+  ---
+  duration_ms: 1.054183
+  type: 'test'
+  ...
+# Subtest: PipelineManager.generatePipelinesFromGraphStructure keeps cloud pipelines for backend docker worker
+ok 31 - PipelineManager.generatePipelinesFromGraphStructure keeps cloud pipelines for backend docker worker
+  ---
+  duration_ms: 0.573161
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus uses default log messages
+ok 32 - PipelineManager.changeStatus uses default log messages
+  ---
+  duration_ms: 0.276245
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus trims custom history messages
+ok 33 - PipelineManager.changeStatus trims custom history messages
+  ---
+  duration_ms: 0.180227
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus executes running to completed side effects
+ok 34 - PipelineManager.changeStatus executes running to completed side effects
+  ---
+  duration_ms: 0.255098
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus executes idle to queued side effects
+ok 35 - PipelineManager.changeStatus executes idle to queued side effects
+  ---
+  duration_ms: 0.235056
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus executes queued to running side effects
+ok 36 - PipelineManager.changeStatus executes queued to running side effects
+  ---
+  duration_ms: 0.22224
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus executes idle transition reset side effects
+ok 37 - PipelineManager.changeStatus executes idle transition reset side effects
+  ---
+  duration_ms: 0.242748
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatus moves a queued run back to idle
+ok 38 - PipelineManager.changeStatus moves a queued run back to idle
+  ---
+  duration_ms: 0.320219
+  type: 'test'
+  ...
+# Subtest: PipelineManager.changeStatusFromApi never ends a running execution
+ok 39 - PipelineManager.changeStatusFromApi never ends a running execution
+  ---
+  duration_ms: 0.202685
+  type: 'test'
+  ...
+# Subtest: core user exports and model metadata are available
+ok 40 - core user exports and model metadata are available
+  ---
+  duration_ms: 0.086182
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.changeStatus updates status history and runs side effects
+ok 41 - WorkflowManager.changeStatus updates status history and runs side effects
+  ---
+  duration_ms: 0.380042
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.changeStatus trims explicit messages
+ok 42 - WorkflowManager.changeStatus trims explicit messages
+  ---
+  duration_ms: 0.218253
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.changeStatus writes extra fields in the status update
+ok 43 - WorkflowManager.changeStatus writes extra fields in the status update
+  ---
+  duration_ms: 0.203259
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.changeStatus loses the race when the status already changed
+ok 44 - WorkflowManager.changeStatus loses the race when the status already changed
+  ---
+  duration_ms: 0.205318
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.changeStatus rejects unsupported transitions
+ok 45 - WorkflowManager.changeStatus rejects unsupported transitions
+  ---
+  duration_ms: 0.247915
+  type: 'test'
+  ...
+# Subtest: core workflow classes and enums keep assigned values
+ok 46 - core workflow classes and enums keep assigned values
+  ---
+  duration_ms: 0.112084
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.getWorkflow forwards filters to the model query
+ok 47 - WorkflowManager.getWorkflow forwards filters to the model query
+  ---
+  duration_ms: 0.251134
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.getWorkflow rejects missing workflows
+ok 48 - WorkflowManager.getWorkflow rejects missing workflows
+  ---
+  duration_ms: 0.15492
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.ensureWorkflow inserts the initial state only when missing
+ok 49 - WorkflowManager.ensureWorkflow inserts the initial state only when missing
+  ---
+  duration_ms: 0.277534
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.ensureWorkflow returns the workflow a simultaneous call inserted
+ok 50 - WorkflowManager.ensureWorkflow returns the workflow a simultaneous call inserted
+  ---
+  duration_ms: 0.231882
+  type: 'test'
+  ...
+# Subtest: WorkflowManager.updateProgress replaces the progress and leaves the history
+ok 51 - WorkflowManager.updateProgress replaces the progress and leaves the history
+  ---
+  duration_ms: 0.327109
+  type: 'test'
+  ...
+# Subtest: a new experiment gets exactly one workflow: created, 0 %, no history
+ok 52 - a new experiment gets exactly one workflow: created, 0 %, no history
+  ---
+  duration_ms: 279.414899
+  type: 'test'
+  ...
+# Subtest: each new pipeline gets exactly one workflow: idle, 0 %, no history
+ok 53 - each new pipeline gets exactly one workflow: idle, 0 %, no history
+  ---
+  duration_ms: 215.201396
+  type: 'test'
+  ...
+# Subtest: a status change updates the status and appends one ordered entry
+ok 54 - a status change updates the status and appends one ordered entry
+  ---
+  duration_ms: 232.265252
+  type: 'test'
+  ...
+# Subtest: setting the current status again adds no entry and runs no side effect
+ok 55 - setting the current status again adds no entry and runs no side effect
+  ---
+  duration_ms: 212.343664
+  type: 'test'
+  ...
+# Subtest: the same status set under a stale execution condition is a lost race
+ok 56 - the same status set under a stale execution condition is a lost race
+  ---
+  duration_ms: 217.0565
+  type: 'test'
+  ...
+# Subtest: simultaneous changes to one status write exactly one entry
+ok 57 - simultaneous changes to one status write exactly one entry
+  ---
+  duration_ms: 233.735743
+  type: 'test'
+  ...
+# Subtest: a progress update replaces the value and adds no entry
+ok 58 - a progress update replaces the value and adds no entry
+  ---
+  duration_ms: 209.432081
+  type: 'test'
+  ...
+# Subtest: running again reuses the same workflow
+ok 59 - running again reuses the same workflow
+  ---
+  duration_ms: 207.963878
+  type: 'test'
+  ...
+# Subtest: repeated and simultaneous creation never makes a second workflow
+ok 60 - repeated and simultaneous creation never makes a second workflow
+  ---
+  duration_ms: 211.330108
+  type: 'test'
+  ...
+# Subtest: Health GraphQL returns ok status
+ok 61 - Health GraphQL returns ok status
+  ---
+  duration_ms: 5.83984
+  type: 'test'
+  ...
+# Subtest: ServerInfo GraphQL returns version from environment
+ok 62 - ServerInfo GraphQL returns version from environment
+  ---
+  duration_ms: 5.641283
+  type: 'test'
+  ...
+# Subtest: ServerInfoApi falls back to dev version and computes uptime in seconds
+ok 63 - ServerInfoApi falls back to dev version and computes uptime in seconds
+  ---
+  duration_ms: 0.205979
+  type: 'test'
+  ...
+[migration] first: 1
+[migration] second: 1
+[migration] third: 1
+# Subtest: each migration runs once and is recorded with its date
+ok 64 - each migration runs once and is recorded with its date
+  ---
+  duration_ms: 273.388903
+  type: 'test'
+  ...
+# Subtest: a failed migration is not recorded and runs again on the next start
+ok 65 - a failed migration is not recorded and runs again on the next start
+  ---
+  duration_ms: 284.517273
+  type: 'test'
+  ...
+# Subtest: the real migrations run once on a database where they already ran
+ok 66 - the real migrations run once on a database where they already ran
+  ---
+  duration_ms: 348.159341
+  type: 'test'
+  ...
+[migration] shared: 1
+# Subtest: backends starting together on an empty registry run each migration once
+ok 67 - backends starting together on an empty registry run each migration once
+  ---
+  duration_ms: 362.917437
+  type: 'test'
+  ...
+[migration] slow: 1
+# Subtest: a batch that outlasts the lease keeps the lock, so no other backend runs its migration
+ok 68 - a batch that outlasts the lease keeps the lock, so no other backend runs its migration
+  ---
+  duration_ms: 1806.262984
+  type: 'test'
+  ...
+[migration] stalled: 1
+# Subtest: a backend whose lock was taken over stops before the next migration and keeps its hands off the lock
+ok 69 - a backend whose lock was taken over stops before the next migration and keeps its hands off the lock
+  ---
+  duration_ms: 675.25883
+  type: 'test'
+  ...
+[migration] quick: 1
+# Subtest: the lock is released even when the migrations finish while a renewal is in flight
+ok 70 - the lock is released even when the migrations finish while a renewal is in flight
+  ---
+  duration_ms: 1028.551866
+  type: 'test'
+  ...
+[migration] fine: 1
+# Subtest: the lock is released after a success and after a failure
+ok 71 - the lock is released after a success and after a failure
+  ---
+  duration_ms: 298.867768
+  type: 'test'
+  ...
+[migration] after-crash: 1
+# Subtest: a lock left by a dead backend stops blocking once its lease has expired
+ok 72 - a lock left by a dead backend stops blocking once its lease has expired
+  ---
+  duration_ms: 277.004116
+  type: 'test'
+  ...
+# Subtest: the read indexes exist and are not built through Workflow, so startup does not wait
+ok 73 - the read indexes exist and are not built through Workflow, so startup does not wait
+  ---
+  duration_ms: 274.936563
+  type: 'test'
+  ...
+# Subtest: the migration gives entries without a status the running status
+ok 74 - the migration gives entries without a status the running status
+  ---
+  duration_ms: 152.281469
+  type: 'test'
+  ...
+# Subtest: worker progress reports change progress and message, never the history
+ok 75 - worker progress reports change progress and message, never the history
+  ---
+  duration_ms: 510.771575
+  type: 'test'
+  ...
+# Subtest: stored experiments and pipelines keep their state, progress and transitions
+ok 76 - stored experiments and pipelines keep their state, progress and transitions
+  ---
+  duration_ms: 249.350918
+  type: 'test'
+  ...
+# Subtest: the migration runs on an empty database
+ok 77 - the migration runs on an empty database
+  ---
+  duration_ms: 205.766436
+  type: 'test'
+  ...
+# Subtest: auth classes store assigned values and resolver delegates to AuthFlow
+ok 78 - auth classes store assigned values and resolver delegates to AuthFlow
+  ---
+  duration_ms: 0.405457
+  type: 'test'
+  ...
+# Subtest: AuthFlow.me requires authentication even when development mode is enabled
+ok 79 - AuthFlow.me requires authentication even when development mode is enabled
+  ---
+  duration_ms: 0.289701
+  type: 'test'
+  ...
+# Subtest: AuthFlow.me verifies bearer <secret> and loads the user
+ok 80 - AuthFlow.me verifies bearer <secret> and loads the user
+  ---
+  duration_ms: 0.250959
+  type: 'test'
+  ...
+# Subtest: AuthFlow.me rejects missing authentication headers outside development
+ok 81 - AuthFlow.me rejects missing authentication headers outside development
+  ---
+  duration_ms: 0.171431
+  type: 'test'
+  ...
+# Subtest: AuthFlow.me fails with AuthenticationError only for credential problems
+ok 82 - AuthFlow.me fails with AuthenticationError only for credential problems
+  ---
+  duration_ms: 3.397557
+  type: 'test'
+  ...
+# Subtest: AuthFlow.isService accepts only the configured service token
+ok 83 - AuthFlow.isService accepts only the configured service token
+  ---
+  duration_ms: 0.294326
+  type: 'test'
+  ...
+# Subtest: AuthFlow.requireService rejects anything except the service token
+ok 84 - AuthFlow.requireService rejects anything except the service token
+  ---
+  duration_ms: 0.341453
+  type: 'test'
+  ...
+# Subtest: durationToSeconds accepts seconds and s, m, h, d units
+ok 85 - durationToSeconds accepts seconds and s, m, h, d units
+  ---
+  duration_ms: 0.141032
+  type: 'test'
+  ...
+# Subtest: token lifetimes come from ACCESS_TOKEN_TTL and REFRESH_TOKEN_TTL
+ok 86 - token lifetimes come from ACCESS_TOKEN_TTL and REFRESH_TOKEN_TTL
+  ---
+  duration_ms: 0.172319
+  type: 'test'
+  ...
+# Subtest: every AuthFlow authentication failure is an AuthenticationError
+ok 87 - every AuthFlow authentication failure is an AuthenticationError
+  ---
+  duration_ms: 1.362057
+  type: 'test'
+  ...
+# Subtest: a 7-day token issued before this change keeps working until it expires
+ok 88 - a 7-day token issued before this change keeps working until it expires
+  ---
+  duration_ms: 0.489841
+  type: 'test'
+  ...
+# Subtest: reportAuthenticationErrors adds the auth error codes and passes other errors on
+ok 89 - reportAuthenticationErrors adds the auth error codes and passes other errors on
+  ---
+  duration_ms: 0.671828
+  type: 'test'
+  ...
+# Subtest: AuthFlow.authenticate returns the service or the user of the request
+ok 90 - AuthFlow.authenticate returns the service or the user of the request
+  ---
+  duration_ms: 0.196218
+  type: 'test'
+  ...
+# Subtest: AuthFlow.authenticate rejects a request without credentials
+ok 91 - AuthFlow.authenticate rejects a request without credentials
+  ---
+  duration_ms: 0.10033
+  type: 'test'
+  ...
+# Subtest: Auth GraphQL executes register, login and me through the schema
+ok 92 - Auth GraphQL executes register, login and me through the schema
+  ---
+  duration_ms: 7.555154
+  type: 'test'
+  ...
+# Subtest: Auth GraphQL exposes refreshSession and logout without an access token
+ok 93 - Auth GraphQL exposes refreshSession and logout without an access token
+  ---
+  duration_ms: 5.983001
+  type: 'test'
+  ...
+# Subtest: Auth GraphQL reports authentication failures with the UNAUTHENTICATED code
+ok 94 - Auth GraphQL reports authentication failures with the UNAUTHENTICATED code
+  ---
+  duration_ms: 5.106294
+  type: 'test'
+  ...
+# Subtest: Auth GraphQL reports a failed login with the INVALID_CREDENTIALS code
+ok 95 - Auth GraphQL reports a failed login with the INVALID_CREDENTIALS code
+  ---
+  duration_ms: 5.322293
+  type: 'test'
+  ...
+# Subtest: a blocked login reports ACCOUNT_BLOCKED without creating a session
+ok 96 - a blocked login reports ACCOUNT_BLOCKED without creating a session
+  ---
+  duration_ms: 5.216488
+  type: 'test'
+  ...
+# Subtest: AuthFlow.register normalizes user data and returns a token
+ok 97 - AuthFlow.register normalizes user data and returns a token
+  ---
+  duration_ms: 0.680588
+  type: 'test'
+  ...
+# Subtest: AuthFlow.register rejects duplicate emails
+ok 98 - AuthFlow.register rejects duplicate emails
+  ---
+  duration_ms: 0.126352
+  type: 'test'
+  ...
+# Subtest: AuthFlow.login returns an access token and a refresh token
+ok 99 - AuthFlow.login returns an access token and a refresh token
+  ---
+  duration_ms: 0.516761
+  type: 'test'
+  ...
+# Subtest: AuthFlow.login rejects invalid credentials
+ok 100 - AuthFlow.login rejects invalid credentials
+  ---
+  duration_ms: 0.182286
+  type: 'test'
+  ...
+# Subtest: blocked accounts cannot log in, use an existing JWT or refresh a session
+ok 101 - blocked accounts cannot log in, use an existing JWT or refresh a session
+  ---
+  duration_ms: 0.854119
+  type: 'test'
+  ...
+# Subtest: refreshSession rotates the refresh token
+ok 102 - refreshSession rotates the refresh token
+  ---
+  duration_ms: 238.349932
+  type: 'test'
+  ...
+# Subtest: a reused refresh token is rejected and ends the whole session
+ok 103 - a reused refresh token is rejected and ends the whole session
+  ---
+  duration_ms: 215.87195
+  type: 'test'
+  ...
+# Subtest: parallel exchanges of one token leave no usable successor
+ok 104 - parallel exchanges of one token leave no usable successor
+  ---
+  duration_ms: 213.781662
+  type: 'test'
+  ...
+# Subtest: logout while the successor is being stored keeps it from the client
+ok 105 - logout while the successor is being stored keeps it from the client
+  ---
+  duration_ms: 224.356588
+  type: 'test'
+  ...
+# Subtest: reuse detection while the successor is being stored keeps it from the client
+ok 106 - reuse detection while the successor is being stored keeps it from the client
+  ---
+  duration_ms: 214.347304
+  type: 'test'
+  ...
+# Subtest: a token that was stored after its session was revoked cannot be exchanged
+ok 107 - a token that was stored after its session was revoked cannot be exchanged
+  ---
+  duration_ms: 213.098788
+  type: 'test'
+  ...
+# Subtest: an expired refresh token is rejected
+ok 108 - an expired refresh token is rejected
+  ---
+  duration_ms: 212.352448
+  type: 'test'
+  ...
+# Subtest: an unknown refresh token is rejected
+ok 109 - an unknown refresh token is rejected
+  ---
+  duration_ms: 199.986694
+  type: 'test'
+  ...
+# Subtest: logout revokes the session and ignores unknown tokens
+ok 110 - logout revokes the session and ignores unknown tokens
+  ---
+  duration_ms: 215.924413
+  type: 'test'
+  ...
+# Subtest: refresh tokens are stored as hashes and removed by MongoDB after they expire
+ok 111 - refresh tokens are stored as hashes and removed by MongoDB after they expire
+  ---
+  duration_ms: 239.312827
+  type: 'test'
+  ...
+# Subtest: a used token presented after it expired still ends the session it was copied from
+ok 112 - a used token presented after it expired still ends the session it was copied from
+  ---
+  duration_ms: 230.278716
+  type: 'test'
+  ...
+# Subtest: a token whose record MongoDB already removed still ends its active session
+ok 113 - a token whose record MongoDB already removed still ends its active session
+  ---
+  duration_ms: 226.631634
+  type: 'test'
+  ...
+# Subtest: a forged token that names a session does not end it
+ok 114 - a forged token that names a session does not end it
+  ---
+  duration_ms: 229.136638
+  type: 'test'
+  ...
+# Subtest: the same attempt after a lost answer gets the same refresh token
+ok 115 - the same attempt after a lost answer gets the same refresh token
+  ---
+  duration_ms: 227.495746
+  type: 'test'
+  ...
+# Subtest: parallel exchanges of one attempt return the same refresh token
+ok 116 - parallel exchanges of one attempt return the same refresh token
+  ---
+  duration_ms: 236.610364
+  type: 'test'
+  ...
+# Subtest: another attempt with a used token is still reuse
+ok 117 - another attempt with a used token is still reuse
+  ---
+  duration_ms: 228.236321
+  type: 'test'
+  ...
+# Subtest: repeating an attempt whose refresh token was used since is reuse
+ok 118 - repeating an attempt whose refresh token was used since is reuse
+  ---
+  duration_ms: 232.400836
+  type: 'test'
+  ...
+# Subtest: an attempt whose successor was never stored can be completed
+ok 119 - an attempt whose successor was never stored can be completed
+  ---
+  duration_ms: 220.410412
+  type: 'test'
+  ...
+# Subtest: repeating an attempt whose session was not extended extends it to the successor
+ok 120 - repeating an attempt whose session was not extended extends it to the successor
+  ---
+  duration_ms: 212.770012
+  type: 'test'
+  ...
+# Subtest: the same attempt gets its refresh token after MongoDB removed the used token
+ok 121 - the same attempt gets its refresh token after MongoDB removed the used token
+  ---
+  duration_ms: 228.00032
+  type: 'test'
+  ...
+# Subtest: another attempt with a removed used token is still reuse
+ok 122 - another attempt with a removed used token is still reuse
+  ---
+  duration_ms: 219.782274
+  type: 'test'
+  ...
+# Subtest: repeating an attempt whose token was removed and whose successor was used is reuse
+ok 123 - repeating an attempt whose token was removed and whose successor was used is reuse
+  ---
+  duration_ms: 214.347205
+  type: 'test'
+  ...
+# Subtest: parallel workers take every queued run exactly once
+ok 124 - parallel workers take every queued run exactly once
+  ---
+  duration_ms: 273.610102
+  type: 'test'
+  ...
+# Subtest: local runs are limited per machine, not across machines
+ok 125 - local runs are limited per machine, not across machines
+  ---
+  duration_ms: 224.33466
+  type: 'test'
+  ...
+# Subtest: parallel workers on one machine take one local run at a time
+ok 126 - parallel workers on one machine take one local run at a time
+  ---
+  duration_ms: 287.017998
+  type: 'test'
+  ...
+# Subtest: a claimant that resumes after its run was taken claims nothing else
+ok 127 - a claimant that resumes after its run was taken claims nothing else
+  ---
+  duration_ms: 220.999507
+  type: 'test'
+  ...
+# Subtest: a delayed stop cleanup leaves the run’s next execution alone
+ok 128 - a delayed stop cleanup leaves the run’s next execution alone
+  ---
+  duration_ms: 246.336001
+  type: 'test'
+  ...
+# Subtest: the workflows index allows one running run per machine hostname
+ok 129 - the workflows index allows one running run per machine hostname
+  ---
+  duration_ms: 210.425251
+  type: 'test'
+  ...
+# Subtest: reports from an older execution leave the newer execution alone
+ok 130 - reports from an older execution leave the newer execution alone
+  ---
+  duration_ms: 240.577911
+  type: 'test'
+  ...
+# Subtest: a completion and a failure of one execution racing: exactly one applies
+ok 131 - a completion and a failure of one execution racing: exactly one applies
+  ---
+  duration_ms: 343.627226
+  type: 'test'
+  ...
+# Subtest: reports without a valid executionId are rejected
+ok 132 - reports without a valid executionId are rejected
+  ---
+  duration_ms: 228.354547
+  type: 'test'
+  ...
+# Subtest: a result left by an older execution in S3 does not complete a newer one
+ok 133 - a result left by an older execution in S3 does not complete a newer one
+  ---
+  duration_ms: 244.909739
+  type: 'test'
+  ...
+# Subtest: changePipelineStatus(idle) sent for an earlier execution leaves the newer one alone
+ok 134 - changePipelineStatus(idle) sent for an earlier execution leaves the newer one alone
+  ---
+  duration_ms: 243.807553
+  type: 'test'
+  ...
+# Subtest: Stop ends a local run, frees its machine and silences the stopped execution
+ok 135 - Stop ends a local run, frees its machine and silences the stopped execution
+  ---
+  duration_ms: 242.092306
+  type: 'test'
+  ...
+# Subtest: Stop cancels the AWS job of the execution it stops
+ok 136 - Stop cancels the AWS job of the execution it stops
+  ---
+  duration_ms: 223.856051
+  type: 'test'
+  ...
+# Subtest: Stop leaves idle and finished runs alone
+ok 137 - Stop leaves idle and finished runs alone
+  ---
+  duration_ms: 222.897105
+  type: 'test'
+  ...
+# Subtest: Stop racing a completion fails neither and always cancels a stopped job
+ok 138 - Stop racing a completion fails neither and always cancels a stopped job
+  ---
+  duration_ms: 316.094291
+  type: 'test'
+  ...
+# Subtest: a job recorded after its execution was stopped is cancelled by the submitter
+ok 139 - a job recorded after its execution was stopped is cancelled by the submitter
+  ---
+  duration_ms: 237.764962
+  type: 'test'
+  ...
+# Subtest: a late failure report does not take a requeued run out of the queue
+ok 140 - a late failure report does not take a requeued run out of the queue
+  ---
+  duration_ms: 232.4005
+  type: 'test'
+  ...
+# Subtest: Stop cancels the stopped job although the run is requeued and reclaimed meanwhile
+ok 141 - Stop cancels the stopped job although the run is requeued and reclaimed meanwhile
+  ---
+  duration_ms: 235.856465
+  type: 'test'
+  ...
+# Subtest: Pause cancels the stopped job although the run is requeued and reclaimed meanwhile
+ok 142 - Pause cancels the stopped job although the run is requeued and reclaimed meanwhile
+  ---
+  duration_ms: 249.310173
+  type: 'test'
+  ...
+# Subtest: a submission and a Stop racing: a submitted job is cancelled exactly once
+ok 143 - a submission and a Stop racing: a submitted job is cancelled exactly once
+  ---
+  duration_ms: 411.831351
+  type: 'test'
+  ...
+# Subtest: a failed result write leaves the run running and a valid retry completes it
+ok 144 - a failed result write leaves the run running and a valid retry completes it
+  ---
+  duration_ms: 236.571332
+  type: 'test'
+  ...
+# Subtest: a report interrupted after saving the result can be repeated
+ok 145 - a report interrupted after saving the result can be repeated
+  ---
+  duration_ms: 214.958005
+  type: 'test'
+  ...
+# Subtest: only the execution that completed a run can repair its missing result
+ok 146 - only the execution that completed a run can repair its missing result
+  ---
+  duration_ms: 237.243916
+  type: 'test'
+  ...
+# Subtest: a result that lost to a Stop does not stay on the run or reach its retry
+ok 147 - a result that lost to a Stop does not stay on the run or reach its retry
+  ---
+  duration_ms: 247.866171
+  type: 'test'
+  ...
+# Subtest: repeated reports of one execution racing: one result, all accepted
+ok 148 - repeated reports of one execution racing: one result, all accepted
+  ---
+  duration_ms: 339.615151
+  type: 'test'
+  ...
+# Subtest: cloud reconciliation recovers after an unreadable result is replaced
+ok 149 - cloud reconciliation recovers after an unreadable result is replaced
+  ---
+  duration_ms: 216.574601
+  type: 'test'
+  ...
+# Subtest: Stop cancels the AWS job when the cleanup write after the status change fails
+ok 150 - Stop cancels the AWS job when the cleanup write after the status change fails
+  ---
+  duration_ms: 217.468447
+  type: 'test'
+  ...
+# Subtest: Stop can be repeated when the status change itself fails
+ok 151 - Stop can be repeated when the status change itself fails
+  ---
+  duration_ms: 236.417179
+  type: 'test'
+  ...
+# Subtest: Pause cancels the AWS job when the cleanup write after the status change fails
+ok 152 - Pause cancels the AWS job when the cleanup write after the status change fails
+  ---
+  duration_ms: 226.040327
+  type: 'test'
+  ...
+# Subtest: Pause can be repeated when the status change itself fails
+ok 153 - Pause can be repeated when the status change itself fails
+  ---
+  duration_ms: 236.975843
+  type: 'test'
+  ...
+# Subtest: ComputationManager.optimize validates workflow and graph prerequisites
+ok 154 - ComputationManager.optimize validates workflow and graph prerequisites
+  ---
+  duration_ms: 1.368921
+  type: 'test'
+  ...
+# Subtest: ComputationManager.enqueueRuns validates graph settings and queues selected runs
+ok 155 - ComputationManager.enqueueRuns validates graph settings and queues selected runs
+  ---
+  duration_ms: 2.059951
+  type: 'test'
+  ...
+# Subtest: ComputationManager.stopRun and claimNextRun cover queue transitions and machine info
+ok 156 - ComputationManager.stopRun and claimNextRun cover queue transitions and machine info
+  ---
+  duration_ms: 0.615618
+  type: 'test'
+  ...
+# Subtest: ComputationManager helper branches cover empty resumes and AWS fallbacks
+ok 157 - ComputationManager helper branches cover empty resumes and AWS fallbacks
+  ---
+  duration_ms: 0.814327
+  type: 'test'
+  ...
+# Subtest: ComputationManager reuses initialized batch client
+ok 158 - ComputationManager reuses initialized batch client
+  ---
+  duration_ms: 0.582879
+  type: 'test'
+  ...
+# Subtest: pausing moves queued and running runs to idle and cancels cloud jobs
+ok 159 - pausing moves queued and running runs to idle and cancels cloud jobs
+  ---
+  duration_ms: 1.358725
+  type: 'test'
+  ...
+# Subtest: stop all of one queue leaves the other queue untouched
+ok 160 - stop all of one queue leaves the other queue untouched
+  ---
+  duration_ms: 1.342529
+  type: 'test'
+  ...
+# Subtest: stop all returns only the runs it really stopped
+ok 161 - stop all returns only the runs it really stopped
+  ---
+  duration_ms: 0.558969
+  type: 'test'
+  ...
+# Subtest: stop all of a confirmed list leaves a run that became eligible later alone
+ok 162 - stop all of a confirmed list leaves a run that became eligible later alone
+  ---
+  duration_ms: 0.907941
+  type: 'test'
+  ...
+# Subtest: stop all skips a confirmed run that another client stopped and restarted
+ok 163 - stop all skips a confirmed run that another client stopped and restarted
+  ---
+  duration_ms: 0.692136
+  type: 'test'
+  ...
+# Subtest: stop all still stops a confirmed queued run that a worker took meanwhile
+ok 164 - stop all still stops a confirmed queued run that a worker took meanwhile
+  ---
+  duration_ms: 0.713489
+  type: 'test'
+  ...
+# Subtest: resuming re-queues the paused runs so workers can claim them again
+ok 165 - resuming re-queues the paused runs so workers can claim them again
+  ---
+  duration_ms: 0.9828
+  type: 'test'
+  ...
+# Subtest: a pause racing a claim leaves the run idle (pause first)
+ok 166 - a pause racing a claim leaves the run idle (pause first)
+  ---
+  duration_ms: 1.101574
+  type: 'test'
+  ...
+# Subtest: a pause racing a claim leaves the run idle (claim first)
+ok 167 - a pause racing a claim leaves the run idle (claim first)
+  ---
+  duration_ms: 0.559728
+  type: 'test'
+  ...
+# Subtest: the rerunOf unique index exists once the model is initialised
+ok 168 - the rerunOf unique index exists once the model is initialised
+  ---
+  duration_ms: 203.489166
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: simultaneous first re-runs of one path create a single run
+ok 169 - simultaneous first re-runs of one path create a single run
+  ---
+  duration_ms: 260.052857
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a re-run whose admission died before creating the workflow is recovered
+ok 170 - a re-run whose admission died before creating the workflow is recovered
+  ---
+  duration_ms: 265.886272
+  type: 'test'
+  ...
+# Subtest: the workflow of a re-run is unique, whatever number of creators race
+ok 171 - the workflow of a re-run is unique, whatever number of creators race
+  ---
+  duration_ms: 205.05491
+  type: 'test'
+  ...
+# Subtest: a slow creator does not hide a workflow that has moved on
+ok 172 - a slow creator does not hide a workflow that has moved on
+  ---
+  duration_ms: 207.246439
+  type: 'test'
+  ...
+# Subtest: the unique { instanceId, type } index on workflows exists after startup
+ok 173 - the unique { instanceId, type } index on workflows exists after startup
+  ---
+  duration_ms: 190.855146
+  type: 'test'
+  ...
+# Subtest: re-run of a completed run creates a new run and reopens an optimized experiment
+ok 174 - re-run of a completed run creates a new run and reopens an optimized experiment
+  ---
+  duration_ms: 0.640611
+  type: 'test'
+  ...
+# Subtest: the re-run hangs on the newest run of the path
+ok 175 - the re-run hangs on the newest run of the path
+  ---
+  duration_ms: 0.413148
+  type: 'test'
+  ...
+# Subtest: a run left without a workflow by an interrupted admission gets one and is reused
+ok 176 - a run left without a workflow by an interrupted admission gets one and is reused
+  ---
+  duration_ms: 0.188396
+  type: 'test'
+  ...
+# Subtest: a re-run that cannot reopen the experiment leaves no new run behind
+ok 177 - a re-run that cannot reopen the experiment leaves no new run behind
+  ---
+  duration_ms: 0.334465
+  type: 'test'
+  ...
+# Subtest: a second re-run click reuses the run that is already waiting
+ok 178 - a second re-run click reuses the run that is already waiting
+  ---
+  duration_ms: 0.166902
+  type: 'test'
+  ...
+# Subtest: re-run is rejected while the experiment is optimizing
+ok 179 - re-run is rejected while the experiment is optimizing
+  ---
+  duration_ms: 0.168895
+  type: 'test'
+  ...
+# Subtest: a re-run admission waits for another admission to let go of the lock
+ok 180 - a re-run admission waits for another admission to let go of the lock
+  ---
+  duration_ms: 2.954205
+  type: 'test'
+  ...
+# Subtest: a re-run admission is refused while an optimization holds the lock
+ok 181 - a re-run admission is refused while an optimization holds the lock
+  ---
+  duration_ms: 0.126796
+  type: 'test'
+  ...
+# Subtest: a re-run admission gives up when another admission does not finish
+ok 182 - a re-run admission gives up when another admission does not finish
+  ---
+  duration_ms: 119.472559
+  type: 'test'
+  ...
+# Subtest: an admission that failed lets go of the lock and checks readiness again
+ok 183 - an admission that failed lets go of the lock and checks readiness again
+  ---
+  duration_ms: 0.267264
+  type: 'test'
+  ...
+# Subtest: an admission that succeeded checks readiness again too
+ok 184 - an admission that succeeded checks readiness again too
+  ---
+  duration_ms: 0.177205
+  type: 'test'
+  ...
+# Subtest: an optimized experiment whose runs are all completed is optimized again
+ok 185 - an optimized experiment whose runs are all completed is optimized again
+  ---
+  duration_ms: 0.2325
+  type: 'test'
+  ...
+# Subtest: a first-time experiment is not optimized automatically
+ok 186 - a first-time experiment is not optimized automatically
+  ---
+  duration_ms: 0.10072
+  type: 'test'
+  ...
+# Subtest: an experiment with an unfinished run is left for that run to complete
+ok 187 - an experiment with an unfinished run is left for that run to complete
+  ---
+  duration_ms: 0.090807
+  type: 'test'
+  ...
+# Subtest: a busy experiment is left to the lock holder, which checks again when it lets go
+ok 188 - a busy experiment is left to the lock holder, which checks again when it lets go
+  ---
+  duration_ms: 0.191072
+  type: 'test'
+  ...
+# Subtest: computation classes, model metadata and index export are available
+ok 189 - computation classes, model metadata and index export are available
+  ---
+  duration_ms: 0.186067
+  type: 'test'
+  ...
+# Subtest: ComputationResolver delegates all operations to ComputationManager
+ok 190 - ComputationResolver delegates all operations to ComputationManager
+  ---
+  duration_ms: 0.470394
+  type: 'test'
+  ...
+# Subtest: ComputationManager handles optimization and run lifecycle helpers
+ok 191 - ComputationManager handles optimization and run lifecycle helpers
+  ---
+  duration_ms: 0.87712
+  type: 'test'
+  ...
+# Subtest: ComputationManager pauses, resumes and normalizes machine info
+ok 192 - ComputationManager pauses, resumes and normalizes machine info
+  ---
+  duration_ms: 0.49803
+  type: 'test'
+  ...
+# Subtest: ComputationManager private AWS/result helpers work as expected
+ok 193 - ComputationManager private AWS/result helpers work as expected
+  ---
+  duration_ms: 0.239152
+  type: 'test'
+  ...
+# Subtest: OptimizationRunner resolves backend config and looks up results
+ok 194 - OptimizationRunner resolves backend config and looks up results
+  ---
+  duration_ms: 0.396043
+  type: 'test'
+  ...
+# Subtest: OptimizationRunner.run covers success, failure, timeout and missing docker binary
+ok 195 - OptimizationRunner.run covers success, failure, timeout and missing docker binary
+  ---
+  duration_ms: 1017.271978
+  type: 'test'
+  ...
+Локальний backend-воркер готовий: polling=0ms, dockerImage="aws-jobs".
+# Subtest: LocalBackendComputationWorker covers start, stop and docker helper branches
+ok 196 - LocalBackendComputationWorker covers start, stop and docker helper branches
+  ---
+  duration_ms: 31.781419
+  type: 'test'
+  ...
+Локальний backend-воркер готовий: polling=0ms, dockerImage="aws-jobs".
+[local-backend-worker][6b349cc684722269904f01b1] Взято в обробку backend-обчислення з cloud черги.
+# Subtest: LocalBackendComputationWorker covers loop, watcher, recovery and workflow branches
+ok 197 - LocalBackendComputationWorker covers loop, watcher, recovery and workflow branches
+  ---
+  duration_ms: 13.852324
+  type: 'test'
+  ...
+# Subtest: LocalBackendComputationWorker covers lifecycle, signal and fallback branches
+ok 198 - LocalBackendComputationWorker covers lifecycle, signal and fallback branches
+  ---
+  duration_ms: 4026.951983
+  type: 'test'
+  ...
+# Subtest: CloudComputationWorker covers start and loop branches
+ok 199 - CloudComputationWorker covers start and loop branches
+  ---
+  duration_ms: 4.978499
+  type: 'test'
+  ...
+# Subtest: CloudComputationWorker covers configured defaults and lifecycle toggles
+ok 200 - CloudComputationWorker covers configured defaults and lifecycle toggles
+  ---
+  duration_ms: 0.533673
+  type: 'test'
+  ...
+# Subtest: CloudComputationWorker covers payload, fetch, reconcile and submit branches
+ok 201 - CloudComputationWorker covers payload, fetch, reconcile and submit branches
+  ---
+  duration_ms: 1.681556
+  type: 'test'
+  ...
+# Subtest: CloudComputationWorker builds payloads, reads results and submits runs
+ok 202 - CloudComputationWorker builds payloads, reads results and submits runs
+  ---
+  duration_ms: 0.780949
+  type: 'test'
+  ...
+# Subtest: CloudComputationWorker reconciles AWS results into manager calls
+ok 203 - CloudComputationWorker reconciles AWS results into manager calls
+  ---
+  duration_ms: 0.517661
+  type: 'test'
+  ...
+# Subtest: LocalBackendComputationWorker resolves backend urls, aws-jobs dir and workflow
+ok 204 - LocalBackendComputationWorker resolves backend urls, aws-jobs dir and workflow
+  ---
+  duration_ms: 0.99761
+  type: 'test'
+  ...
+# Subtest: LocalBackendComputationWorker marks unfinished local runs as failed
+ok 205 - LocalBackendComputationWorker marks unfinished local runs as failed
+  ---
+  duration_ms: 0.264047
+  type: 'test'
+  ...
+# Subtest: executor metadata roundtrips through GraphQL and storage; stale execution changes neither document
+ok 206 - executor metadata roundtrips through GraphQL and storage; stale execution changes neither document
+  ---
+  duration_ms: 246.572435
+  type: 'test'
+  ...
+# Subtest: cloud claim ignores submitting host and clears inherited characteristics; local claims retain theirs
+ok 207 - cloud claim ignores submitting host and clears inherited characteristics; local claims retain theirs
+  ---
+  duration_ms: 246.188992
+  type: 'test'
+  ...
+# Subtest: stopped executions and malformed execution ids cannot report metadata
+ok 208 - stopped executions and malformed execution ids cannot report metadata
+  ---
+  duration_ms: 136.211035
+  type: 'test'
+  ...
+# Subtest: snapshot execution fence takes priority over clock order, while concurrent queues survive
+ok 209 - snapshot execution fence takes priority over clock order, while concurrent queues survive
+  ---
+  duration_ms: 413.695115
+  type: 'test'
+  ...
+[local-backend-worker][test-run] Запускаю Docker image "aws-jobs" для обчислення.
+# Subtest: cloud dispatcher never supplies its own host to a claim
+ok 210 - cloud dispatcher never supplies its own host to a claim
+  ---
+  duration_ms: 2.128266
+  type: 'test'
+  ...
+# Subtest: metadata normalization preserves GPU zero and separates container limits
+ok 211 - metadata normalization preserves GPU zero and separates container limits
+  ---
+  duration_ms: 0.170076
+  type: 'test'
+  ...
+# Subtest: Mongo casting retains nullable executor fields and supports old records
+ok 212 - Mongo casting retains nullable executor fields and supports old records
+  ---
+  duration_ms: 0.408848
+  type: 'test'
+  ...
+# Subtest: backend Docker executor is told it serves cloud so it reports its own metadata
+ok 213 - backend Docker executor is told it serves cloud so it reports its own metadata
+  ---
+  duration_ms: 0.65385
+  type: 'test'
+  ...
+# Subtest: pipeline result retains selected parameters when cast for MongoDB storage
+ok 214 - pipeline result retains selected parameters when cast for MongoDB storage
+  ---
+  duration_ms: 0.423301
+  type: 'test'
+  ...
+# Subtest: Computation GraphQL executes optimization and run lifecycle mutations
+ok 215 - Computation GraphQL executes optimization and run lifecycle mutations
+  ---
+  duration_ms: 14.2796
+  type: 'test'
+  ...
+# Subtest: execution reports require an executionId in the GraphQL contract
+ok 216 - execution reports require an executionId in the GraphQL contract
+  ---
+  duration_ms: 14.184016
+  type: 'test'
+  ...
+# Subtest: optimizeExperimentRuns enforces the caller rules
+ok 217 - optimizeExperimentRuns enforces the caller rules
+  ---
+  duration_ms: 5.194546
+  type: 'test'
+  ...
+# Subtest: enqueueExperimentRuns enforces the caller rules
+ok 218 - enqueueExperimentRuns enforces the caller rules
+  ---
+  duration_ms: 5.834407
+  type: 'test'
+  ...
+# Subtest: queueExperimentRuns enforces the caller rules
+ok 219 - queueExperimentRuns enforces the caller rules
+  ---
+  duration_ms: 3.277611
+  type: 'test'
+  ...
+# Subtest: stopExperimentRun enforces the caller rules
+ok 220 - stopExperimentRun enforces the caller rules
+  ---
+  duration_ms: 2.438195
+  type: 'test'
+  ...
+# Subtest: pauseExperimentRuns enforces the caller rules
+ok 221 - pauseExperimentRuns enforces the caller rules
+  ---
+  duration_ms: 2.214124
+  type: 'test'
+  ...
+# Subtest: resumeExperimentRuns enforces the caller rules
+ok 222 - resumeExperimentRuns enforces the caller rules
+  ---
+  duration_ms: 2.569299
+  type: 'test'
+  ...
+# Subtest: claimExperimentRun enforces the caller rules
+ok 223 - claimExperimentRun enforces the caller rules
+  ---
+  duration_ms: 1.709777
+  type: 'test'
+  ...
+# Subtest: updatePipelineMachineInfo enforces the caller rules
+ok 224 - updatePipelineMachineInfo enforces the caller rules
+  ---
+  duration_ms: 1.982458
+  type: 'test'
+  ...
+# Subtest: completePipeline enforces the caller rules
+ok 225 - completePipeline enforces the caller rules
+  ---
+  duration_ms: 2.180393
+  type: 'test'
+  ...
+# Subtest: failExperimentRun enforces the caller rules
+ok 226 - failExperimentRun enforces the caller rules
+  ---
+  duration_ms: 2.203126
+  type: 'test'
+  ...
+# Subtest: updatePipelineProgress enforces the caller rules
+ok 227 - updatePipelineProgress enforces the caller rules
+  ---
+  duration_ms: 2.258584
+  type: 'test'
+  ...
+# Subtest: updatePipelineOptimization enforces the caller rules
+ok 228 - updatePipelineOptimization enforces the caller rules
+  ---
+  duration_ms: 2.115646
+  type: 'test'
+  ...
+# Subtest: updateExperimentProgress enforces the caller rules
+ok 229 - updateExperimentProgress enforces the caller rules
+  ---
+  duration_ms: 2.006801
+  type: 'test'
+  ...
+# Subtest: updateExperimentOptimizationResult enforces the caller rules
+ok 230 - updateExperimentOptimizationResult enforces the caller rules
+  ---
+  duration_ms: 2.21004
+  type: 'test'
+  ...
+# Subtest: pipeline enforces the caller rules
+ok 231 - pipeline enforces the caller rules
+  ---
+  duration_ms: 2.226147
+  type: 'test'
+  ...
+# Subtest: pipelines enforces the caller rules
+ok 232 - pipelines enforces the caller rules
+  ---
+  duration_ms: 2.011525
+  type: 'test'
+  ...
+# Subtest: changePipelineStatus enforces the caller rules
+ok 233 - changePipelineStatus enforces the caller rules
+  ---
+  duration_ms: 2.245357
+  type: 'test'
+  ...
+# Subtest: a pipeline of another user looks the same as a missing one
+ok 234 - a pipeline of another user looks the same as a missing one
+  ---
+  duration_ms: 1.725302
+  type: 'test'
+  ...
+# Subtest: an expired user token is rejected
+ok 235 - an expired user token is rejected
+  ---
+  duration_ms: 0.890965
+  type: 'test'
+  ...
+# Subtest: worker operations stay closed when no service token is configured
+ok 236 - worker operations stay closed when no service token is configured
+  ---
+  duration_ms: 1.321643
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: simultaneous optimizations start one runner
+ok 237 - simultaneous optimizations start one runner
+  ---
+  duration_ms: 324.551192
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: simultaneous completions of the last re-run start one automatic optimization
+ok 238 - simultaneous completions of the last re-run start one automatic optimization
+  ---
+  duration_ms: 312.324787
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: after the worker reported and before the container exits, no second optimization or re-run gets in
+ok 239 - after the worker reported and before the container exits, no second optimization or re-run gets in
+  ---
+  duration_ms: 311.12156
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a caller refused while the owner moves to optimization does not undo the owner
+ok 240 - a caller refused while the owner moves to optimization does not undo the owner
+  ---
+  duration_ms: 312.843919
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a re-run asked for during an optimization is refused and leaves nothing
+ok 241 - a re-run asked for during an optimization is refused and leaves nothing
+  ---
+  duration_ms: 309.051219
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+Automatic re-optimization failed MongoClientClosedError: Operation interrupted because client was closed
+    at ConnectionPool.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/cmap/connection_pool.js:315:26)
+    at Server.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/sdam/server.js:125:26)
+    at Topology.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/sdam/topology.js:244:20)
+    at MongoClient._close (/app/backend/node_modules/mongodb/lib/mongo_client.js:342:24)
+    at MongoClient.close (/app/backend/node_modules/mongodb/lib/mongo_client.js:325:35)
+    at NativeConnection.doClose (/app/backend/node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:205:21)
+    at NativeConnection._close (/app/backend/node_modules/mongoose/lib/connection.js:1281:18)
+    at NativeConnection.close (/app/backend/node_modules/mongoose/lib/connection.js:1243:15)
+    at /app/backend/node_modules/mongoose/lib/mongoose.js:503:60
+    at Array.map (<anonymous>) {
+  errorLabelSet: Set(0) {}
+}
+# Subtest: an optimization asked for during a re-run admission is refused; the re-run is queued
+ok 242 - an optimization asked for during a re-run admission is refused; the re-run is queued
+  ---
+  duration_ms: 219.997763
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a second click waits for the first admission and finds its queued run
+ok 243 - a second click waits for the first admission and finds its queued run
+  ---
+  duration_ms: 428.090311
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a re-run is queued only after the CSV file is confirmed, for every caller
+ok 244 - a re-run is queued only after the CSV file is confirmed, for every caller
+  ---
+  duration_ms: 395.040387
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: an interrupted re-run admission stays visible and recoverable
+ok 245 - an interrupted re-run admission stays visible and recoverable
+  ---
+  duration_ms: 220.986259
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+Automatic re-optimization failed MongoClientClosedError: Operation interrupted because client was closed
+    at ConnectionPool.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/cmap/connection_pool.js:315:26)
+    at Server.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/sdam/server.js:125:26)
+    at Topology.closeCheckedOutConnections (/app/backend/node_modules/mongodb/lib/sdam/topology.js:244:20)
+    at MongoClient._close (/app/backend/node_modules/mongodb/lib/mongo_client.js:342:24)
+    at MongoClient.close (/app/backend/node_modules/mongodb/lib/mongo_client.js:325:35)
+    at NativeConnection.doClose (/app/backend/node_modules/mongoose/lib/drivers/node-mongodb-native/connection.js:205:21)
+    at NativeConnection._close (/app/backend/node_modules/mongoose/lib/connection.js:1281:18)
+    at NativeConnection.close (/app/backend/node_modules/mongoose/lib/connection.js:1243:15)
+    at /app/backend/node_modules/mongoose/lib/mongoose.js:503:60
+    at Array.map (<anonymous>) {
+  errorLabelSet: Set(0) {}
+}
+# Subtest: a run without a workflow counts as unfinished for the optimization
+ok 246 - a run without a workflow counts as unfinished for the optimization
+  ---
+  duration_ms: 215.43894
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a manual optimization that found an unfinished run still leads to the automatic one
+ok 247 - a manual optimization that found an unfinished run still leads to the automatic one
+  ---
+  duration_ms: 340.75645
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a failed attempt keeps its optimization status and can be retried
+ok 248 - a failed attempt keeps its optimization status and can be retried
+  ---
+  duration_ms: 321.122453
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a lock left by a dead backend blocks until its lease expires
+ok 249 - a lock left by a dead backend blocks until its lease expires
+  ---
+  duration_ms: 319.047193
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a repeated click whose running run completes during the admission still gets the optimization
+ok 250 - a repeated click whose running run completes during the admission still gets the optimization
+  ---
+  duration_ms: 353.808158
+  type: 'test'
+  ...
+# Subtest: stop all skips a confirmed queued run that was stopped and queued again
+ok 251 - stop all skips a confirmed queued run that was stopped and queued again
+  ---
+  duration_ms: 214.217348
+  type: 'test'
+  ...
+# Subtest: stop all still stops a confirmed queued run that a worker took in the same admission
+ok 252 - stop all still stops a confirmed queued run that a worker took in the same admission
+  ---
+  duration_ms: 207.51921
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: Queue all idle reopens the experiment of a recovered re-run, so its completion re-optimizes
+ok 253 - Queue all idle reopens the experiment of a recovered re-run, so its completion re-optimizes
+  ---
+  duration_ms: 339.706733
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a single queue action reopens the experiment of a recovered re-run, so its completion re-optimizes
+ok 254 - a single queue action reopens the experiment of a recovered re-run, so its completion re-optimizes
+  ---
+  duration_ms: 331.132831
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: resume reopens the experiment of a recovered re-run, so its completion re-optimizes
+ok 255 - resume reopens the experiment of a recovered re-run, so its completion re-optimizes
+  ---
+  duration_ms: 331.661888
+  type: 'test'
+  ...
+(node:128) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+# Subtest: a recovered re-run whose CSV file is gone is not queued
+ok 256 - a recovered re-run whose CSV file is gone is not queued
+  ---
+  duration_ms: 207.37251
+  type: 'test'
+  ...
+# Subtest: ComputationManager.enqueueRuns respects local-only computation mode
+ok 257 - ComputationManager.enqueueRuns respects local-only computation mode
+  ---
+  duration_ms: 0.253159
+  type: 'test'
+  ...
+# Subtest: ComputationManager.enqueueRuns queues only idle pipelines
+ok 258 - ComputationManager.enqueueRuns queues only idle pipelines
+  ---
+  duration_ms: 0.333674
+  type: 'test'
+  ...
+# Subtest: ComputationManager.queueRunsByIds returns only the confirmed runs it really queued
+ok 259 - ComputationManager.queueRunsByIds returns only the confirmed runs it really queued
+  ---
+  duration_ms: 0.479104
+  type: 'test'
+  ...
+# Subtest: ComputationManager.enqueueRuns rejects graphs without classification in every path
+ok 260 - ComputationManager.enqueueRuns rejects graphs without classification in every path
+  ---
+  duration_ms: 0.181961
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun skips a run that another worker claimed first
+ok 261 - ComputationManager.claimNextRun skips a run that another worker claimed first
+  ---
+  duration_ms: 0.221568
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun takes the next queued run after losing a race
+ok 262 - ComputationManager.claimNextRun takes the next queued run after losing a race
+  ---
+  duration_ms: 0.305713
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun rethrows errors that are not lost races
+ok 263 - ComputationManager.claimNextRun rethrows errors that are not lost races
+  ---
+  duration_ms: 0.198059
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun requires a hostname for local runs
+ok 264 - ComputationManager.claimNextRun requires a hostname for local runs
+  ---
+  duration_ms: 0.25538
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun starts a new execution and writes the hostname with a local claim
+ok 265 - ComputationManager.claimNextRun starts a new execution and writes the hostname with a local claim
+  ---
+  duration_ms: 0.393227
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun skips a candidate that is no longer queued
+ok 266 - ComputationManager.claimNextRun skips a candidate that is no longer queued
+  ---
+  duration_ms: 0.215664
+  type: 'test'
+  ...
+# Subtest: ComputationManager.claimNextRun stops when the machine already runs a local run
+ok 267 - ComputationManager.claimNextRun stops when the machine already runs a local run
+  ---
+  duration_ms: 0.188245
+  type: 'test'
+  ...
+# Subtest: a run still in the admission and execution the user saw is the confirmed run
+ok 268 - a run still in the admission and execution the user saw is the confirmed run
+  ---
+  duration_ms: 0.052673
+  type: 'test'
+  ...
+# Subtest: a worker taking the queued admission the user saw is still the confirmed run
+ok 269 - a worker taking the queued admission the user saw is still the confirmed run
+  ---
+  duration_ms: 0.061242
+  type: 'test'
+  ...
+# Subtest: a run queued again since the confirmation is a different request, even in the same execution
+ok 270 - a run queued again since the confirmation is a different request, even in the same execution
+  ---
+  duration_ms: 0.052218
+  type: 'test'
+  ...
+# Subtest: a restarted execution is a different run
+ok 271 - a restarted execution is a different run
+  ---
+  duration_ms: 0.025871
+  type: 'test'
+  ...
+# Subtest: without an admission id (older clients) only the execution is compared
+ok 272 - without an admission id (older clients) only the execution is compared
+  ---
+  duration_ms: 0.026
+  type: 'test'
+  ...
+# Subtest: a run seen without an admission and queued again since is a different request
+ok 273 - a run seen without an admission and queued again since is a different request
+  ---
+  duration_ms: 0.024841
+  type: 'test'
+  ...
+# Subtest: reopening a completed experiment checks the file again after the status write
+ok 274 - reopening a completed experiment checks the file again after the status write
+  ---
+  duration_ms: 0.230127
+  type: 'test'
+  ...
+# Subtest: a file deleted between the check and the status write puts the experiment back to completed
+ok 275 - a file deleted between the check and the status write puts the experiment back to completed
+  ---
+  duration_ms: 0.384614
+  type: 'test'
+  ...
+# Subtest: experiment classes, helpers and model metadata are available
+ok 276 - experiment classes, helpers and model metadata are available
+  ---
+  duration_ms: 0.327683
+  type: 'test'
+  ...
+# Subtest: ExperimentManager handles list, getById and create flows
+ok 277 - ExperimentManager handles list, getById and create flows
+  ---
+  duration_ms: 0.451544
+  type: 'test'
+  ...
+# Subtest: ExperimentManager handles update, generateGraph and optimization updates
+ok 278 - ExperimentManager handles update, generateGraph and optimization updates
+  ---
+  duration_ms: 0.975693
+  type: 'test'
+  ...
+# Subtest: Experiments resolver delegates queries, field resolvers and mutations
+ok 279 - Experiments resolver delegates queries, field resolvers and mutations
+  ---
+  duration_ms: 0.548786
+  type: 'test'
+  ...
+# Subtest: buildGraphReportPdf renders html and returns a pdf buffer
+ok 280 - buildGraphReportPdf renders html and returns a pdf buffer
+  ---
+  duration_ms: 8.785322
+  type: 'test'
+  ...
+# Subtest: Experiments.experiment lets the compute service read any experiment without a user
+ok 281 - Experiments.experiment lets the compute service read any experiment without a user
+  ---
+  duration_ms: 0.256409
+  type: 'test'
+  ...
+# Subtest: Experiments GraphQL executes queries and field resolvers through the schema
+ok 282 - Experiments GraphQL executes queries and field resolvers through the schema
+  ---
+  duration_ms: 8.912926
+  type: 'test'
+  ...
+# Subtest: Experiments GraphQL executes mutations through the schema
+ok 283 - Experiments GraphQL executes mutations through the schema
+  ---
+  duration_ms: 8.749644
+  type: 'test'
+  ...
+# Subtest: the report needs a valid access token
+ok 284 - the report needs a valid access token
+  ---
+  duration_ms: 12.049735
+  type: 'test'
+  ...
+# Subtest: a token of a user that no longer exists is a 401
+ok 285 - a token of a user that no longer exists is a 401
+  ---
+  duration_ms: 2.427047
+  type: 'test'
+  ...
+# Subtest: a database failure while checking the token is a server error, not a 401
+ok 286 - a database failure while checking the token is a server error, not a 401
+  ---
+  duration_ms: 1.909764
+  type: 'test'
+  ...
+# Subtest: another user's experiment gets the same 404 as a missing one
+ok 287 - another user's experiment gets the same 404 as a missing one
+  ---
+  duration_ms: 3.069099
+  type: 'test'
+  ...
+# Subtest: the owner downloads the PDF
+ok 288 - the owner downloads the PDF
+  ---
+  duration_ms: 2.269014
+  type: 'test'
+  ...
+# Subtest: an invalid id is rejected and a failed report is a server error
+ok 289 - an invalid id is rejected and a failed report is a server error
+  ---
+  duration_ms: 3.305805
+  type: 'test'
+  ...
+# Subtest: assertExperimentOwner accepts the owner and rejects anyone else
+ok 290 - assertExperimentOwner accepts the owner and rejects anyone else
+  ---
+  duration_ms: 0.402348
+  type: 'test'
+  ...
+# Subtest: assertPipelineOwner checks the experiment of the pipeline
+ok 291 - assertPipelineOwner checks the experiment of the pipeline
+  ---
+  duration_ms: 0.215696
+  type: 'test'
+  ...
+# Subtest: the service principal passes without reading ownership data
+ok 292 - the service principal passes without reading ownership data
+  ---
+  duration_ms: 0.098141
+  type: 'test'
+  ...
+# Subtest: a user principal gets the ownership checks
+ok 293 - a user principal gets the ownership checks
+  ---
+  duration_ms: 0.170997
+  type: 'test'
+  ...
+# Subtest: GraphManager graph retrieval and creation helpers handle found and missing graphs
+ok 294 - GraphManager graph retrieval and creation helpers handle found and missing graphs
+  ---
+  duration_ms: 0.31309
+  type: 'test'
+  ...
+# Subtest: GraphManager update helpers persist graph nodes, computation mode and normalized settings
+ok 295 - GraphManager update helpers persist graph nodes, computation mode and normalized settings
+  ---
+  duration_ms: 0.720216
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph saves preprocessing → preprocessing → classification
+ok 296 - GraphManager.updateGraph saves preprocessing → preprocessing → classification
+  ---
+  duration_ms: 0.240148
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph rejects a child on an earlier stage than its parent
+ok 297 - GraphManager.updateGraph rejects a child on an earlier stage than its parent
+  ---
+  duration_ms: 0.270883
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph rejects a node that is its own parent
+ok 298 - GraphManager.updateGraph rejects a node that is its own parent
+  ---
+  duration_ms: 0.087849
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph rejects a cycle between nodes of the same stage
+ok 299 - GraphManager.updateGraph rejects a cycle between nodes of the same stage
+  ---
+  duration_ms: 0.213302
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph rejects a child of a classifier node
+ok 300 - GraphManager.updateGraph rejects a child of a classifier node
+  ---
+  duration_ms: 0.13673
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph rejects a leaf that is not a classification node
+ok 301 - GraphManager.updateGraph rejects a leaf that is not a classification node
+  ---
+  duration_ms: 0.191928
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph checks the leaves before the construction rules
+ok 302 - GraphManager.updateGraph checks the leaves before the construction rules
+  ---
+  duration_ms: 0.115767
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraph saves an empty graph (graph reset)
+ok 303 - GraphManager.updateGraph saves an empty graph (graph reset)
+  ---
+  duration_ms: 0.200128
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraphSettings normalizes metrics, queues and numeric limits
+ok 304 - GraphManager.updateGraphSettings normalizes metrics, queues and numeric limits
+  ---
+  duration_ms: 0.250017
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraphSettings rejects invalid metric totals
+ok 305 - GraphManager.updateGraphSettings rejects invalid metric totals
+  ---
+  duration_ms: 0.119299
+  type: 'test'
+  ...
+# Subtest: GraphManager.updateGraphSettings validates metrics, queues and limits
+ok 306 - GraphManager.updateGraphSettings validates metrics, queues and limits
+  ---
+  duration_ms: 0.470491
+  type: 'test'
+  ...
+# Subtest: GraphManager keeps window settings only when they are set and validates them
+ok 307 - GraphManager keeps window settings only when they are set and validates them
+  ---
+  duration_ms: 0.299635
+  type: 'test'
+  ...
+# Subtest: GraphManager.generateGraphFromSelections builds the selected graph structure
+ok 308 - GraphManager.generateGraphFromSelections builds the selected graph structure
+  ---
+  duration_ms: 0.928838
+  type: 'test'
+  ...
+# Subtest: GraphManager.generateGraphFromSelections requires a classification stage
+ok 309 - GraphManager.generateGraphFromSelections requires a classification stage
+  ---
+  duration_ms: 0.098781
+  type: 'test'
+  ...
+# Subtest: GraphManager.generateGraphFromSelections validates selected technologies
+ok 310 - GraphManager.generateGraphFromSelections validates selected technologies
+  ---
+  duration_ms: 0.498443
+  type: 'test'
+  ...
+# Subtest: GraphManager.normalizeGraphNodes infers stages, remaps ids and validates node integrity
+ok 311 - GraphManager.normalizeGraphNodes infers stages, remaps ids and validates node integrity
+  ---
+  duration_ms: 0.988239
+  type: 'test'
+  ...
+# Subtest: GraphManager.validateStageOrder checks ids, stages and parent ordering
+ok 312 - GraphManager.validateStageOrder checks ids, stages and parent ordering
+  ---
+  duration_ms: 0.21379
+  type: 'test'
+  ...
+# Subtest: GraphManager.ensureGraphNodeIntegrity preserves valid graphs and normalizes legacy nodes
+ok 313 - GraphManager.ensureGraphNodeIntegrity preserves valid graphs and normalizes legacy nodes
+  ---
+  duration_ms: 0.447795
+  type: 'test'
+  ...
+# Subtest: buildGraphPaths returns every root-to-leaf path and keeps orphan roots
+ok 314 - buildGraphPaths returns every root-to-leaf path and keeps orphan roots
+  ---
+  duration_ms: 0.106331
+  type: 'test'
+  ...
+# Subtest: buildGraphPaths avoids infinite recursion on cyclic branches
+ok 315 - buildGraphPaths avoids infinite recursion on cyclic branches
+  ---
+  duration_ms: 0.076919
+  type: 'test'
+  ...
+# Subtest: PDF shows EC2 and container resources separately from the logical host resources
+ok 316 - PDF shows EC2 and container resources separately from the logical host resources
+  ---
+  duration_ms: 0.399542
+  type: 'test'
+  ...
+# Subtest: PDF retains the GPU count without a model and escapes the EC2 type
+ok 317 - PDF retains the GPU count without a model and escapes the EC2 type
+  ---
+  duration_ms: 0.177065
+  type: 'test'
+  ...
+# Subtest: PDF keeps legacy machine records compatible and absent GPU metadata unknown
+ok 318 - PDF keeps legacy machine records compatible and absent GPU metadata unknown
+  ---
+  duration_ms: 0.177291
+  type: 'test'
+  ...
+# Subtest: an unreferenced file is deleted from storage and the database
+ok 319 - an unreferenced file is deleted from storage and the database
+  ---
+  duration_ms: 4.00419
+  type: 'test'
+  ...
+# Subtest: file usage lists the owner experiments with statuses and only counts other users
+ok 320 - file usage lists the owner experiments with statuses and only counts other users
+  ---
+  duration_ms: 0.866784
+  type: 'test'
+  ...
+# Subtest: deleting a referenced file requires confirming the affected experiments
+ok 321 - deleting a referenced file requires confirming the affected experiments
+  ---
+  duration_ms: 0.532904
+  type: 'test'
+  ...
+# Subtest: a confirmed delete detaches the file from every experiment and deletes it
+ok 322 - a confirmed delete detaches the file from every experiment and deletes it
+  ---
+  duration_ms: 2.36575
+  type: 'test'
+  ...
+# Subtest: deletion is blocked while an experiment is computing, even when confirmed
+ok 323 - deletion is blocked while an experiment is computing, even when confirmed
+  ---
+  duration_ms: 0.432606
+  type: 'test'
+  ...
+# Subtest: deletion is blocked while an experiment is optimization, even when confirmed
+ok 324 - deletion is blocked while an experiment is optimization, even when confirmed
+  ---
+  duration_ms: 0.34727
+  type: 'test'
+  ...
+# Subtest: a confirmation that misses a newly attached experiment is rejected
+ok 325 - a confirmation that misses a newly attached experiment is rejected
+  ---
+  duration_ms: 0.46124
+  type: 'test'
+  ...
+# Subtest: an experiment whose file is already deleted can still be renamed when the file is unchanged
+ok 326 - an experiment whose file is already deleted can still be renamed when the file is unchanged
+  ---
+  duration_ms: 0.608284
+  type: 'test'
+  ...
+# Subtest: an experiment whose file is marked for deletion can still be renamed when the file is unchanged
+ok 327 - an experiment whose file is marked for deletion can still be renamed when the file is unchanged
+  ---
+  duration_ms: 0.369404
+  type: 'test'
+  ...
+# Subtest: changing an experiment to another file still validates the new file
+ok 328 - changing an experiment to another file still validates the new file
+  ---
+  duration_ms: 0.654743
+  type: 'test'
+  ...
+# Subtest: only the owner can delete a file
+ok 329 - only the owner can delete a file
+  ---
+  duration_ms: 0.449777
+  type: 'test'
+  ...
+# Subtest: a storage failure after the confirmed detach keeps the file blocked until a retry
+ok 330 - a storage failure after the confirmed detach keeps the file blocked until a retry
+  ---
+  duration_ms: 0.658573
+  type: 'test'
+  ...
+# Subtest: a database failure after the storage delete keeps the file blocked until a retry
+ok 331 - a database failure after the storage delete keeps the file blocked until a retry
+  ---
+  duration_ms: 0.564017
+  type: 'test'
+  ...
+# Subtest: a retry that fails after an earlier storage delete keeps the file unusable
+ok 332 - a retry that fails after an earlier storage delete keeps the file unusable
+  ---
+  duration_ms: 0.686459
+  type: 'test'
+  ...
+# Subtest: an overlapping delete is refused and cannot release the active deletion
+ok 333 - an overlapping delete is refused and cannot release the active deletion
+  ---
+  duration_ms: 0.682884
+  type: 'test'
+  ...
+# Subtest: a failed attachment rollback never overwrites a later successful edit
+ok 334 - a failed attachment rollback never overwrites a later successful edit
+  ---
+  duration_ms: 0.791772
+  type: 'test'
+  ...
+# Subtest: a failed attachment rollback never restores a deleted previous file (still available)
+ok 335 - a failed attachment rollback never restores a deleted previous file (still available)
+  ---
+  duration_ms: 0.532156
+  type: 'test'
+  ...
+# Subtest: a failed attachment rollback never restores a deleted previous file (deleted meanwhile)
+ok 336 - a failed attachment rollback never restores a deleted previous file (deleted meanwhile)
+  ---
+  duration_ms: 0.454892
+  type: 'test'
+  ...
+# Subtest: a failed attachment rollback never restores a deleted previous file (being deleted)
+ok 337 - a failed attachment rollback never restores a deleted previous file (being deleted)
+  ---
+  duration_ms: 0.402489
+  type: 'test'
+  ...
+# Subtest: a deletion that lost its expired lease stops before committing
+ok 338 - a deletion that lost its expired lease stops before committing
+  ---
+  duration_ms: 0.887205
+  type: 'test'
+  ...
+# Subtest: deleting a file while an experiment attaches it never leaves a dangling reference (delete first)
+ok 339 - deleting a file while an experiment attaches it never leaves a dangling reference (delete first)
+  ---
+  duration_ms: 0.616192
+  type: 'test'
+  ...
+# Subtest: deleting a file while an experiment attaches it never leaves a dangling reference (attach first)
+ok 340 - deleting a file while an experiment attaches it never leaves a dangling reference (attach first)
+  ---
+  duration_ms: 0.467274
+  type: 'test'
+  ...
+# Subtest: an experiment written after the deletion checked for references is rolled back
+ok 341 - an experiment written after the deletion checked for references is rolled back
+  ---
+  duration_ms: 0.467675
+  type: 'test'
+  ...
+# Subtest: deleting a file while its experiment starts computing never computes without the file (delete first)
+ok 342 - deleting a file while its experiment starts computing never computes without the file (delete first)
+  ---
+  duration_ms: 0.699156
+  type: 'test'
+  ...
+# Subtest: deleting a file while its experiment starts computing never computes without the file (compute first)
+ok 343 - deleting a file while its experiment starts computing never computes without the file (compute first)
+  ---
+  duration_ms: 0.403724
+  type: 'test'
+  ...
+# Subtest: computing that starts after the deletion read statuses is reverted before any run
+ok 344 - computing that starts after the deletion read statuses is reverted before any run
+  ---
+  duration_ms: 0.696415
+  type: 'test'
+  ...
+# Subtest: uploaded file classes and model metadata are available
+ok 345 - uploaded file classes and model metadata are available
+  ---
+  duration_ms: 0.129353
+  type: 'test'
+  ...
+# Subtest: FileStore.listByUser validates id and queries uploaded files
+ok 346 - FileStore.listByUser validates id and queries uploaded files
+  ---
+  duration_ms: 0.432379
+  type: 'test'
+  ...
+# Subtest: FileStore.create validates and normalizes uploaded file data
+ok 347 - FileStore.create validates and normalizes uploaded file data
+  ---
+  duration_ms: 0.767797
+  type: 'test'
+  ...
+# Subtest: FileStore.remove deletes storage object and db record
+ok 348 - FileStore.remove deletes storage object and db record
+  ---
+  duration_ms: 0.293167
+  type: 'test'
+  ...
+# Subtest: Files resolver delegates auth and file store operations
+ok 349 - Files resolver delegates auth and file store operations
+  ---
+  duration_ms: 0.326904
+  type: 'test'
+  ...
+# Subtest: Files GraphQL executes uploadedFiles and deleteUploadedFile via the schema
+ok 350 - Files GraphQL executes uploadedFiles and deleteUploadedFile via the schema
+  ---
+  duration_ms: 5.896597
+  type: 'test'
+  ...
+# Subtest: Files GraphQL exposes file usage and a confirmed delete via the schema
+ok 351 - Files GraphQL exposes file usage and a confirmed delete via the schema
+  ---
+  duration_ms: 5.67113
+  type: 'test'
+  ...
+# Subtest: Files GraphQL createUploadedFile requires a signed-in user
+ok 352 - Files GraphQL createUploadedFile requires a signed-in user
+  ---
+  duration_ms: 4.621226
+  type: 'test'
+  ...
+# Subtest: Files GraphQL createUploadedFile rejects a key that was not issued to the caller
+ok 353 - Files GraphQL createUploadedFile rejects a key that was not issued to the caller
+  ---
+  duration_ms: 23.434743
+  type: 'test'
+  ...
+# Subtest: Files GraphQL createUploadedFile registers an issued key once, for its owner
+ok 354 - Files GraphQL createUploadedFile registers an issued key once, for its owner
+  ---
+  duration_ms: 11.922277
+  type: 'test'
+  ...
+# Subtest: Storage GraphQL executes upload and download URL queries via the schema
+ok 355 - Storage GraphQL executes upload and download URL queries via the schema
+  ---
+  duration_ms: 7.450983
+  type: 'test'
+  ...
+# Subtest: Storage GraphQL signedUploadUrl requires a signed-in user and keys uploads by user
+ok 356 - Storage GraphQL signedUploadUrl requires a signed-in user and keys uploads by user
+  ---
+  duration_ms: 16.34552
+  type: 'test'
+  ...
+# Subtest: storage classes keep assigned values
+ok 357 - storage classes keep assigned values
+  ---
+  duration_ms: 0.066324
+  type: 'test'
+  ...
+# Subtest: StorageClient validates configuration and builds signed upload/download URLs
+ok 358 - StorageClient validates configuration and builds signed upload/download URLs
+  ---
+  duration_ms: 2.895025
+  type: 'test'
+  ...
+# Subtest: StorageClient.deleteObject forwards command to the S3 client
+ok 359 - StorageClient.deleteObject forwards command to the S3 client
+  ---
+  duration_ms: 0.36637
+  type: 'test'
+  ...
+# Subtest: Storage resolver delegates upload and download operations
+ok 360 - Storage resolver delegates upload and download operations
+  ---
+  duration_ms: 0.472485
+  type: 'test'
+  ...
+# Subtest: Storage.signedDownloadUrl serves the compute service without a user filter
+ok 361 - Storage.signedDownloadUrl serves the compute service without a user filter
+  ---
+  duration_ms: 0.522666
+  type: 'test'
+  ...
+# Subtest: upload keys are issued under the user and recognised only for that user
+ok 362 - upload keys are issued under the user and recognised only for that user
+  ---
+  duration_ms: 0.22328
+  type: 'test'
+  ...
+# Subtest: a key the caller built or changed under its own prefix was not issued
+ok 363 - a key the caller built or changed under its own prefix was not issued
+  ---
+  duration_ms: 0.263527
+  type: 'test'
+  ...
+# Subtest: Technologies GraphQL executes the technologies query through the schema
+ok 364 - Technologies GraphQL executes the technologies query through the schema
+  ---
+  duration_ms: 4.221391
+  type: 'test'
+  ...
+# Subtest: technology classes and model metadata are available
+ok 365 - technology classes and model metadata are available
+  ---
+  duration_ms: 0.103927
+  type: 'test'
+  ...
+# Subtest: TechnologyManager methods forward queries to the model
+ok 366 - TechnologyManager methods forward queries to the model
+  ---
+  duration_ms: 0.275465
+  type: 'test'
+  ...
+# Subtest: Technologies resolver delegates to manager.list
+ok 367 - Technologies resolver delegates to manager.list
+  ---
+  duration_ms: 0.098596
+  type: 'test'
+  ...
+# Subtest: account management denies researchers and exposes legacy account defaults
+ok 368 - account management denies researchers and exposes legacy account defaults
+  ---
+  duration_ms: 12.105323
+  type: 'test'
+  ...
+# Subtest: anonymous account management is unauthenticated
+ok 369 - anonymous account management is unauthenticated
+  ---
+  duration_ms: 11.230478
+  type: 'test'
+  ...
+# Subtest: researchers, blocked administrators and service tokens cannot mutate accounts
+ok 370 - researchers, blocked administrators and service tokens cannot mutate accounts
+  ---
+  duration_ms: 15.7398
+  type: 'test'
+  ...
+# Subtest: administrators list accounts, change their state and role, but cannot lock themselves out
+ok 371 - administrators list accounts, change their state and role, but cannot lock themselves out
+  ---
+  duration_ms: 16.234382
+  type: 'test'
+  ...
+# Subtest: buildAppSchema registers the application queries and mutations
+ok 372 - buildAppSchema registers the application queries and mutations
+  ---
+  duration_ms: 10.55391
+  type: 'test'
+  ...
+# Subtest: stubbing a property twice in one test restores the original, not the first stub
+    # Subtest: two stubs of an inherited static
+    ok 1 - two stubs of an inherited static
+      ---
+      duration_ms: 0.150727
+      type: 'test'
+      ...
+    1..1
+ok 373 - stubbing a property twice in one test restores the original, not the first stub
+  ---
+  duration_ms: 0.477208
+  type: 'test'
+  ...
+# Subtest: a stub is restored after its test, and stubbing it again later works
+    # Subtest: first test
+    ok 1 - first test
+      ---
+      duration_ms: 0.05316
+      type: 'test'
+      ...
+    # Subtest: second test
+    ok 2 - second test
+      ---
+      duration_ms: 0.055511
+      type: 'test'
+      ...
+    1..2
+ok 374 - a stub is restored after its test, and stubbing it again later works
+  ---
+  duration_ms: 0.224591
+  type: 'test'
+  ...
+# Subtest: utils convert string ids to ObjectId instances
+ok 375 - utils convert string ids to ObjectId instances
+  ---
+  duration_ms: 0.109007
+  type: 'test'
+  ...
+# Subtest: utils.sleep resolves asynchronously
+ok 376 - utils.sleep resolves asynchronously
+  ---
+  duration_ms: 2.413202
+  type: 'test'
+  ...
+1..376
+# tests 379
+# suites 0
+# pass 379
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35529.111282
+# start of coverage report
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                                           | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# dist                                           |        |          |         | 
+#  app.js                                        | 100.00 |    75.00 |  100.00 | 
+#  config                                        |        |          |         | 
+#   classes                                      |        |          |         | 
+#    ConfigError.js                              | 100.00 |    80.00 |  100.00 | 
+#   config.js                                    |  97.40 |    53.85 |  100.00 | 9 14
+#   constants                                    |        |          |         | 
+#    validation.js                               | 100.00 |   100.00 |  100.00 | 
+#   validateConfig.js                            |  98.40 |    96.36 |  100.00 | 21-22
+#  core                                          |        |          |         | 
+#   pipeline                                     |        |          |         | 
+#    classes                                     |        |          |         | 
+#     ChangePipelineStatusInput.js               |  97.62 |    76.92 |  100.00 | 5
+#     Pipeline.js                                |  99.31 |    90.32 |  100.00 | 5
+#     PipelineHistoryItem.js                     |  97.50 |    72.73 |  100.00 | 5
+#     PipelineMachineInfo.js                     |  99.60 |    89.66 |  100.00 | 5
+#     UpdatePipelineOptimizationInput.js         |  96.55 |    75.00 |  100.00 | 5
+#     UpdatePipelineProgressInput.js             |  97.92 |    76.92 |  100.00 | 5
+#    enums                                       |        |          |         | 
+#     index.js                                   |  88.24 |    50.00 |   75.00 | 10-11
+#     PipelineStatus.js                          | 100.00 |   100.00 |  100.00 | 
+#    executionFilter.js                          | 100.00 |   100.00 |  100.00 | 
+#    graphql                                     |        |          |         | 
+#     pipeline.js                                |  99.56 |    96.61 |  100.00 | 5
+#    index.js                                    |  91.67 |    58.33 |   83.33 | 10-11
+#    models                                      |        |          |         | 
+#     PipelineModel.js                           | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     PipelineBaseService.js                     | 100.00 |   100.00 |  100.00 | 
+#     PipelineManager.js                         | 100.00 |    91.18 |  100.00 | 
+#   user                                         |        |          |         | 
+#    classes                                     |        |          |         | 
+#     User.js                                    |  98.51 |    78.57 |  100.00 | 5
+#    enums                                       |        |          |         | 
+#     UserRole.js                                | 100.00 |   100.00 |  100.00 | 
+#    index.js                                    |  88.89 |    55.56 |   75.00 | 10-11
+#    models                                      |        |          |         | 
+#     UserModel.js                               | 100.00 |   100.00 |  100.00 | 
+#   workflow                                     |        |          |         | 
+#    classes                                     |        |          |         | 
+#     Workflow.js                                |  99.05 |    80.00 |   53.33 | 5
+#     WorkflowHistoryItem.js                     |  97.83 |    72.73 |   50.00 | 5
+#    enums                                       |        |          |         | 
+#     index.js                                   | 100.00 |   100.00 |  100.00 | 
+#    errors.js                                   | 100.00 |   100.00 |  100.00 | 
+#    model                                       |        |          |         | 
+#     WorkflowModel.js                           | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     WorkflowManager.js                         | 100.00 |    93.75 |  100.00 | 
+#  graphql                                       |        |          |         | 
+#   classes                                      |        |          |         | 
+#    ServerInfo.js                               |  94.12 |    63.64 |   75.00 | 5 16
+#   Health.js                                    |  96.67 |    81.82 |  100.00 | 5
+#   ServerInfo.js                                |  97.22 |    84.62 |  100.00 | 5
+#  migrations                                    |        |          |         | 
+#   classes                                      |        |          |         | 
+#    AppliedMigration.js                         |  96.15 |    50.00 |   80.00 | 5
+#   constants                                    |        |          |         | 
+#    migrationLock.js                            | 100.00 |   100.00 |  100.00 | 
+#   index.js                                     |  96.91 |    88.00 |  100.00 | 54-56
+#   models                                       |        |          |         | 
+#    AppliedMigrationModel.js                    | 100.00 |   100.00 |  100.00 | 
+#   pipelineHistoryMissingStatusMigration.js     | 100.00 |    66.67 |  100.00 | 
+#   pipelineLegacyStatusesToIdleMigration.js     | 100.00 |    33.33 |  100.00 | 
+#   workflowSingleSourceMigration.js             |  97.85 |    75.41 |  100.00 | 64-65 77-79
+#  modules                                       |        |          |         | 
+#   auth                                         |        |          |         | 
+#    classes                                     |        |          |         | 
+#     AccountBlockedError.js                     | 100.00 |   100.00 |  100.00 | 
+#     AuthenticationError.js                     | 100.00 |   100.00 |  100.00 | 
+#     AuthPayload.js                             |  97.67 |    72.73 |  100.00 | 5
+#     ForbiddenError.js                          | 100.00 |   100.00 |  100.00 | 
+#     InvalidCredentialsError.js                 | 100.00 |   100.00 |  100.00 | 
+#     LoginInput.js                              |  96.55 |    70.00 |  100.00 | 5
+#     RefreshToken.js                            |  82.81 |    63.64 |   75.00 | 5 20-29
+#     RegisterInput.js                           |  97.06 |    70.00 |  100.00 | 5
+#     Session.js                                 |  91.49 |    63.64 |   75.00 | 5 23-25
+#    constants                                   |        |          |         | 
+#     errorCodes.js                              | 100.00 |   100.00 |  100.00 | 
+#     token.js                                   | 100.00 |   100.00 |  100.00 | 
+#    graphql                                     |        |          |         | 
+#     Auth.js                                    |  98.96 |    90.91 |  100.00 | 5
+#     reportAuthenticationErrors.js              | 100.00 |   100.00 |  100.00 | 
+#    models                                      |        |          |         | 
+#     RefreshTokenModel.js                       | 100.00 |   100.00 |  100.00 | 
+#     SessionModel.js                            | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     AuthFlow.js                                | 100.00 |    95.74 |  100.00 | 
+#     SessionStore.js                            | 100.00 |   100.00 |  100.00 | 
+#   computations                                 |        |          |         | 
+#    classes                                     |        |          |         | 
+#     CompleteExperimentRunInput.js              |  98.04 |    78.57 |  100.00 | 5
+#     ComputationQueue.js                        | 100.00 |   100.00 |  100.00 | 
+#     ComputationResult.js                       |  97.73 |    75.00 |   55.56 | 5
+#     ComputationResultPayload.js                |  99.67 |    94.64 |  100.00 | 5
+#     ConfirmedRunInput.js                       |  98.04 |    78.57 |  100.00 | 5
+#     EnqueueExperimentRunsInput.js              |  98.11 |    76.92 |  100.00 | 5
+#     FailExperimentRunInput.js                  |  97.50 |    75.00 |  100.00 | 5
+#     OptimizationResult.js                      |  97.06 |    75.00 |  100.00 | 5
+#     StopExperimentRunInput.js                  |  95.83 |    72.73 |  100.00 | 5
+#     UpdatePipelineMachineInfoInput.js          |  97.30 |    76.92 |  100.00 | 5
+#    constants                                   |        |          |         | 
+#     index.js                                   | 100.00 |   100.00 |  100.00 | 
+#    graphql                                     |        |          |         | 
+#     computation.js                             |  99.52 |    96.61 |  100.00 | 5
+#    index.js                                    |  88.24 |    50.00 |   75.00 | 10-11
+#    models                                      |        |          |         | 
+#     ComputationResultModel.js                  | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     CloudComputationWorker.js                  |  96.92 |    84.87 |   95.45 | 121 162-169
+#     ComputationManager.js                      |  99.67 |    92.83 |   98.25 | 405-406 703
+#     ExperimentLock.js                          | 100.00 |   100.00 |  100.00 | 
+#     LocalBackendComputationWorker.js           |  83.83 |    82.80 |   90.00 | 80-82 219-221 252-275 277-307 367-370
+#     OptimizationRunner.js                      |  97.98 |    87.50 |  100.00 | 74-75
+#    utils                                       |        |          |         | 
+#     confirmedExecutions.js                     | 100.00 |   100.00 |  100.00 | 
+#     isLostTransitionRace.js                    | 100.00 |   100.00 |  100.00 | 
+#   experiments                                  |        |          |         | 
+#    classes                                     |        |          |         | 
+#     ChangeExperimentStatusInput.js             |  97.06 |    75.00 |  100.00 | 5
+#     ClassificationStage.js                     | 100.00 |   100.00 |  100.00 | 
+#     ClassificationTechnology.js                | 100.00 |    75.00 |  100.00 | 
+#     ComputationMode.js                         | 100.00 |   100.00 |  100.00 | 
+#     CreateExperimentInput.js                   |  97.30 |    72.73 |  100.00 | 5
+#     Experiment.js                              |  98.78 |    85.00 |  100.00 | 5
+#     ExperimentOperationLock.js                 |  92.11 |    44.44 |   75.00 | 5 22-23
+#     ExperimentOptimization.js                  |  98.39 |    82.35 |  100.00 | 5
+#     ExperimentStatus.js                        | 100.00 |   100.00 |  100.00 | 
+#     GenerateExperimentGraphInput.js            |  96.88 |    75.00 |  100.00 | 5
+#     GraphEdge.js                               |  97.14 |    70.00 |   75.00 | 5
+#     GraphMetricWeights.js                      |  97.96 |    78.57 |  100.00 | 5
+#     GraphNode.js                               |  98.63 |    83.33 |  100.00 | 5
+#     GraphNodeInput.js                          |  98.44 |    78.57 |  100.00 | 5
+#     GraphNodeSetting.js                        |  97.14 |    70.00 |  100.00 | 5
+#     GraphStageSelectionInput.js                |  96.88 |    75.00 |  100.00 | 5
+#     GraphStructure.js                          |  98.36 |    84.21 |  100.00 | 5
+#     GraphStructureSettings.js                  |  98.86 |    88.46 |  100.00 | 5
+#     OptimizationHistoryItem.js                 |  97.62 |    76.92 |   85.71 | 5
+#     OptimizationStatus.js                      | 100.00 |   100.00 |  100.00 | 
+#     UpdateExperimentInput.js                   |  98.41 |    80.00 |  100.00 | 5
+#     UpdateExperimentOptimizationResultInput.js |  97.06 |    76.92 |  100.00 | 5
+#     UpdateExperimentProgressInput.js           |  97.50 |    76.92 |  100.00 | 5
+#    enums                                       |        |          |         | 
+#     ExperimentOperation.js                     | 100.00 |   100.00 |  100.00 | 
+#     index.js                                   |  88.24 |    50.00 |   75.00 | 10-11
+#    graphql                                     |        |          |         | 
+#     Experiments.js                             |  98.87 |    84.21 |   97.37 | 5 71-72
+#    models                                      |        |          |         | 
+#     ExperimentModel.js                         | 100.00 |   100.00 |  100.00 | 
+#     GraphStructureModel.js                     | 100.00 |   100.00 |  100.00 | 
+#    rest                                        |        |          |         | 
+#     experimentReport.js                        |  94.55 |    87.50 |  100.00 | 33-35
+#    services                                    |        |          |         | 
+#     ExperimentAccess.js                        | 100.00 |   100.00 |  100.00 | 
+#     ExperimentManager.js                       |  91.50 |    76.47 |  100.00 | 19-20 43-44 48-49 92-102 121-122 139-140 154-155 208-209 217-218 297-298
+#     ExperimentReportService.js                 |  60.75 |    61.90 |   60.00 | 37-39 53-67 73-78 82-89 93-102
+#     GraphManager.js                            |  99.59 |    92.70 |  100.00 | 120-121
+#    utils                                       |        |          |         | 
+#     buildGraphPaths.js                         | 100.00 |    96.30 |  100.00 | 
+#     buildGraphReportPdf.js                     |  95.29 |    77.55 |   91.03 | 35-36 45-46 69-72 87 131-133 152-154 174-178 185-188 360-366 430-433 440-441
+#   files                                        |        |          |         | 
+#    classes                                     |        |          |         | 
+#     CreateUploadedFileInput.js                 |  97.56 |    72.73 |  100.00 | 5
+#     UploadedFile.js                            |  98.75 |    78.57 |  100.00 | 5
+#     UploadedFileUsage.js                       |  91.78 |    66.67 |   75.00 | 5 18-20 48-49
+#    graphql                                     |        |          |         | 
+#     Files.js                                   |  98.91 |    89.29 |  100.00 | 5
+#    models                                      |        |          |         | 
+#     UploadedFileModel.js                       | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     FileStore.js                               |  95.11 |    85.92 |   95.45 | 99-100 145-146 177-181
+#   storage                                      |        |          |         | 
+#    classes                                     |        |          |         | 
+#     SignedUploadRequest.js                     |  96.88 |    70.00 |  100.00 | 5
+#     SignedUploadUrl.js                         |  97.22 |    72.73 |  100.00 | 5
+#    graphql                                     |        |          |         | 
+#     Storage.js                                 |  93.15 |    83.33 |  100.00 | 5 34-35 45-46
+#    services                                    |        |          |         | 
+#     StorageClient.js                           |  92.00 |    80.00 |  100.00 | 33-34 40-41 54-55
+#    utils                                       |        |          |         | 
+#     uploadKeys.js                              | 100.00 |   100.00 |  100.00 | 
+#   technologies                                 |        |          |         | 
+#    classes                                     |        |          |         | 
+#     Technology.js                              |  98.15 |    80.00 |  100.00 | 5
+#     TechnologySetting.js                       |  98.73 |    78.57 |  100.00 | 5
+#    graphql                                     |        |          |         | 
+#     Technologies.js                            |  96.97 |    83.33 |  100.00 | 5
+#    models                                      |        |          |         | 
+#     TechnologyModel.js                         | 100.00 |   100.00 |  100.00 | 
+#    services                                    |        |          |         | 
+#     TechnologyManager.js                       | 100.00 |   100.00 |  100.00 | 
+#   users                                        |        |          |         | 
+#    graphql                                     |        |          |         | 
+#     Users.js                                   |  98.61 |    92.59 |  100.00 | 5
+#    services                                    |        |          |         | 
+#     UserManagement.js                          | 100.00 |    89.47 |  100.00 | 
+#  schema.js                                     | 100.00 |    66.67 |  100.00 | 
+#  utils                                         |        |          |         | 
+#   cors.js                                      | 100.00 |    75.00 |  100.00 | 
+#   index.js                                     | 100.00 |   100.00 |  100.00 | 
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                                      |  96.86 |    85.10 |   95.76 | 
+# ------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report
+# full backend coverage: 92.54% (133/141 files in scope)
+

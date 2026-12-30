@@ -1,0 +1,52 @@
+lines   cov%   module   (path)
+  171    97%   aws_jobs.optimization_handler.configuration_selection   (/app/aws-jobs/src/aws_jobs/optimization_handler/configuration_selection.py)
+   19    78%   aws_jobs.optimization_handler.graphql.graphqlRequest   (/app/aws-jobs/src/aws_jobs/optimization_handler/graphql/graphqlRequest.py)
+   18   100%   aws_jobs.optimization_handler.graphql.updateExperimentOptimizationResult   (/app/aws-jobs/src/aws_jobs/optimization_handler/graphql/updateExperimentOptimizationResult.py)
+   20   100%   aws_jobs.optimization_handler.graphql.updateExperimentProgress   (/app/aws-jobs/src/aws_jobs/optimization_handler/graphql/updateExperimentProgress.py)
+   16   100%   aws_jobs.optimization_handler.graphql.updatePipelineOptimizationResult   (/app/aws-jobs/src/aws_jobs/optimization_handler/graphql/updatePipelineOptimizationResult.py)
+  337    89%   aws_jobs.optimization_handler.optimization_handler   (/app/aws-jobs/src/aws_jobs/optimization_handler/optimization_handler.py)
+  204    51%   module_loader   (/app/aws-jobs/tests/module_loader.py)
+   96    98%   test_optimization_graphql_helpers   (/app/aws-jobs/tests/test_optimization_graphql_helpers.py)
+  328    99%   test_optimization_handler   (/app/aws-jobs/tests/test_optimization_handler.py)
+  296    98%   test_optimization_selection   (/app/aws-jobs/tests/test_optimization_selection.py)
+
+test_graphql_request_raises_first_graphql_error_message (test_optimization_graphql_helpers.OptimizationGraphqlRequestTests.test_graphql_request_raises_first_graphql_error_message) ... ok
+test_graphql_request_raises_on_invalid_response_shapes (test_optimization_graphql_helpers.OptimizationGraphqlRequestTests.test_graphql_request_raises_on_invalid_response_shapes) ... ok
+test_optimization_wrappers_forward_expected_payloads (test_optimization_graphql_helpers.OptimizationGraphqlWrapperTests.test_optimization_wrappers_forward_expected_payloads) ... ok
+test_flatten_numeric_collects_nested_numeric_values (test_optimization_handler.OptimizationHandlerTests.test_flatten_numeric_collects_nested_numeric_values) ... ok
+test_load_payload_normalizes_required_fields (test_optimization_handler.OptimizationHandlerTests.test_load_payload_normalizes_required_fields) ... ok
+test_load_payload_rejects_missing_required_params (test_optimization_handler.OptimizationHandlerTests.test_load_payload_rejects_missing_required_params) ... ok
+test_main_emits_failed_status_and_exits (test_optimization_handler.OptimizationHandlerTests.test_main_emits_failed_status_and_exits) ... ok
+test_min_max_normalize_returns_zeroes_for_flat_values (test_optimization_handler.OptimizationHandlerTests.test_min_max_normalize_returns_zeroes_for_flat_values) ... ok
+test_ntps_full_run_time_with_recorded_fold_count (test_optimization_handler.OptimizationHandlerTests.test_ntps_full_run_time_with_recorded_fold_count) ... ok
+test_optimize_ignores_older_runs_of_a_path_after_a_rerun (test_optimization_handler.OptimizationHandlerTests.test_optimize_ignores_older_runs_of_a_path_after_a_rerun) ... ok
+test_optimize_prefers_pipeline_with_lower_ntps (test_optimization_handler.OptimizationHandlerTests.test_optimize_prefers_pipeline_with_lower_ntps) ... ok
+test_optimize_raises_when_completed_pipelines_have_no_valid_results (test_optimization_handler.OptimizationHandlerTests.test_optimize_raises_when_completed_pipelines_have_no_valid_results) ... ok
+test_optimize_updates_pipeline_scores_and_best_pipeline (test_optimization_handler.OptimizationHandlerTests.test_optimize_updates_pipeline_scores_and_best_pipeline) ... ok
+test_integral_scores_follow_the_evaluation_model (test_optimization_selection.OptimizationHandlerSelectionTests.test_integral_scores_follow_the_evaluation_model) ... ok
+test_main_reports_solver_failure (test_optimization_selection.OptimizationHandlerSelectionTests.test_main_reports_solver_failure) ... ok
+test_optimize_does_not_report_best_pipeline_when_solver_fails (test_optimization_selection.OptimizationHandlerSelectionTests.test_optimize_does_not_report_best_pipeline_when_solver_fails) ... ok
+test_optimize_matches_previous_selection (test_optimization_selection.OptimizationHandlerSelectionTests.test_optimize_matches_previous_selection) ... ok
+test_optimize_with_equal_scores_selects_first_pipeline (test_optimization_selection.OptimizationHandlerSelectionTests.test_optimize_with_equal_scores_selects_first_pipeline) ... ok
+test_empty_set_of_configurations (test_optimization_selection.SelectionProblemTests.test_empty_set_of_configurations) ... ok
+test_equal_minimal_scores_select_first_listed (test_optimization_selection.SelectionProblemTests.test_equal_minimal_scores_select_first_listed) ... ok
+test_equal_scores_of_all_configurations_select_first (test_optimization_selection.SelectionProblemTests.test_equal_scores_of_all_configurations_select_first) ... ok
+test_invalid_input (test_optimization_selection.SelectionProblemTests.test_invalid_input) ... ok
+test_missing_scipy_is_reported_as_solver_error (test_optimization_selection.SelectionProblemTests.test_missing_scipy_is_reported_as_solver_error) ... ok
+test_optimal_value_equals_previous_implementation (test_optimization_selection.SelectionProblemTests.test_optimal_value_equals_previous_implementation) ... ok
+test_problem_matrix_form (test_optimization_selection.SelectionProblemTests.test_problem_matrix_form) ... ok
+test_result_matches_mathematical_formulation (test_optimization_selection.SelectionProblemTests.test_result_matches_mathematical_formulation) ... ok
+test_several_configurations_with_different_scores (test_optimization_selection.SelectionProblemTests.test_several_configurations_with_different_scores) ... ok
+test_single_configuration (test_optimization_selection.SelectionProblemTests.test_single_configuration) ... ok
+test_solver_exception (test_optimization_selection.SelectionProblemTests.test_solver_exception) ... ok
+test_solver_objective_inconsistent_with_vector (test_optimization_selection.SelectionProblemTests.test_solver_objective_inconsistent_with_vector) ... ok
+test_solver_receives_formulas_2_42_and_2_43 (test_optimization_selection.SelectionProblemTests.test_solver_receives_formulas_2_42_and_2_43) ... ok
+test_solver_solution_violating_constraints (test_optimization_selection.SelectionProblemTests.test_solver_solution_violating_constraints) ... ok
+test_solver_without_confirmed_optimum (test_optimization_selection.SelectionProblemTests.test_solver_without_confirmed_optimum) ... ok
+test_tie_break_never_worsens_main_criterion (test_optimization_selection.SelectionProblemTests.test_tie_break_never_worsens_main_criterion) ... ok
+test_unproven_optimality_gap (test_optimization_selection.SelectionProblemTests.test_unproven_optimality_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.944s
+
+OK

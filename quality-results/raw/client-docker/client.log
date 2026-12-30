@@ -1,0 +1,74 @@
+
+DevTools listening on ws://127.0.0.1:45243/devtools/browser/31b3bbc1-04c6-4e15-9924-1a380a3929ec
+Адреса GraphQL: http://localhost:4400/graphql
+{
+  statusMessage: '/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`'
+}
+{ statusMessage: 'warnings.warn(' }
+{
+  statusMessage: '/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`'
+}
+{ statusMessage: 'warnings.warn(' }
+{
+  statusMessage: `{'backend_url': 'http://host.docker.internal:4400/graphql', 'mutation': '\\n  mutation CompletePipeline($input: CompletePipelineInput!) {\\n    completePipeline(input: $input)\\n  }\\n  ', 'data': {'input': {'payload': {'accuracyScores': [0.9583333333333334, 0.9583333333333334], 'f1Scores': [0.9582608695652174, 0.9582608695652174], 'rocAucScores': [1.0, 1.0], 'optimizationIntermediateScores': [1.6842406811134996, 1.6842406811134996], 'confusionMatrixes': [[[11, 1], [0, 12]], [[11, 1], [0, 12]]], 'channelNames': ['focused', 'relaxed'], 'predictionSampleCount': 24, 'predictionSampleCounts': [24, 24], 'predictionDataPercent': 20.0, 'cvDuration': 0.020157180000069275, 'completedFoldCount': 2, 'hyperparameterSearch': '{"method": "optuna.TPESampler", "budgetSeconds": 60.0, "folds": [{"method": "optuna.TPESampler", "seed": 0, "parameters": {"0:6b3499ac679a451619b0e344.c": 5.790532367538709, "0:6b3499ac679a451619b0e344.kernel": "poly", "0:6b3499ac679a451619b0e344.gamma": "auto", "0:6b3499ac679a451619b0e344.degree": 3, "0:6b3499ac679a451619b0e344.coef0": 0.21230295541444763, "0:6b3499ac679a451619b0e344.shrinking": true, "0:6b3499ac679a451619b0e344.tol": 0.00013674561074552365, "0:6b3499ac679a451619b0e344.max_iter": 2028, "0:6b3499ac679a451619b0e344.class_weight": "none"}, "bestScore": 0.9921841058433801, "completedTrials": 667, "failedTrials": 0, "terminationReason": "timeout", "configuration": {"path": [{"_id": "6b3499ac679a451619b0e344", "stage": "CLASSIFICATION", "technology": "SVM", "settings": [{"key": "random_state", "value": "0"}, {"key": "c", "value": "5.790532367538709"}, {"key": "kernel", "value": "poly"}, {"key": "gamma", "value": "auto"}, {"key": "degree", "value": "3"}, {"key": "coef0", "value": "0.21230295541444763"}, {"key": "shrinking", "value": "true"}, {"key": "tol", "value": "0.00013674561074552365"}, {"key": "max_iter", "value": "2028"}, {"key": "class_weight", "value": "none"}]}], "innerFolds": 3, "scoringWeights": {"accuracy": 0.33333333333333337, "f1": 0.33333333333333337, "rocAuc": 0.33333333333333337}}, "durationSeconds": 30.02286273499999, "budgetSeconds": 30.0, "classifierParameters": {"C": 5.790532367538709, "break_ties": false, "cache_size": 200, "class_weight": null, "coef0": 0.21230295541444763, "decision_function_shape": "ovr", "degree": 3, "gamma": "auto", "kernel": "poly", "max_iter": 2028, "probability": true, "random_state": 0, "shrinking": true, "tol": 0.00013674561074552365, "verbose": false}}, {"method": "optuna.TPESampler", "seed": 0, "parameters": {"0:6b3499ac679a451619b0e344.c": 0.010625094963538684, "0:6b3499ac679a451619b0e344.kernel": "linear", "0:6b3499ac679a451619b0e344.shrinking": true, "0:6b3499ac679a451619b0e344.tol": 3.8881864731536684e-05, "0:6b3499ac679a451619b0e344.max_iter": 1508, "0:6b3499ac679a451619b0e344.class_weight": "none"}, "bestScore": 0.9835001561312046, "completedTrials": 704, "failedTrials": 0, "terminationReason": "timeout", "configuration": {"path": [{"_id": "6b3499ac679a451619b0e344", "stage": "CLASSIFICATION", "technology": "SVM", "settings": [{"key": "random_state", "value": "0"}, {"key": "c", "value": "0.010625094963538684"}, {"key": "kernel", "value": "linear"}, {"key": "shrinking", "value": "true"}, {"key": "tol", "value": "3.8881864731536684e-05"}, {"key": "max_iter", "value": "1508"}, {"key": "class_weight", "value": "none"}]}], "innerFolds": 3, "scoringWeights": {"accuracy": 0.33333333333333337, "f1": 0.33333333333333337, "rocAuc": 0.33333333333333337}}, "durationSeconds": 30.028204195999933, "budgetSeconds": 30.0, "classifierParameters": {"C": 0.010625094963538684, "break_ties": false, "cache_size": 200, "class_weight": null, "coef0": 0.0, "decision_function_shape": "ovr", "degree": 3, "gamma": "scale", "kernel": "linear", "max_iter": 1508, "probability": true, "random_state": 0, "shrinking": true, "tol": 3.8881864731536684e-05, "verbose": false}}]}', 'classifierClass': 'sklearn.svm._classes.SVC', 'classifierLibrary': 'scikit-learn', 'classifierLibraryVersion': '1.9.1', 'sampleCount': 120, 'duration': 29.392740726470947}, 'pipelineId': '6b3499b2679a451619b0e346', 'executionId': '1'}}}`
+}
+{ statusMessage: '{' }
+{ statusMessage: '"accuracyScores": [' }
+{ statusMessage: '0.9583333333333334,' }
+{ statusMessage: '0.9583333333333334' }
+{ statusMessage: '],' }
+{ statusMessage: '"f1Scores": [' }
+{ statusMessage: '0.9582608695652174,' }
+{ statusMessage: '0.9582608695652174' }
+{ statusMessage: '],' }
+{ statusMessage: '"rocAucScores": [' }
+{ statusMessage: '1.0,' }
+{ statusMessage: '1.0' }
+{ statusMessage: '],' }
+{ statusMessage: '"optimizationIntermediateScores": [' }
+{ statusMessage: '1.6842406811134996,' }
+{ statusMessage: '1.6842406811134996' }
+{ statusMessage: '],' }
+{ statusMessage: '"confusionMatrixes": [' }
+{ statusMessage: '[' }
+{ statusMessage: '[' }
+{ statusMessage: '11,' }
+{ statusMessage: '1' }
+{ statusMessage: '],' }
+{ statusMessage: '[' }
+{ statusMessage: '0,' }
+{ statusMessage: '12' }
+{ statusMessage: ']' }
+{ statusMessage: '],' }
+{ statusMessage: '[' }
+{ statusMessage: '[' }
+{ statusMessage: '11,' }
+{ statusMessage: '1' }
+{ statusMessage: '],' }
+{ statusMessage: '[' }
+{ statusMessage: '0,' }
+{ statusMessage: '12' }
+{ statusMessage: ']' }
+{ statusMessage: ']' }
+{ statusMessage: '],' }
+{ statusMessage: '"channelNames": [' }
+{ statusMessage: '"focused",' }
+{ statusMessage: '"relaxed"' }
+{ statusMessage: '],' }
+{ statusMessage: '"predictionSampleCount": 24,' }
+{ statusMessage: '"predictionSampleCounts": [' }
+{ statusMessage: '24,' }
+{ statusMessage: '24' }
+{ statusMessage: '],' }
+{ statusMessage: '"predictionDataPercent": 20.0,' }
+{ statusMessage: '"cvDuration": 0.020157180000069275,' }
+{ statusMessage: '"completedFoldCount": 2,' }
+{
+  statusMessage: '"hyperparameterSearch": "{\\"method\\": \\"optuna.TPESampler\\", \\"budgetSeconds\\": 60.0, \\"folds\\": [{\\"method\\": \\"optuna.TPESampler\\", \\"seed\\": 0, \\"parameters\\": {\\"0:6b3499ac679a451619b0e344.c\\": 5.790532367538709, \\"0:6b3499ac679a451619b0e344.kernel\\": \\"poly\\", \\"0:6b3499ac679a451619b0e344.gamma\\": \\"auto\\", \\"0:6b3499ac679a451619b0e344.degree\\": 3, \\"0:6b3499ac679a451619b0e344.coef0\\": 0.21230295541444763, \\"0:6b3499ac679a451619b0e344.shrinking\\": true, \\"0:6b3499ac679a451619b0e344.tol\\": 0.00013674561074552365, \\"0:6b3499ac679a451619b0e344.max_iter\\": 2028, \\"0:6b3499ac679a451619b0e344.class_weight\\": \\"none\\"}, \\"bestScore\\": 0.9921841058433801, \\"completedTrials\\": 667, \\"failedTrials\\": 0, \\"terminationReason\\": \\"timeout\\", \\"configuration\\": {\\"path\\": [{\\"_id\\": \\"6b3499ac679a451619b0e344\\", \\"stage\\": \\"CLASSIFICATION\\", \\"technology\\": \\"SVM\\", \\"settings\\": [{\\"key\\": \\"random_state\\", \\"value\\": \\"0\\"}, {\\"key\\": \\"c\\", \\"value\\": \\"5.790532367538709\\"}, {\\"key\\": \\"kernel\\", \\"value\\": \\"poly\\"}, {\\"key\\": \\"gamma\\", \\"value\\": \\"auto\\"}, {\\"key\\": \\"degree\\", \\"value\\": \\"3\\"}, {\\"key\\": \\"coef0\\", \\"value\\": \\"0.21230295541444763\\"}, {\\"key\\": \\"shrinking\\", \\"value\\": \\"true\\"}, {\\"key\\": \\"tol\\", \\"value\\": \\"0.00013674561074552365\\"}, {\\"key\\": \\"max_iter\\", \\"value\\": \\"2028\\"}, {\\"key\\": \\"class_weight\\", \\"value\\": \\"none\\"}]}], \\"innerFolds\\": 3, \\"scoringWeights\\": {\\"accuracy\\": 0.33333333333333337, \\"f1\\": 0.33333333333333337, \\"rocAuc\\": 0.33333333333333337}}, \\"durationSeconds\\": 30.02286273499999, \\"budgetSeconds\\": 30.0, \\"classifierParameters\\": {\\"C\\": 5.790532367538709, \\"break_ties\\": false, \\"cache_size\\": 200, \\"class_weight\\": null, \\"coef0\\": 0.21230295541444763, \\"decision_function_shape\\": \\"ovr\\", \\"degree\\": 3, \\"gamma\\": \\"auto\\", \\"kernel\\": \\"poly\\", \\"max_iter\\": 2028, \\"probability\\": true, \\"random_state\\": 0, \\"shrinking\\": true, \\"tol\\": 0.00013674561074552365, \\"verbose\\": false}}, {\\"method\\": \\"optuna.TPESampler\\", \\"seed\\": 0, \\"parameters\\": {\\"0:6b3499ac679a451619b0e344.c\\": 0.010625094963538684, \\"0:6b3499ac679a451619b0e344.kernel\\": \\"linear\\", \\"0:6b3499ac679a451619b0e344.shrinking\\": true, \\"0:6b3499ac679a451619b0e344.tol\\": 3.8881864731536684e-05, \\"0:6b3499ac679a451619b0e344.max_iter\\": 1508, \\"0:6b3499ac679a451619b0e344.class_weight\\": \\"none\\"}, \\"bestScore\\": 0.9835001561312046, \\"completedTrials\\": 704, \\"failedTrials\\": 0, \\"terminationReason\\": \\"timeout\\", \\"configuration\\": {\\"path\\": [{\\"_id\\": \\"6b3499ac679a451619b0e344\\", \\"stage\\": \\"CLASSIFICATION\\", \\"technology\\": \\"SVM\\", \\"settings\\": [{\\"key\\": \\"random_state\\", \\"value\\": \\"0\\"}, {\\"key\\": \\"c\\", \\"value\\": \\"0.010625094963538684\\"}, {\\"key\\": \\"kernel\\", \\"value\\": \\"linear\\"}, {\\"key\\": \\"shrinking\\", \\"value\\": \\"true\\"}, {\\"key\\": \\"tol\\", \\"value\\": \\"3.8881864731536684e-05\\"}, {\\"key\\": \\"max_iter\\", \\"value\\": \\"1508\\"}, {\\"key\\": \\"class_weight\\", \\"value\\": \\"none\\"}]}], \\"innerFolds\\": 3, \\"scoringWeights\\": {\\"accuracy\\": 0.33333333333333337, \\"f1\\": 0.33333333333333337, \\"rocAuc\\": 0.33333333333333337}}, \\"durationSeconds\\": 30.028204195999933, \\"budgetSeconds\\": 30.0, \\"classifierParameters\\": {\\"C\\": 0.010625094963538684, \\"break_ties\\": false, \\"cache_size\\": 200, \\"class_weight\\": null, \\"coef0\\": 0.0, \\"decision_function_shape\\": \\"ovr\\", \\"degree\\": 3, \\"gamma\\": \\"scale\\", \\"kernel\\": \\"linear\\", \\"max_iter\\": 1508, \\"probability\\": true, \\"random_state\\": 0, \\"shrinking\\": true, \\"tol\\": 3.8881864731536684e-05, \\"verbose\\": false}}]}",'
+}
+{ statusMessage: '"classifierClass": "sklearn.svm._classes.SVC",' }
+{ statusMessage: '"classifierLibrary": "scikit-learn",' }
+{ statusMessage: '"classifierLibraryVersion": "1.9.1",' }
+{ statusMessage: '"sampleCount": 120,' }
+{ statusMessage: '"duration": 29.392740726470947' }
+{ statusMessage: '}' }

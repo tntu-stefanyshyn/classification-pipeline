@@ -1,0 +1,1032 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "queue",
+  "startedAt": "2026-12-30T05:44:25.886Z",
+  "parameters": {
+    "tasks": 128,
+    "workers": 8,
+    "queue": "local"
+  },
+  "counts": {
+    "added": 128,
+    "claimedOnce": 128,
+    "duplicated": 0,
+    "lost": 0,
+    "completedWithResult": 128
+  },
+  "errors": [],
+  "claims": [
+    {
+      "runId": "6b349a39679a451619b10ee8",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 18,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ee9",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 24,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eea",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 32,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eeb",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 37,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ee7",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 46,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef0",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 52,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef1",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 58,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eec",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 55,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eef",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 64,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eed",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 65,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eee",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 66,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef2",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 74,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef3",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 78,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef4",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 85,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef5",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 91,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef6",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 98,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef7",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 104,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef8",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 108,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10ef9",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 116,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10efa",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 121,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10efc",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 130,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10efb",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 130,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10efd",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 139,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10efe",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 147,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f00",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 150,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10eff",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 160,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f01",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 166,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f02",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 169,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f03",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 175,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f04",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 179,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f05",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 186,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f06",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 193,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f58",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 200,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5a",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 201,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f59",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 206,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5b",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 210,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f61",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 219,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5d",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 220,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5c",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 220,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5f",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 233,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f5e",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 232,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f62",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 243,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f60",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 242,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f64",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 253,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f63",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 252,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f69",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 261,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f65",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 262,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f68",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 268,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f66",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 268,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f67",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 276,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6b",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 288,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6a",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 283,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6c",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 294,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6d",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 296,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6e",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 305,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f6f",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 311,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f71",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 318,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f70",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 320,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f72",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 328,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f73",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 334,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f75",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 340,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f76",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 349,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f74",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 355,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10f77",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 355,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fc9",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 365,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fca",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 369,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fcb",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 376,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fcc",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 380,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fcd",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 388,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fce",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 394,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fcf",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 394,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd1",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 401,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd0",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 404,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd4",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 404,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd3",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 413,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd2",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 416,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd5",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 426,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd6",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 427,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd9",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 433,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd7",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 437,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fd8",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 438,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fda",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 445,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fdb",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 453,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fdc",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 455,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fdd",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 464,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fde",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 467,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe1",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 476,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fdf",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 475,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe0",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 480,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe2",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 486,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe3",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 494,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe5",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 501,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe7",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 502,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe6",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 507,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe4",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 514,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b10fe8",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 517,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103c",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 525,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103d",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 531,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103e",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 537,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103f",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 543,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103b",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 551,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1103a",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 553,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11040",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 557,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11041",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 563,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11042",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 569,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11044",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 572,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11043",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 575,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11045",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 582,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11046",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 591,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11048",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 598,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11047",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 599,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11049",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 605,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104a",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 611,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104f",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 611,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104c",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 619,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104b",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 627,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104e",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 633,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b1104d",
+      "worker": 6,
+      "executionId": "1",
+      "claimedAtMs": 638,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11050",
+      "worker": 7,
+      "executionId": "1",
+      "claimedAtMs": 645,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11051",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 652,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11052",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 656,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11053",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 662,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11054",
+      "worker": 5,
+      "executionId": "1",
+      "claimedAtMs": 668,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11056",
+      "worker": 4,
+      "executionId": "1",
+      "claimedAtMs": 676,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11057",
+      "worker": 2,
+      "executionId": "1",
+      "claimedAtMs": 680,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11058",
+      "worker": 3,
+      "executionId": "1",
+      "claimedAtMs": 687,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11059",
+      "worker": 8,
+      "executionId": "1",
+      "claimedAtMs": 693,
+      "saved": true
+    },
+    {
+      "runId": "6b349a39679a451619b11055",
+      "worker": 1,
+      "executionId": "1",
+      "claimedAtMs": 697,
+      "saved": true
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "tasks_added",
+      "value": 128,
+      "unit": "count",
+      "sample_count": 128,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "tasks_claimed_once",
+      "value": 128,
+      "unit": "count",
+      "sample_count": 128,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "tasks_duplicated",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 128,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "tasks_lost",
+      "value": 0,
+      "unit": "count",
+      "sample_count": 128,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "workers",
+      "value": 8,
+      "unit": "count",
+      "sample_count": 128,
+      "status": "measured",
+      "notes": "",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "claim",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 128,
+      "status": "pass",
+      "notes": "кожне завдання видано рівно один раз",
+      "evidence_file": "raw/queue/claims.record.json"
+    },
+    {
+      "scenario": "queue",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "save_result",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 128,
+      "status": "pass",
+      "notes": "завершених завдань зі збереженим результатом: 128",
+      "evidence_file": "raw/queue/claims.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:44:26.901Z"
+}

@@ -77,6 +77,7 @@ npm run quality -- collect
 npm run quality -- instance down
 ```
 
+`quality-results/` is committed, so the results stay next to the code; `quality-results-trial/` is not.
 A command refuses to replace an earlier full result; `--replace` allows it.
 
 ### Load generator on another machine

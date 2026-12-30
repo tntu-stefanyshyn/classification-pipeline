@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "trial": false,
+  "commit": "31b37de5a8f23d606de246ee641794b925429c78",
+  "uncommittedChanges": true,
+  "machine": {
+    "platform": "linux-x64",
+    "os": "Ubuntu 24.04.3 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "arch": "x64",
+    "wsl": true,
+    "container": false,
+    "cpuModel": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGb": 30.9,
+    "node": "v26.15.0"
+  },
+  "scenario": "optimization_enumeration",
+  "command": "python3 quality/python/check_enumeration.py",
+  "environment": {
+    "mode": "docker",
+    "image": {
+      "name": "eeg-quality-ci",
+      "id": "sha256:70dad0802aed408e6dc314f34b0d4a3ad049c750544dd5d482cc387f34e92066",
+      "created": "2026-12-30T05:54:03.580376054Z"
+    }
+  },
+  "checks": {
+    "full_enumeration": {
+      "test": "test_result_matches_mathematical_formulation",
+      "testPassed": true,
+      "problems": 8,
+      "matched": 8,
+      "minConfigurations": 1,
+      "maxConfigurations": 8
+    },
+    "all_configurations": {
+      "test": "test_optimal_value_equals_previous_implementation",
+      "testPassed": true,
+      "problems": 200,
+      "matched": 200,
+      "minConfigurations": 1,
+      "maxConfigurations": 40
+    }
+  },
+  "rows": [
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "full_enumeration",
+      "metric": "problems_checked",
+      "value": 8,
+      "unit": "count",
+      "sample_count": 8,
+      "status": "measured",
+      "notes": "повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    },
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "full_enumeration",
+      "metric": "problems_matched",
+      "value": 8,
+      "unit": "count",
+      "sample_count": 8,
+      "status": "measured",
+      "notes": "повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    },
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "full_enumeration",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 8,
+      "status": "pass",
+      "notes": "повний перебір 2^m двійкових векторів, m від 1 до 8; тест test_result_matches_mathematical_formulation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    },
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "all_configurations",
+      "metric": "problems_checked",
+      "value": 200,
+      "unit": "count",
+      "sample_count": 200,
+      "status": "measured",
+      "notes": "перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    },
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "all_configurations",
+      "metric": "problems_matched",
+      "value": 200,
+      "unit": "count",
+      "sample_count": 200,
+      "status": "measured",
+      "notes": "перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    },
+    {
+      "scenario": "optimization_enumeration",
+      "platform": "linux-x64",
+      "concurrent_sessions": "",
+      "run": 1,
+      "operation": "all_configurations",
+      "metric": "criterion_met",
+      "value": 1,
+      "unit": "bool",
+      "sample_count": 200,
+      "status": "pass",
+      "notes": "перебір усіх m допустимих конфігурацій, m від 1 до 40; тест test_optimal_value_equals_previous_implementation",
+      "evidence_file": "raw/regression/enumeration.record.json"
+    }
+  ],
+  "finishedAt": "2026-12-30T05:56:52.790Z"
+}

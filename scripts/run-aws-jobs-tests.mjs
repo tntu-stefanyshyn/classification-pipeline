@@ -41,6 +41,8 @@ const runSuite = async ({ component, traceDir, pattern }) => {
       'trace',
       '--count',
       '--summary',
+      // Without it `trace` counts only the executed lines and reports 100 % for every module.
+      '--missing',
       '--module',
       '-C',
       traceDir,

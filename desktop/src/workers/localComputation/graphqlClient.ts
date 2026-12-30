@@ -10,7 +10,7 @@ export const isFetchAvailable = () => typeof fetch === 'function';
 
 export class GraphqlClient {
   constructor(
-    private readonly endpoint: string,
+    readonly endpoint: string,
     private readonly token?: string
   ) {}
 

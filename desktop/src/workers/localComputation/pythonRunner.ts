@@ -17,7 +17,7 @@ export type PythonHandlerCallbacks = {
 };
 
 const DOCKER_BUILD_PREFIX = '[docker build] ';
-const DOCKER_IMAGE = 'aws-jobs';
+const DOCKER_IMAGE = process.env.LOCAL_WORKER_DOCKER_IMAGE?.trim() || 'aws-jobs';
 const rebuildFlag = (process.env.LOCAL_WORKER_REBUILD_IMAGE ?? '').trim().toLowerCase();
 const shouldRebuildImage =
   rebuildFlag === '1' ||

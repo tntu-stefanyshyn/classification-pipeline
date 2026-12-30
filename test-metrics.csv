@@ -1,5 +1,5 @@
 частини програмної системи,кількість тестів,покриття тестами коду
-desktop,179,74.68%
-backend,350,89.79%
-aws-jobs:compute,24,100.00%
-aws-jobs:optimization,12,100.00%
+desktop,181,74.78%
+backend,379,92.54%
+aws-jobs:compute,92,91.41%
+aws-jobs:optimization,35,92.02%

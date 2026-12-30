@@ -7,9 +7,19 @@ type ClaimedRun = NonNullable<ClaimExperimentRunMutation['claimExperimentRun']> 
 };
 type ExperimentSnapshot = NonNullable<ExperimentForRunQuery['experiment']>;
 
+/** Inside a container localhost is the container itself; other addresses work from both sides. */
+export const toContainerUrl = (endpoint: string) => {
+  const url = new URL(endpoint);
+  if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+    url.hostname = 'host.docker.internal';
+  }
+  return url.toString();
+};
+
 export const buildHandlerPayload = (
   run: ClaimedRun,
-  experiment: ExperimentSnapshot
+  experiment: ExperimentSnapshot,
+  endpoint: string
 ): HandlerPayload => {
   const nodes = experiment.graph?.nodes ?? [];
   if (nodes.length === 0) {
@@ -23,7 +33,7 @@ export const buildHandlerPayload = (
   }
 
   return {
-    backend_url: 'http://host.docker.internal:4000/graphql',
+    backend_url: toContainerUrl(endpoint),
     pipelineId: run._id,
     executionId: run.executionId,
     experiment_id: run.experimentId,

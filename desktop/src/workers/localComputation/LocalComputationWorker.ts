@@ -100,7 +100,7 @@ export class LocalComputationWorker {
 
     const abortController = new AbortController();
     const stopWatcher = this.startPauseWatcher(run._id, run.executionId, abortController);
-    const payload = buildHandlerPayload(run, experiment);
+    const payload = buildHandlerPayload(run, experiment, this.requireClient().endpoint);
 
     try {
       await runPythonHandler(

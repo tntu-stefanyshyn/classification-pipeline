@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { buildHandlerPayload } from '../src/workers/localComputation/payloadBuilder';
+import {
+  buildHandlerPayload,
+  toContainerUrl,
+} from '../src/workers/localComputation/payloadBuilder';
+
+const ENDPOINT = 'http://localhost:4000/graphql';
 
 test('buildHandlerPayload keeps run path order and normalizes node settings', () => {
   const run = {
@@ -31,7 +36,7 @@ test('buildHandlerPayload keeps run path order and normalizes node settings', ()
     },
   } as any;
 
-  assert.deepEqual(buildHandlerPayload(run, experiment), {
+  assert.deepEqual(buildHandlerPayload(run, experiment, ENDPOINT), {
     backend_url: 'http://host.docker.internal:4000/graphql',
     pipelineId: 'run-1',
     executionId: '3',
@@ -65,7 +70,8 @@ test('buildHandlerPayload rejects empty experiment graph', () => {
           queue: 'local',
           pathNodeIds: [],
         } as any,
-        { graph: { nodes: [] } } as any
+        { graph: { nodes: [] } } as any,
+        ENDPOINT
       ),
     /Experiment graph is empty/
   );
@@ -92,8 +98,17 @@ test('buildHandlerPayload rejects missing path nodes', () => {
               },
             ],
           },
-        } as any
+        } as any,
+        ENDPOINT
       ),
     /Graph path nodes are missing/
   );
+});
+
+test('the container gets the endpoint of the app with a host it can reach', () => {
+  assert.equal(
+    toContainerUrl('http://127.0.0.1:4400/graphql'),
+    'http://host.docker.internal:4400/graphql'
+  );
+  assert.equal(toContainerUrl('https://eeg.example/graphql'), 'https://eeg.example/graphql');
 });

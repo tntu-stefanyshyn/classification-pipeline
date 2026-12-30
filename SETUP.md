@@ -257,7 +257,8 @@ configuration. No separate worker launch or manual image build is needed.
 The desktop uses `http://localhost:4000/graphql` by default, so `desktop/.env` only needs
 `BACKEND_SERVICE_TOKEN` (section 3). Do not launch the desktop with `sudo`.
 
-The containers reach the backend at `http://host.docker.internal:4000/graphql`.
+The containers reach the backend at the same URL with `localhost` replaced by
+`host.docker.internal`.
 The existing runners add the `host-gateway` mapping for Linux Docker networking.
 Keep the backend running while computations or optimization are active.
 

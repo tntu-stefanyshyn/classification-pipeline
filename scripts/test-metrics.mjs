@@ -206,7 +206,10 @@ export const computeFullDesktopCoverage = async ({ distSrcDir, output, cwd }) =>
 
 export const parsePythonTraceSummary = (output) => {
   const testsMatch = output.match(/^Ran (\d+) tests? in /m);
-  const coverageRows = [...output.matchAll(/^\s*(\d+)\s+([0-9]+(?:\.[0-9]+)?)%\s+\S+\s+\(.+\)$/gm)];
+  // Only the modules of the package: the tests themselves are always executed completely.
+  const coverageRows = [
+    ...output.matchAll(/^\s*(\d+)\s+([0-9]+(?:\.[0-9]+)?)%\s+aws_jobs(?:\.\w+)*\s+\(.+\)$/gm),
+  ];
 
   if (!testsMatch || coverageRows.length === 0) {
     return null;

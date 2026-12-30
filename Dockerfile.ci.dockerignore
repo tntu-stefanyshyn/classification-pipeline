@@ -16,3 +16,6 @@
 **/.env
 **/.env.*
 !**/.env.example
+quality/.state
+quality-results
+quality-results-trial

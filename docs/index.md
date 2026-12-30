@@ -52,5 +52,6 @@ building and running classification experiments.
   - [Continuous integration](operations/ci.md)
   - [AWS Jobs (AWS Batch)](operations/aws-batch.md)
   - [Configuration reference](operations/configuration.md)
+  - [Quality checks](../quality/README.md): load, reliability, client and usability checks
 - Internal
   - [Implementation plans](internal/plans/2026-10-24-ci.md) (working notes, not user documentation)

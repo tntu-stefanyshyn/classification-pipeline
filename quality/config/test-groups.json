@@ -1,0 +1,94 @@
+{
+  "access_control_owner": {
+    "description": "права власника: власник і служба виконують дозволені їм операції",
+    "kind": "access",
+    "tests": {
+      "backend": [
+        "* enforces the caller rules",
+        "assertExperimentOwner accepts the owner and rejects anyone else",
+        "assertPipelineOwner checks the experiment of the pipeline",
+        "the service principal passes without reading ownership data",
+        "a user principal gets the ownership checks",
+        "the owner downloads the PDF",
+        "only the owner can delete a file",
+        "Files GraphQL createUploadedFile registers an issued key once, for its owner",
+        "file usage lists the owner experiments with statuses and only counts other users"
+      ]
+    }
+  },
+  "access_control_denied": {
+    "description": "відмова тому, хто не має прав: інший користувач, без входу, прострочений токен, заблокований акаунт",
+    "kind": "access",
+    "tests": {
+      "backend": [
+        "* enforces the caller rules",
+        "a pipeline of another user looks the same as a missing one",
+        "an expired user token is rejected",
+        "worker operations stay closed when no service token is configured",
+        "assertExperimentOwner accepts the owner and rejects anyone else",
+        "assertPipelineOwner checks the experiment of the pipeline",
+        "a user principal gets the ownership checks",
+        "a token of a user that no longer exists is a 401",
+        "the report needs a valid access token",
+        "another user's experiment gets the same 404 as a missing one",
+        "only the owner can delete a file",
+        "Files GraphQL createUploadedFile requires a signed-in user",
+        "Storage GraphQL signedUploadUrl requires a signed-in user and keys uploads by user",
+        "upload keys are issued under the user and recognised only for that user",
+        "AuthFlow.isService accepts only the configured service token",
+        "AuthFlow.requireService rejects anything except the service token",
+        "blocked accounts cannot log in, use an existing JWT or refresh a session",
+        "anonymous account management is unauthenticated",
+        "researchers, blocked administrators and service tokens cannot mutate accounts"
+      ],
+      "desktop": [
+        "AppRouter redirects unauthenticated users away from private routes",
+        "AppRouter restricts users page for role RESEARCHER",
+        "AppRouter restricts users page for role undefined"
+      ]
+    }
+  },
+  "queue": {
+    "description": "видача завдань черги",
+    "kind": "functional",
+    "tests": {
+      "backend": [
+        "parallel workers take every queued run exactly once",
+        "a claimant that resumes after its run was taken claims nothing else",
+        "ComputationManager.claimNextRun skips a run that another worker claimed first",
+        "ComputationManager.claimNextRun takes the next queued run after losing a race",
+        "ComputationManager.claimNextRun skips a candidate that is no longer queued",
+        "ComputationManager.claimNextRun stops when the machine already runs a local run"
+      ]
+    }
+  },
+  "rerun": {
+    "description": "переривання й повторне виконання",
+    "kind": "functional",
+    "tests": {
+      "backend": [
+        "Stop ends a local run, frees its machine and silences the stopped execution",
+        "a late failure report does not take a requeued run out of the queue",
+        "resuming re-queues the paused runs so workers can claim them again",
+        "re-run of a completed run creates a new run and reopens an optimized experiment",
+        "simultaneous first re-runs of one path create a single run",
+        "a second re-run click reuses the run that is already waiting",
+        "a re-run that cannot reopen the experiment leaves no new run behind"
+      ]
+    }
+  },
+  "result_saving": {
+    "description": "збереження одного результату",
+    "kind": "functional",
+    "tests": {
+      "backend": [
+        "reports from an older execution leave the newer execution alone",
+        "a completion and a failure of one execution racing: exactly one applies",
+        "a failed result write leaves the run running and a valid retry completes it",
+        "a report interrupted after saving the result can be repeated",
+        "a result that lost to a Stop does not stay on the run or reach its retry",
+        "repeated reports of one execution racing: one result, all accepted"
+      ]
+    }
+  }
+}

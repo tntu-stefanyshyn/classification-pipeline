@@ -1,0 +1,86 @@
+# A separate test instance: its own project, database, ports, images and secrets. It never reads
+# backend/.env. Managed with `npm run quality -- instance <up|down|status|logs>`.
+name: eeg-quality
+
+services:
+  mongo:
+    image: mongo:9.0
+    # mongod 9 opens an eventfd per connection and aborts at the default soft limit of 1024 descriptors.
+    ulimits:
+      nofile:
+        soft: 64000
+        hard: 64000
+    volumes:
+      - quality-mongo:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 })']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Stands in for S3: keeps the synthetic datasets in memory and checks no signatures.
+  storage:
+    image: node:26-slim
+    command: ['node', '/app/storage.mjs']
+    volumes:
+      - ./storage.mjs:/app/storage.mjs:ro
+    ports:
+      - '${QUALITY_STORAGE_PORT:?run "npm run quality -- instance up"}:9000'
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    image: eeg-quality-backend
+    depends_on:
+      mongo:
+        condition: service_healthy
+      storage:
+        condition: service_started
+      aws-jobs:
+        condition: service_completed_successfully
+    # The compiled server, without the ts-node-dev file watcher of the development command.
+    command: ['sh', '-c', 'npm run build --workspace backend && exec node backend/dist/index.js']
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/quality
+      JWT_SECRET: ${QUALITY_JWT_SECRET:?}
+      BACKEND_SERVICE_TOKEN: ${QUALITY_SERVICE_TOKEN:?}
+      ACCESS_TOKEN_TTL: ${QUALITY_ACCESS_TOKEN_TTL:-2h}
+      # Compute containers are siblings on the Docker host, so they use the published ports.
+      BACKEND_GRAPHQL_URL: http://host.docker.internal:${QUALITY_BACKEND_PORT}/graphql
+      BACKEND_CLOUD_WORKER_ENABLED: 'false'
+      BACKEND_LOCAL_WORKER_ENABLED: 'true'
+      BACKEND_LOCAL_DOCKER_IMAGE: eeg-quality-aws-jobs
+      OPTIMIZATION_DOCKER_IMAGE: eeg-quality-aws-jobs
+      # The underscore makes the AWS SDK put the bucket in the path instead of the host name.
+      AWS_ENDPOINT_URL_S3: http://host.docker.internal:${QUALITY_STORAGE_PORT}
+      AWS_S3_BUCKET: quality_test
+      AWS_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - '${QUALITY_BACKEND_PORT:?}:4000'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch(''http://127.0.0.1:4000/graphql'',{method:''POST'',headers:{''content-type'':''application/json''},body:''{"query":"{health}"}''}).then(r=>process.exit(r.ok?0:1),()=>process.exit(1))'
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  # Build-only: the image of the compute and the optimization containers.
+  aws-jobs:
+    build: ../../aws-jobs
+    image: eeg-quality-aws-jobs
+    entrypoint: ['true']
+    restart: 'no'
+
+volumes:
+  quality-mongo:

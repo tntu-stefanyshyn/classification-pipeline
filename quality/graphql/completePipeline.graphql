@@ -1,0 +1,3 @@
+mutation CompletePipeline($input: CompletePipelineInput!) {
+  completePipeline(input: $input)
+}

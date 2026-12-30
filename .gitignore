@@ -124,6 +124,11 @@ aws-jobs/.pytest_cache/
 
 .codex
 
+# Quality checks: secrets of the test instance and results
+quality/.state/
+quality-results/
+quality-results-trial/
+
 # Local tooling
 .ua/
 .claude/

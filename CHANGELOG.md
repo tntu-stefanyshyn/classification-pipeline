@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- CI builds a macOS arm64 DMG and a Linux x64 Debian package, installs each one, checks that the application opens its window, and collects the packages, logs and a report in one artifact.
 - The `MLP` classification technology with the settings `epochs`, `batch_size`, `learning_rate` and `optimizer`.
 - Graph settings `windowSamples`, `windowGapSamples` and `samplingRateHz` for CSV files without epochs. Recordings are split into training and test blocks with a gap before windows are cut, so neighbouring samples never fall into both. When `windowSamples` is set, all paths use the same windows; when it is empty, only CNN paths use windows (500 samples).
 - Results store the trained classifier's class, library and library version (`classifierClass`, `classifierLibrary`, `classifierLibraryVersion`); the PDF report shows them.

@@ -47,6 +47,8 @@
   "allowScripts": {
     "electron-winstaller": true,
     "esbuild": true,
+    "fs-xattr": true,
+    "macos-alias": true,
     "puppeteer": true,
     "@apollo/protobufjs": true
   }

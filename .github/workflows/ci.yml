@@ -116,10 +116,235 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  macos-installer:
+    name: macOS arm64 installer
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    defaults:
+      run:
+        # An explicit bash enables pipefail, so `tee` does not hide a failed command
+        shell: bash
+    outputs:
+      os: ${{ steps.runner.outputs.os }}
+      arch: ${{ steps.runner.outputs.arch }}
+      commit: ${{ steps.runner.outputs.commit }}
+      version: ${{ steps.runner.outputs.version }}
+      build: ${{ steps.build.outcome }}
+      install: ${{ steps.install.outcome }}
+      launch: ${{ steps.launch.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Describe the runner
+        id: runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/installer/macos-arm64"
+          {
+            echo "os=macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
+            echo "arch=$(uname -m)"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "version=$(jq -r .version desktop/package.json)"
+            echo "app=$(jq -r .productName desktop/package.json)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies and generate GraphQL types
+        run: npm ci 2>&1 | tee "$RUNNER_TEMP/installer/macos-arm64/dependencies.log"
+      - name: Build DMG
+        id: build
+        timeout-minutes: 15
+        run: |
+          results="$RUNNER_TEMP/installer/macos-arm64"
+          npm run make --workspace desktop -- --platform darwin --arch arm64 \
+            --targets @electron-forge/maker-dmg 2>&1 | tee "$results/build.log"
+          cp desktop/out/make/*.dmg "$results/"
+      - name: Install the application from the DMG
+        id: install
+        timeout-minutes: 5
+        run: |
+          results="$RUNNER_TEMP/installer/macos-arm64"
+          {
+            set -x
+            mount="$RUNNER_TEMP/dmg"
+            hdiutil attach "$results"/*.dmg -nobrowse -readonly -mountpoint "$mount"
+            trap 'hdiutil detach "$mount" -force' EXIT
+            ditto "$mount/$APP_NAME.app" "/Applications/$APP_NAME.app"
+            # The launch must use the copy, so the image has to be gone
+            hdiutil detach "$mount" || hdiutil detach "$mount" -force
+            trap - EXIT
+            test ! -e "$mount/$APP_NAME.app"
+            test "$(defaults read "/Applications/$APP_NAME.app/Contents/Info" CFBundleShortVersionString)" = "$VERSION"
+          } 2>&1 | tee "$results/install.log"
+        env:
+          APP_NAME: ${{ steps.runner.outputs.app }}
+          VERSION: ${{ steps.runner.outputs.version }}
+      - name: Launch the installed application
+        id: launch
+        timeout-minutes: 5
+        run: >
+          node scripts/check-desktop-launch.mjs
+          "/Applications/$APP_NAME.app/Contents/MacOS/$APP_NAME"
+          "$RUNNER_TEMP/installer/macos-arm64/launch.log"
+        env:
+          APP_NAME: ${{ steps.runner.outputs.app }}
+      - name: Upload the package and logs for the installer report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-part-macos-arm64
+          path: ${{ runner.temp }}/installer
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  linux-installer:
+    name: Linux x64 installer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      os: ${{ steps.runner.outputs.os }}
+      arch: ${{ steps.runner.outputs.arch }}
+      commit: ${{ steps.runner.outputs.commit }}
+      version: ${{ steps.runner.outputs.version }}
+      build: ${{ steps.build.outcome }}
+      install: ${{ steps.install.outcome }}
+      launch: ${{ steps.launch.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Describe the runner
+        id: runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/installer/linux-x64"
+          {
+            echo "os=$(. /etc/os-release && echo "$PRETTY_NAME")"
+            echo "arch=$(uname -m)"
+            echo "commit=$(git rev-parse HEAD)"
+            echo "version=$(jq -r .version desktop/package.json)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies and generate GraphQL types
+        run: npm ci 2>&1 | tee "$RUNNER_TEMP/installer/linux-x64/dependencies.log"
+      - name: Build Debian package
+        id: build
+        timeout-minutes: 15
+        run: |
+          results="$RUNNER_TEMP/installer/linux-x64"
+          npm run make --workspace desktop -- --platform linux --arch x64 \
+            --targets @electron-forge/maker-deb 2>&1 | tee "$results/build.log"
+          cp desktop/out/make/deb/x64/*.deb "$results/"
+      - name: Install the package with apt
+        id: install
+        timeout-minutes: 10
+        run: |
+          results="$RUNNER_TEMP/installer/linux-x64"
+          {
+            set -x
+            sudo apt-get update
+            sudo apt-get install -y xvfb "$results"/*.deb
+            dpkg --status desktop
+            test "$(dpkg-query -W -f='${Status} ${Version} ${Architecture}' desktop)" = "install ok installed $VERSION amd64"
+          } 2>&1 | tee "$results/install.log"
+        env:
+          VERSION: ${{ steps.runner.outputs.version }}
+      - name: Launch the installed application
+        id: launch
+        timeout-minutes: 5
+        run: >
+          xvfb-run --auto-servernum --server-args="-screen 0 1600x900x24"
+          node scripts/check-desktop-launch.mjs
+          /usr/bin/desktop
+          "$RUNNER_TEMP/installer/linux-x64/launch.log"
+      - name: Upload the package and logs for the installer report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-part-linux-x64
+          path: ${{ runner.temp }}/installer
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  installer-report:
+    name: Installer report
+    if: always()
+    needs: [macos-installer, linux-installer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Collect the packages and logs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: installer-part-*
+          merge-multiple: true
+          path: installer
+      - name: Write the report
+        if: always()
+        env:
+          MACOS: ${{ toJSON(needs.macos-installer) }}
+          LINUX: ${{ toJSON(needs.linux-installer) }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          mkdir -p installer
+          {
+            echo '# Desktop installers: macOS and Linux'
+            echo
+            echo "Run: $RUN_URL (attempt $GITHUB_RUN_ATTEMPT)"
+            if [ -n "$PR_HEAD" ]; then
+              echo
+              echo "The commit below is the merge commit GitHub tests; the pull request head is $PR_HEAD."
+            fi
+            echo
+            jq -nr --argjson macos "$MACOS" --argjson linux "$LINUX" '
+              def text: if (. // "") == "" then "unknown" else . end;
+              # A step that did not start is "skipped", or empty when the job itself did not start
+              def status: if (. // "") | IN("", "skipped") then "not_run" else . end;
+              def row($name; f): "| \($name) | \($macos | f) | \($linux | f) |";
+              "| | macOS arm64 | Linux x64 |",
+              "| --- | --- | --- |",
+              row("OS"; .outputs.os | text),
+              row("Architecture"; .outputs.arch | text),
+              row("Commit"; .outputs.commit | text),
+              row("Application version"; .outputs.version | text),
+              row("`build`"; .outputs.build | status),
+              row("`install`"; .outputs.install | status),
+              row("`launch`"; .outputs.launch | status),
+              row("CI job"; .result)
+            '
+          } > installer/report.md
+          cat installer/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packages, logs and report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-macos-arm64-linux-x64
+          path: installer
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
   ci-passed:
     name: CI passed
     if: always()
-    needs: [tests, schema, container-build, windows-installer]
+    needs:
+      - tests
+      - schema
+      - container-build
+      - windows-installer
+      - macos-installer
+      - linux-installer
+      - installer-report
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -129,8 +354,11 @@ jobs:
           SCHEMA: ${{ needs.schema.result }}
           CONTAINERS: ${{ needs.container-build.result }}
           WINDOWS: ${{ needs.windows-installer.result }}
+          MACOS: ${{ needs.macos-installer.result }}
+          LINUX: ${{ needs.linux-installer.result }}
+          INSTALLER_REPORT: ${{ needs.installer-report.result }}
         run: |
-          for result in "$TESTS" "$SCHEMA" "$CONTAINERS" "$WINDOWS"; do
+          for result in "$TESTS" "$SCHEMA" "$CONTAINERS" "$WINDOWS" "$MACOS" "$LINUX" "$INSTALLER_REPORT"; do
             if [ "$result" != success ]; then
               echo "A required check finished with status: $result"
               exit 1

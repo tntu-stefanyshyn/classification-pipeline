@@ -12,15 +12,15 @@ building and running classification experiments.
 
 ## Where to find things
 
-| Section                                     | Contents                                                                                                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Getting started](getting-started/index.md) | Quick start and the full [setup guide](../SETUP.md) (WSL/Linux, Docker, S3).                                                                            |
-| [Architecture](architecture/overview.md)    | System overview, lifecycle, data model, run execution, decisions, known limitations, code conventions.                                                  |
-| [User guide](user-guide/index.md)           | Step-by-step guide for the desktop application, the dataset (CSV) format and troubleshooting.                                                           |
-| [Domain](domain/experiments.md)             | Experiment and pipeline statuses, validations, graph rules, PDF report.                                                                                 |
-| [API](api/index.md)                         | GraphQL and REST endpoints, the [GraphQL API reference](api/reference/index.md), GraphQL usage in the desktop app.                                      |
-| [Operations](operations/ci.md)              | CI and the Windows installer, running computations in [AWS Batch](operations/aws-batch.md), the [configuration reference](operations/configuration.md). |
-| [aws-jobs](../aws-jobs/README.md)           | Python jobs and the Docker images used for computations.                                                                                                |
+| Section                                     | Contents                                                                                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Getting started](getting-started/index.md) | Quick start and the full [setup guide](../SETUP.md) (WSL/Linux, Docker, S3).                                                                             |
+| [Architecture](architecture/overview.md)    | System overview, lifecycle, data model, run execution, decisions, known limitations, code conventions.                                                   |
+| [User guide](user-guide/index.md)           | Step-by-step guide for the desktop application, the dataset (CSV) format and troubleshooting.                                                            |
+| [Domain](domain/experiments.md)             | Experiment and pipeline statuses, validations, graph rules, PDF report.                                                                                  |
+| [API](api/index.md)                         | GraphQL and REST endpoints, the [GraphQL API reference](api/reference/index.md), GraphQL usage in the desktop app.                                       |
+| [Operations](operations/ci.md)              | CI and the desktop installers, running computations in [AWS Batch](operations/aws-batch.md), the [configuration reference](operations/configuration.md). |
+| [aws-jobs](../aws-jobs/README.md)           | Python jobs and the Docker images used for computations.                                                                                                 |
 
 ### All pages
 

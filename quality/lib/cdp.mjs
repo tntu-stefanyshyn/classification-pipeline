@@ -1,5 +1,8 @@
 import { waitFor } from './options.mjs';
 
+/** A hung page never answers; without a limit the check would wait for it forever. */
+const COMMAND_TIMEOUT_MS = 30_000;
+
 /** A page of the running client, driven over the Chrome DevTools Protocol. */
 class Page {
   constructor(socket) {
@@ -27,7 +30,15 @@ class Page {
     this.lastId += 1;
     const id = this.lastId;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`Клієнт не відповів на ${method}`));
+      }, COMMAND_TIMEOUT_MS);
+      const settle = (done) => (value) => {
+        clearTimeout(timer);
+        done(value);
+      };
+      this.pending.set(id, { resolve: settle(resolve), reject: settle(reject) });
       this.socket.send(JSON.stringify({ id, method, params }));
     });
   }
